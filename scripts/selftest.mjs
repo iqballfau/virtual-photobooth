@@ -98,10 +98,10 @@ async function runTests() {
   }
 
   // Test 5: audio MIME ilegal -> 400, ditolak SEBELUM upload ke Drive
-  // (slug/event valid dibaca dari TEST_EVENT_SLUG; validasi audio terjadi sebelum cek event, jadi
-  //  slug apa pun yang formatnya benar cukup untuk memicu 400 ini.)
+  // (slug/event dibaca dari TEST_EVENT_SLUG, default acara utama "iqbal-aprilivia"; validasi audio
+  //  terjadi sebelum cek event, jadi request ini ditolak 400 tanpa menyentuh Drive.)
   try {
-    const slug = process.env.TEST_EVENT_SLUG || "selftest-event";
+    const slug = process.env.TEST_EVENT_SLUG || "iqbal-aprilivia";
     const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1]);
     const form = new FormData();
     form.append("eventSlug", slug);

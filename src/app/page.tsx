@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
+import { DEFAULT_EVENT_SLUG } from "@/lib/eventInfo";
 
+// Hanya menangani "/" persis; /admin dan /api/* adalah rute terpisah dan tidak terpengaruh.
 export default function HomePage() {
-  const defaultSlug = process.env.NEXT_PUBLIC_DEFAULT_EVENT_SLUG || "fatimah-naufal";
-  redirect(`/${defaultSlug}`);
+  redirect(`/${DEFAULT_EVENT_SLUG}`);
 }

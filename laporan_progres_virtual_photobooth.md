@@ -46,7 +46,7 @@ Secara kode dan infrastruktur **sudah selesai**, namun ada beberapa langkah veri
 
 * \[ \] **Tes Live di HP Asli (Android Chrome & iPhone Safari):**
 
-  * Buka `https://photobooth.iqbalfauzan.my.id/fatimah-naufal` lewat jaringan seluler (bukan WiFi lokal saja).
+  * Buka `https://photobooth.iqbalfauzan.my.id/iqbal-aprilivia` lewat jaringan seluler (bukan WiFi lokal saja).
 
   * Pastikan ikon gembok **HTTPS** aktif, izin kamera depan muncul, dan rekaman suara bisa diputar kembali (khususnya di **Safari iOS**).
 

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { AlertCircle, RefreshCw } from "lucide-react";
+import { WEDDING } from "@/lib/eventInfo";
 
 export default function ErrorBoundary({
   error,
@@ -17,9 +18,10 @@ export default function ErrorBoundary({
   return (
     <div className="min-h-dvh flex flex-col items-center justify-center p-6 text-center bg-gray-50">
       <AlertCircle className="w-12 h-12 text-amber-700/80 mb-3" strokeWidth={1.5} aria-hidden="true" />
-      <h1 className="text-2xl font-bold text-gray-900">Terjadi Kesalahan</h1>
-      <p className="mt-2 text-sm text-gray-600 max-w-sm">
-        Sistem tidak dapat memproses permintaanmu. Pastikan jaringan stabil.
+      <h1 className="text-2xl font-serif font-bold text-gray-900">Terjadi Kesalahan</h1>
+      <p className="mt-2 text-sm text-gray-600 max-w-sm leading-relaxed">
+        Maaf, ada kendala saat memuat photobooth {WEDDING.coupleShort}. Pastikan jaringanmu
+        stabil lalu coba lagi. Doa dan kenanganmu sangat berarti bagi kami.
       </p>
       <button
         type="button"
