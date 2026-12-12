@@ -42,6 +42,12 @@
   font-family: var(--font-wedding-serif), "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 
+/* Angka tegak (lining) untuk tanggal/jam; angka old-style Cormorant kurang terbaca di layar kecil. */
+[data-theme="stationery-gold"] .font-serif,
+[data-theme="stationery-gold"] .font-wedding-serif {
+  font-variant-numeric: lining-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
