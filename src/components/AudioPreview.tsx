@@ -1,0 +1,294 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+export interface AudioPreviewProps {
+  src?: string;
+  blob?: Blob | null;
+  durationMs?: number;
+  className?: string;
+}
+
+export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPreviewProps) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [actualDuration, setActualDuration] = useState(durationMs ?? 0);
+
+  // Blob URL dikelola secara eksklusif di dalam AudioPreview
+  const [blobUrl, setBlobUrl] = useState<string | null>(null);
+
+  // Status error pemutaran aktif (hanya tampil setelah interaksi pengguna)
+  const [hasPlaybackError, setHasPlaybackError] = useState(false);
+  const [technicalDetails, setTechnicalDetails] = useState<string | null>(null);
+  const [isDebug, setIsDebug] = useState(false);
+
+  const playTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Deteksi mode debug di client
+  useEffect(() => {
+    setIsDebug(
+      typeof window !== "undefined" &&
+        (window.location.search.includes("debug=1") || process.env.NODE_ENV !== "production")
+    );
+  }, []);
+
+  // 1. Kelola siklus hidup blob URL dengan tunda pencabutan (1000ms)
+  useEffect(() => {
+    if (!blob) {
+      setBlobUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    setBlobUrl(url);
+
+    return () => {
+      // Tunda pencabutan agar elemen audio yang sedang membaca buffer tidak terputus
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    };
+  }, [blob]);
+
+  const effectiveSrc = blob ? blobUrl : src && src.trim() ? src.trim() : null;
+
+  // Format menit:detik
+  const formatMs = (ms: number) => {
+    const totalSec = Math.floor(ms / 1000);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  };
+
+  const clearError = () => {
+    setHasPlaybackError(false);
+    setTechnicalDetails(null);
+    if (playTimeoutRef.current) {
+      clearTimeout(playTimeoutRef.current);
+      playTimeoutRef.current = null;
+    }
+  };
+
+  // Reset state saat sumber audio berubah
+  useEffect(() => {
+    clearError();
+    setProgress(0);
+    setPlaying(false);
+    if (durationMs) setActualDuration(durationMs);
+  }, [effectiveSrc, durationMs]);
+
+  // Pasang event listener pada elemen audio
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !effectiveSrc) return;
+
+    const onTimeUpdate = () => {
+      // timeupdate menandakan pemutaran berjalan: hapus watchdog dan error
+      if (playTimeoutRef.current) {
+        clearTimeout(playTimeoutRef.current);
+        playTimeoutRef.current = null;
+      }
+      setHasPlaybackError(false);
+      setTechnicalDetails(null);
+
+      const curMs = audio.currentTime * 1000;
+      setProgress(actualDuration > 0 ? Math.min(Math.max(0, curMs), actualDuration) : Math.max(0, curMs));
+    };
+
+    const onLoadedMetadata = () => {
+      clearError();
+      if (!durationMs && Number.isFinite(audio.duration) && audio.duration < 300) {
+        setActualDuration(audio.duration * 1000);
+      }
+    };
+
+    const onCanPlay = () => {
+      clearError();
+    };
+
+    const onPlaying = () => {
+      if (playTimeoutRef.current) {
+        clearTimeout(playTimeoutRef.current);
+        playTimeoutRef.current = null;
+      }
+      clearError();
+      setPlaying(true);
+    };
+
+    const onEnded = () => {
+      setPlaying(false);
+      setProgress(0);
+      audio.currentTime = 0;
+    };
+
+    const onPause = () => {
+      setPlaying(false);
+    };
+
+    const onError = () => {
+      // Event error pasif dari <audio>: HANYA catat di console.debug, TIDAK tampil di UI
+      console.debug("[AudioPreview] audio error event (passive):", {
+        code: audio.error?.code,
+        message: audio.error?.message,
+        currentSrc: audio.currentSrc,
+        readyState: audio.readyState,
+        networkState: audio.networkState,
+      });
+    };
+
+    audio.addEventListener("timeupdate", onTimeUpdate);
+    audio.addEventListener("loadedmetadata", onLoadedMetadata);
+    audio.addEventListener("canplay", onCanPlay);
+    audio.addEventListener("playing", onPlaying);
+    audio.addEventListener("ended", onEnded);
+    audio.addEventListener("pause", onPause);
+    audio.addEventListener("error", onError);
+
+    return () => {
+      audio.removeEventListener("timeupdate", onTimeUpdate);
+      audio.removeEventListener("loadedmetadata", onLoadedMetadata);
+      audio.removeEventListener("canplay", onCanPlay);
+      audio.removeEventListener("playing", onPlaying);
+      audio.removeEventListener("ended", onEnded);
+      audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("error", onError);
+      if (playTimeoutRef.current) {
+        clearTimeout(playTimeoutRef.current);
+        playTimeoutRef.current = null;
+      }
+    };
+  }, [effectiveSrc, actualDuration, durationMs]);
+
+  const triggerPlaybackError = (audio: HTMLAudioElement, errorDetail: string) => {
+    setPlaying(false);
+    setHasPlaybackError(true);
+    const tech = `Code: ${audio.error?.code ?? "-"} (${errorDetail}), Ready: ${audio.readyState}, Net: ${audio.networkState}`;
+    setTechnicalDetails(tech);
+    console.debug("[AudioPreview] Active playback failure:", {
+      detail: errorDetail,
+      code: audio.error?.code,
+      message: audio.error?.message,
+      currentSrc: audio.currentSrc,
+      readyState: audio.readyState,
+      networkState: audio.networkState,
+    });
+  };
+
+  const startPlayback = (audio: HTMLAudioElement) => {
+    clearError();
+
+    // Watchdog 3 detik: jika tidak ada playing/timeupdate DAN audio.error ada
+    playTimeoutRef.current = setTimeout(() => {
+      if (audio.error) {
+        triggerPlaybackError(audio, `Watchdog 3s timeout with audio error ${audio.error.code}`);
+      }
+    }, 3000);
+
+    audio
+      .play()
+      .then(() => {
+        setPlaying(true);
+      })
+      .catch((err: unknown) => {
+        if (playTimeoutRef.current) {
+          clearTimeout(playTimeoutRef.current);
+          playTimeoutRef.current = null;
+        }
+        const errName = err instanceof Error ? err.name : "";
+        if (errName === "AbortError") {
+          return;
+        }
+        triggerPlaybackError(audio, err instanceof Error ? `${err.name}: ${err.message}` : String(err));
+      });
+  };
+
+  const togglePlay = () => {
+    const audio = audioRef.current;
+    if (!audio || !effectiveSrc) return;
+
+    if (playing) {
+      if (playTimeoutRef.current) {
+        clearTimeout(playTimeoutRef.current);
+        playTimeoutRef.current = null;
+      }
+      audio.pause();
+      setPlaying(false);
+    } else {
+      if (hasPlaybackError) {
+        audio.src = effectiveSrc;
+        audio.load();
+      }
+      startPlayback(audio);
+    }
+  };
+
+  const handleRetry = () => {
+    const audio = audioRef.current;
+    if (!audio || !effectiveSrc) return;
+    clearError();
+    audio.src = effectiveSrc;
+    audio.load();
+    startPlayback(audio);
+  };
+
+  return (
+    <div className={`flex flex-col gap-1.5 ${className}`}>
+      {/* Jangan pernah me-render <audio> tanpa src yang valid */}
+      {effectiveSrc && (
+        <audio
+          ref={audioRef}
+          src={effectiveSrc}
+          preload="metadata"
+          playsInline
+          className="hidden"
+        />
+      )}
+
+      <div className="flex items-center gap-3 bg-black/5 p-3 rounded-xl">
+        <button
+          type="button"
+          onClick={togglePlay}
+          disabled={!effectiveSrc}
+          className="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-40"
+          aria-label={playing ? "Jeda suara" : "Putar suara"}
+        >
+          {playing ? "⏸" : "▶"}
+        </button>
+        <div className="flex-1">
+          <div className="w-full h-2 bg-black/10 rounded-full overflow-hidden relative">
+            <div
+              className="absolute top-0 left-0 h-full bg-black transition-all duration-100 ease-linear"
+              style={{
+                width: actualDuration > 0 ? `${Math.min(100, (progress / actualDuration) * 100)}%` : "0%",
+              }}
+            />
+          </div>
+          <div className="flex justify-between text-[10px] uppercase font-semibold opacity-60 mt-1">
+            <span>{formatMs(progress)}</span>
+            <span>{actualDuration > 0 ? formatMs(actualDuration) : "--:--"}</span>
+          </div>
+        </div>
+      </div>
+
+      {hasPlaybackError && (
+        <div className="flex flex-col items-center gap-1 mt-1">
+          <p className="text-[11px] text-amber-800 text-center font-medium">
+            Suara belum bisa diputar. Ketuk lagi untuk mencoba.
+          </p>
+          <button
+            type="button"
+            onClick={handleRetry}
+            className="text-[11px] font-semibold underline text-gray-700 hover:text-black"
+          >
+            Coba lagi
+          </button>
+          {isDebug && technicalDetails && (
+            <p className="text-[9px] text-red-600 font-mono text-center mt-0.5">
+              [Debug] {technicalDetails}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

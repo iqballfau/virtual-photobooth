@@ -1,0 +1,16 @@
+services:
+  virtual-photobooth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: virtual-photobooth
+    restart: unless-stopped
+    ports:
+      - "3005:3000"
+    env_file:
+      - .env
+    volumes:
+      - nextjs-cache:/app/.cache
+
+volumes:
+  nextjs-cache:
