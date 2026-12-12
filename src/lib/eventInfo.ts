@@ -1,20 +1,37 @@
 import type { EventRecord } from "@/types/booth";
 
 /**
- * Data acara utama yang di-host di photobooth.iqbalfauzan.my.id.
- * Satu sumber kebenaran untuk copywriting UI, metadata (OpenGraph/WhatsApp),
- * dan redirect halaman root. Data teknis (folder Drive, tema warna, status
- * aktif) tetap dibaca dari `events_db.json` di Google Drive.
+ * Teks khusus acara dibaca dari data event (`events_db.json`). Objek fallback di
+ * bawah HANYA dipakai bila field opsional belum diisi di Drive, agar acara utama
+ * tetap tampil lengkap sebelum data Drive diperbarui. Contoh data lengkap:
+ * docs/EVENT_IQBAL_APRILIVIA.json
  */
+type EventTextFields = Pick<
+  EventRecord,
+  "coupleShortName" | "coupleFullNames" | "eventLabel" | "location" | "schedule" | "welcomeMessage"
+> & { eventDate: string };
+
+const EVENT_TEXT_FALLBACKS: Record<string, EventTextFields> = {
+  "iqbal-aprilivia": {
+    coupleShortName: "Iqbal & Aprilivia",
+    coupleFullNames: "Iqbal Fauzan & Aprilivia Ipara Suryana",
+    eventLabel: "PERNIKAHAN INTIMATE",
+    eventDate: "MINGGU, 10 JANUARI 2027",
+    location: "GARUT",
+    schedule: "Akad Nikah: 08.00 - 10.00 WIB",
+    welcomeMessage:
+      "Pernikahan kami digelar secara intimate, hanya bersama keluarga inti. " +
+      "Kehadiranmu tetap terasa dekat lewat foto dan pesan suara yang kamu titipkan di sini.",
+  },
+};
+
+/** Acara utama situs: dipakai untuk redirect "/", metadata global, dan halaman error. */
 export const WEDDING = {
   slug: "iqbal-aprilivia",
-  groomFullName: "Iqbal Fauzan",
-  brideFullName: "Aprilivia Ipara Suryana",
   coupleShort: "Iqbal & Aprilivia",
-  coupleFull: "Iqbal Fauzan & Aprilivia Ipara Suryana",
   dateLabel: "10 Januari 2027",
-  akadTime: "08:00 – 10:00 WIB",
   location: "Garut",
+  akadTime: "08.00 - 10.00 WIB",
   siteUrl: "https://photobooth.iqbalfauzan.my.id",
 } as const;
 
@@ -31,42 +48,40 @@ export const SITE_DESCRIPTION =
 
 export interface EventDisplay {
   coupleName: string;
+  coupleFullNames: string | null;
+  eventLabel: string | null;
   dateLabel: string;
   location: string | null;
-  akadTime: string | null;
+  schedule: string | null;
   /** Kalimat sambutan di layar cover */
   intro: string;
-  /** Kutipan/doa pendek di bawah foto cover */
+  /** Kutipan/doa pendek */
   quote: string;
-  isWedding: boolean;
+  /** True bila acara punya teks personal (label acara) -> copywriting intimate dipakai */
+  personalized: boolean;
 }
 
-/**
- * Teks tampilan untuk sebuah acara. Untuk acara Iqbal & Aprilivia dipakai data
- * di atas (agar UI tetap benar walau `events_db.json` belum diperbarui);
- * acara lain tetap memakai data dari Drive.
- */
+const clean = (v: string | undefined | null): string | null => {
+  const t = v?.trim();
+  return t ? t : null;
+};
+
+/** Gabungan data event (prioritas) + fallback per slug + turunan dari field wajib. */
 export function getEventDisplay(event: EventRecord): EventDisplay {
-  if (event.slug === WEDDING.slug) {
-    return {
-      coupleName: WEDDING.coupleShort,
-      dateLabel: WEDDING.dateLabel,
-      location: WEDDING.location,
-      akadTime: WEDDING.akadTime,
-      intro:
-        "Pernikahan kami digelar secara intimate, hanya bersama keluarga inti. " +
-        "Kehadiranmu tetap terasa dekat lewat foto dan pesan suara yang kamu titipkan di sini.",
-      quote: "Terima kasih telah menjadi bagian dari perjalanan kami, meski dari kejauhan.",
-      isWedding: true,
-    };
-  }
+  const fb = EVENT_TEXT_FALLBACKS[event.slug];
+  const eventLabel = clean(event.eventLabel) ?? clean(fb?.eventLabel);
   return {
-    coupleName: event.title.replace(/^Wedding Memories:\s*/i, ""),
-    dateLabel: event.eventDate,
-    location: null,
-    akadTime: null,
-    intro: "",
+    coupleName:
+      clean(event.coupleShortName) ??
+      clean(fb?.coupleShortName) ??
+      event.title.replace(/^Wedding Memories:\s*/i, ""),
+    coupleFullNames: clean(event.coupleFullNames) ?? clean(fb?.coupleFullNames),
+    eventLabel,
+    dateLabel: clean(event.eventDate) ?? fb?.eventDate ?? "",
+    location: clean(event.location) ?? clean(fb?.location),
+    schedule: clean(event.schedule) ?? clean(fb?.schedule),
+    intro: clean(event.welcomeMessage) ?? clean(fb?.welcomeMessage) ?? "",
     quote: event.quote,
-    isWedding: false,
+    personalized: eventLabel !== null,
   };
 }

@@ -20,7 +20,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
     >
       <div>
         <p className="text-xs uppercase tracking-[0.25em] opacity-80">
-          {display.isWedding ? "Intimate Wedding" : "Wedding Memories"}
+          {display.eventLabel ?? "Wedding Memories"}
         </p>
         <h1 className="mt-1 text-2xl font-serif font-bold">{display.coupleName}</h1>
         {display.intro && (
@@ -42,10 +42,10 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
             <CalendarHeart className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             {display.dateLabel}
           </span>
-          {display.akadTime && (
+          {display.schedule && (
             <span className="inline-flex items-center tracking-wider">
               <Clock className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
-              Akad Nikah {display.akadTime}
+              {display.schedule}
             </span>
           )}
           {display.location && (
@@ -66,7 +66,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
           style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
         >
           <Plus className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
-          {display.isWedding ? "Kirim Foto & Doa" : "Tambahkan Momen"}
+          {display.personalized ? "Kirim Foto & Doa" : "Tambahkan Momen"}
         </button>
         <button
           type="button"
@@ -75,7 +75,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
           style={{ borderColor: event.theme.textOnDark, color: event.theme.textOnDark }}
         >
           <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
-          {display.isWedding ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
+          {display.personalized ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
         </button>
       </div>
     </div>

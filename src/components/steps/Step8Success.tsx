@@ -84,8 +84,8 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
       <CheckCircle2 className="w-12 h-12 text-white/90 mb-3" strokeWidth={1.5} aria-hidden="true" />
       <h2 className="text-2xl font-serif font-bold">Terima Kasih, {memory.guestName}!</h2>
       <p className="mt-2 max-w-xs text-sm opacity-85 leading-relaxed">
-        {display.isWedding
-          ? `Foto dan doamu sudah sampai untuk ${display.coupleName}. Meski tak bisa hadir di ${display.location}, kehangatanmu ikut menemani hari bahagia kami.`
+        {display.personalized
+          ? `Foto dan doamu sudah sampai untuk ${display.coupleName}. Meski tak bisa hadir langsung, kehangatanmu ikut menemani hari bahagia kami.`
           : "Kenanganmu sudah tersimpan di galeri acara."}
       </p>
 
@@ -117,7 +117,7 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
           style={{ borderColor: event.theme.textOnDark, color: event.theme.textOnDark }}
         >
           <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
-          {display.isWedding ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
+          {display.personalized ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
         </button>
 
         <button

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_TITLE, WEDDING } from "@/lib/eventInfo";
 
@@ -23,9 +24,40 @@ export const metadata: Metadata = {
   },
 };
 
+// Font tema "stationery-gold". Hanya mendefinisikan CSS variable di <html>;
+// baru dipakai di bawah [data-theme="stationery-gold"], jadi acara lain tidak berubah.
+const weddingSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-wedding-sans",
+  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+});
+
+const weddingSerif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-wedding-serif",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+
+const weddingScript = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  preload: false,
+  variable: "--font-wedding-script",
+  fallback: ["cursive"],
+});
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id">
+    <html
+      lang="id"
+      className={`${weddingSans.variable} ${weddingSerif.variable} ${weddingScript.variable}`}
+    >
       <body className="antialiased">{children}</body>
     </html>
   );

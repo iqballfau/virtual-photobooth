@@ -43,6 +43,22 @@ export interface EventRecord {
   audiosFolderId: string;
   memoriesJsonFileId: string;
   isActive: boolean;
+
+  /* --- Opsional (acara lama tetap valid tanpa field ini) --- */
+  /** Id preset tema visual, mis. "stationery-gold". Tidak ada = fallback per slug. */
+  themePreset?: string;
+  /** Nama panggilan pasangan, mis. "Iqbal & Aprilivia". Fallback: `title`. */
+  coupleShortName?: string;
+  /** Nama lengkap pasangan. */
+  coupleFullNames?: string;
+  /** Label jenis acara, mis. "PERNIKAHAN INTIMATE". */
+  eventLabel?: string;
+  /** Lokasi singkat, mis. "GARUT". */
+  location?: string;
+  /** Jadwal, mis. "Akad Nikah: 08.00 - 10.00 WIB". */
+  schedule?: string;
+  /** Sambutan singkat untuk tamu di layar cover. */
+  welcomeMessage?: string;
 }
 
 /* ----------------------------- Memories ----------------------------- */

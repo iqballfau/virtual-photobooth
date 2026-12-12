@@ -50,7 +50,7 @@ export function Step1Splash({ event, onOpen }: Props) {
       )}
 
       <p className="text-xs uppercase tracking-[0.25em] opacity-80 mt-10">
-        {display.isWedding ? "The Intimate Wedding of" : "Wedding Memories"}
+        {display.eventLabel ?? "Wedding Memories"}
       </p>
       <h1 className="mt-2 text-3xl font-serif font-bold">{display.coupleName}</h1>
       {display.location && (
@@ -69,7 +69,7 @@ export function Step1Splash({ event, onOpen }: Props) {
       >
         <Mail className="w-10 h-10 mb-1 opacity-90" strokeWidth={1.5} aria-hidden="true" />
         <span className="mt-2 text-xs tracking-widest uppercase opacity-90">{display.dateLabel}</span>
-        {display.isWedding && (
+        {display.personalized && (
           <span className="mt-1 text-[10px] tracking-wider opacity-75">Sebuah undangan doa untukmu</span>
         )}
       </div>
@@ -77,7 +77,7 @@ export function Step1Splash({ event, onOpen }: Props) {
       <p className="mt-10 text-xs uppercase tracking-[0.2em] animate-pulse opacity-90">
         Ketuk untuk Membuka
       </p>
-      {display.isWedding && (
+      {display.personalized && (
         <p className="mt-3 max-w-xs text-[11px] leading-relaxed opacity-70">
           Dari mana pun kamu berada, ikut rayakan hari bahagia kami.
         </p>

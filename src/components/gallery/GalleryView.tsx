@@ -85,7 +85,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
           <div className="text-center py-16 opacity-75">
             <Images className="w-12 h-12 mx-auto mb-3 opacity-40" strokeWidth={1.5} aria-hidden="true" />
             <p className="text-sm">Belum ada doa dan kenangan yang dibagikan.</p>
-            {display.isWedding && (
+            {display.personalized && (
               <p className="mt-1 text-xs opacity-80 max-w-xs mx-auto leading-relaxed">
                 Kirimkan foto dan pesan suaramu untuk {display.coupleName}, jadilah yang pertama menitipkan doa.
               </p>

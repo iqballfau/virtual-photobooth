@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { draftStore } from "@/lib/draftStore";
 import { DEFAULT_FRAME_ID } from "@/lib/frameConfig";
 import { markUploadDone, cooldownRemainingSeconds } from "@/lib/uploadClient";
+import { applyThemePreset, resolveThemePreset } from "@/lib/themePresets";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { GalleryView } from "./gallery/GalleryView";
 import { Step1Splash } from "./steps/Step1Splash";
@@ -17,7 +18,10 @@ import { Step8Success } from "./steps/Step8Success";
 
 type ViewState = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | "gallery";
 
-export function BoothFlow({ event }: { event: EventRecord }) {
+export function BoothFlow({ event: rawEvent }: { event: EventRecord }) {
+  // Preset tema (jika ada) menimpa warna event.theme; acara tanpa preset memakai objek asli.
+  const themePreset = resolveThemePreset(rawEvent);
+  const event = useMemo(() => applyThemePreset(rawEvent, themePreset), [rawEvent, themePreset]);
   const [view, setView] = useState<ViewState>(1);
   const [lastMemory, setLastMemory] = useState<MemoryRecord | null>(null);
   const [lastMerged, setLastMerged] = useState<Blob | null>(null);
@@ -148,9 +152,16 @@ export function BoothFlow({ event }: { event: EventRecord }) {
     );
   };
 
-  return (
+  const stepView = (
     <div key={view} className="w-full min-h-dvh animate-step-in">
       {renderCurrentStep()}
     </div>
   );
+
+  // Tanpa preset: JSX identik dengan sebelumnya (tidak ada wrapper tambahan).
+  if (!themePreset) return stepView;
+
+  // Wrapper scope tema berada DI LUAR elemen beranimasi (transform) agar lapisan
+  // `position: fixed` (latar ornamen) tetap relatif ke viewport.
+  return <div data-theme={themePreset}>{stepView}</div>;
 }
