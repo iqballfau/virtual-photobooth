@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Mail, Copy } from "lucide-react";
 import type { EventRecord } from "@/types/booth";
 
 interface Props {
@@ -28,16 +29,19 @@ export function Step1Splash({ event, onOpen }: Props) {
     <button
       type="button"
       onClick={onOpen}
-      className="min-h-screen w-full flex flex-col items-center justify-center p-6 text-center transition-opacity active:opacity-90 relative"
+      className="min-h-dvh w-full flex flex-col items-center justify-center p-6 text-center transition-all duration-150 active:scale-[0.99] relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
       style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
+      aria-label="Ketuk untuk membuka photobooth"
     >
       {inApp && (
         <div className="absolute top-0 left-0 right-0 bg-amber-100 text-amber-900 p-3 text-xs flex flex-col items-center gap-2 z-10 shadow">
           <p>Browser bawaan aplikasi dapat membuat kamera error.</p>
           <button
+            type="button"
             onClick={handleCopyLink}
-            className="px-4 py-1.5 bg-white text-black font-semibold rounded-full shadow"
+            className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] bg-white text-black font-semibold rounded-full shadow transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
           >
+            <Copy className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             Salin Link (Buka di Chrome/Safari)
           </button>
         </div>
@@ -47,13 +51,13 @@ export function Step1Splash({ event, onOpen }: Props) {
       <h1 className="mt-2 text-3xl font-serif font-bold">{event.title.replace(/^Wedding Memories:\s*/i, "")}</h1>
 
       <div
-        className="mt-10 w-56 h-36 rounded-xl border-2 flex flex-col items-center justify-center shadow-lg relative"
+        className="mt-10 w-56 h-36 rounded-2xl border-2 flex flex-col items-center justify-center shadow-lg relative transition-transform duration-200"
         style={{
           borderColor: event.theme.textOnDark,
           backgroundColor: "rgba(255,255,255,0.06)",
         }}
       >
-        <span className="text-4xl">✉️</span>
+        <Mail className="w-10 h-10 mb-1 opacity-90" strokeWidth={1.5} aria-hidden="true" />
         <span className="mt-2 text-xs tracking-widest uppercase opacity-90">{event.eventDate}</span>
       </div>
 

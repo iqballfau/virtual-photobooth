@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { CheckCircle2, Clock, Download, Images, ArrowLeft } from "lucide-react";
 import { cooldownRemainingSeconds } from "@/lib/uploadClient";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { SafeImage } from "@/components/SafeImage";
@@ -68,15 +69,17 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
 
   return (
     <div
-      className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-8 text-center"
+      className="min-h-dvh w-full flex flex-col items-center justify-center px-6 py-8 text-center"
       style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
     >
       {cooldown > 0 && (
-        <span className="px-3 py-1 rounded-full text-xs bg-white/15 mb-4">
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs bg-white/15 mb-3">
+          <Clock className="w-3.5 h-3.5 mr-1.5 opacity-80" strokeWidth={1.75} aria-hidden="true" />
           Cooldown foto berikutnya: {formatSec(cooldown)}
         </span>
       )}
 
+      <CheckCircle2 className="w-12 h-12 text-white/90 mb-3" strokeWidth={1.5} aria-hidden="true" />
       <h2 className="text-2xl font-serif font-bold">Terima Kasih, {memory.guestName}!</h2>
       <p className="mt-1 text-xs opacity-80">Kenanganmu sudah tersimpan di galeri acara.</p>
 
@@ -94,26 +97,29 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
         <button
           type="button"
           onClick={handleDownload}
-          className="w-full py-3.5 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md"
+          className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
         >
+          <Download className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
           Unduh Softfile
         </button>
 
         <button
           type="button"
           onClick={onOpenGallery}
-          className="w-full py-3 rounded-full font-medium text-sm tracking-wider uppercase border"
+          className="w-full min-h-[44px] py-3 px-4 rounded-full font-medium text-sm tracking-wider uppercase border transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           style={{ borderColor: event.theme.textOnDark, color: event.theme.textOnDark }}
         >
+          <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
           Jelajahi Kenangan
         </button>
 
         <button
           type="button"
           onClick={onBackHome}
-          className="mt-1 text-xs opacity-75 underline"
+          className="mt-1 min-h-[44px] inline-flex items-center justify-center text-xs opacity-75 hover:opacity-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded"
         >
+          <ArrowLeft className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} aria-hidden="true" />
           Kembali ke Halaman Utama
         </button>
       </div>

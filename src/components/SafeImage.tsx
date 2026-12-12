@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AlertCircle, RefreshCw } from "lucide-react";
 
 interface Props {
   src: string;
@@ -18,24 +19,27 @@ interface Props {
 export function SafeImage({ src, alt, className = "", errorClassName, loading }: Props) {
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-2 bg-black/5 text-center p-3 ${errorClassName ?? className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-black/5 text-center p-4 min-h-[120px] rounded-xl ${errorClassName ?? className}`}
         role="img"
         aria-label={alt}
       >
-        <span className="text-xs opacity-70">Foto gagal dimuat</span>
+        <AlertCircle className="w-5 h-5 text-amber-700/80" strokeWidth={1.5} aria-hidden="true" />
+        <span className="text-xs opacity-75">Foto gagal dimuat</span>
         {/* span (bukan button) agar valid bila dipakai di dalam <button>/<a> */}
         <span
           role="button"
           tabIndex={0}
-          className="text-[11px] font-semibold uppercase tracking-wider underline cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider underline cursor-pointer py-1.5 px-3 rounded-full hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
             setFailed(false);
+            setIsLoaded(false);
             setAttempt((n) => n + 1);
           }}
           onKeyDown={(e) => {
@@ -43,10 +47,12 @@ export function SafeImage({ src, alt, className = "", errorClassName, loading }:
               e.preventDefault();
               e.stopPropagation();
               setFailed(false);
+              setIsLoaded(false);
               setAttempt((n) => n + 1);
             }
           }}
         >
+          <RefreshCw className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
           Coba lagi
         </span>
       </div>
@@ -56,14 +62,20 @@ export function SafeImage({ src, alt, className = "", errorClassName, loading }:
   const finalSrc = attempt > 0 ? `${src}${src.includes("?") ? "&" : "?"}r=${attempt}` : src;
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={finalSrc}
-      alt={alt}
-      loading={loading}
-      referrerPolicy="no-referrer"
-      className={className}
-      onError={() => setFailed(true)}
-    />
+    <div className="relative overflow-hidden">
+      {!isLoaded && (
+        <div className={`absolute inset-0 bg-neutral-200/60 animate-pulse ${className}`} />
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={finalSrc}
+        alt={alt}
+        loading={loading}
+        referrerPolicy="no-referrer"
+        className={`${className} transition-opacity duration-200 ${isLoaded ? "opacity-100" : "opacity-0"}`}
+        onLoad={() => setIsLoaded(true)}
+        onError={() => setFailed(true)}
+      />
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Play, Pause } from "lucide-react";
 
 export interface AudioPreviewProps {
   src?: string;
@@ -249,10 +250,14 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
           type="button"
           onClick={togglePlay}
           disabled={!effectiveSrc}
-          className="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-40"
+          className="w-11 h-11 min-w-[44px] min-h-[44px] flex-shrink-0 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-40 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
           aria-label={playing ? "Jeda suara" : "Putar suara"}
         >
-          {playing ? "⏸" : "▶"}
+          {playing ? (
+            <Pause className="w-4 h-4 fill-current" strokeWidth={1.75} aria-hidden="true" />
+          ) : (
+            <Play className="w-4 h-4 fill-current ml-0.5" strokeWidth={1.75} aria-hidden="true" />
+          )}
         </button>
         <div className="flex-1">
           <div className="w-full h-2 bg-black/10 rounded-full overflow-hidden relative">
@@ -278,7 +283,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
           <button
             type="button"
             onClick={handleRetry}
-            className="text-[11px] font-semibold underline text-gray-700 hover:text-black"
+            className="text-[11px] font-semibold underline text-gray-700 hover:text-black py-1 px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded"
           >
             Coba lagi
           </button>

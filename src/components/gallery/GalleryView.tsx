@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft, Plus, Mic, Images, Loader2 } from "lucide-react";
 import type { EventRecord, GalleryResponse, MemoryRecord } from "@/types/booth";
 import { MemoryDetailModal } from "./MemoryDetailModal";
 import { SafeImage } from "@/components/SafeImage";
@@ -47,21 +48,28 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
 
   return (
     <div
-      className="min-h-screen w-full px-5 py-6"
+      className="min-h-dvh w-full px-5 py-6"
       style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
     >
       <header className="max-w-3xl mx-auto flex items-center justify-between mb-6">
-        <button type="button" onClick={onBack} className="text-sm font-medium opacity-80">
-          ← Kembali
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg"
+          aria-label="Kembali ke halaman utama"
+        >
+          <ArrowLeft className="w-4 h-4 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
+          Kembali
         </button>
         <h1 className="text-base font-serif font-bold">Jelajahi Kenangan</h1>
         <button
           type="button"
           onClick={onAddMoment}
-          className="px-3 py-1.5 rounded-full text-xs font-semibold"
+          className="inline-flex items-center min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
           style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
         >
-          + Foto
+          <Plus className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} aria-hidden="true" />
+          Foto
         </button>
       </header>
 
@@ -70,13 +78,15 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
 
         {!loading && items.length === 0 && !error && (
           <div className="text-center py-16 opacity-75">
+            <Images className="w-12 h-12 mx-auto mb-3 opacity-40" strokeWidth={1.5} aria-hidden="true" />
             <p className="text-sm">Belum ada kenangan yang dibagikan.</p>
             <button
               type="button"
               onClick={onAddMoment}
-              className="mt-4 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider"
+              className="mt-4 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider inline-flex items-center transition active:scale-95 duration-150 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
               style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
             >
+              <Plus className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
               Jadilah yang Pertama
             </button>
           </div>
@@ -88,7 +98,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
               key={item.id}
               type="button"
               onClick={() => setSelected(item)}
-              className="group relative rounded-xl overflow-hidden bg-white shadow text-left"
+              className="group relative rounded-xl overflow-hidden bg-white shadow-sm border border-black/5 text-left transition active:scale-[0.98] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
             >
               <SafeImage
                 src={`/api/photo/${item.photoDriveId}?w=400&e=${encodeURIComponent(event.slug)}`}
@@ -96,9 +106,13 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
                 loading="lazy"
                 className="w-full aspect-[3/4] object-cover"
               />
-              <div className="p-2 flex items-center justify-between gap-1">
+              <div className="p-2.5 flex items-center justify-between gap-1.5">
                 <span className="text-xs font-medium truncate">{item.guestName}</span>
-                {item.audioDriveId && <span className="text-xs">🎙️</span>}
+                {item.audioDriveId && (
+                  <span className="inline-flex items-center text-xs opacity-70" title="Ada rekaman suara">
+                    <Mic className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                )}
               </div>
             </button>
           ))}
@@ -110,9 +124,16 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
               type="button"
               disabled={loading}
               onClick={() => void loadPage(page + 1, true)}
-              className="px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-black/20 disabled:opacity-50"
+              className="min-h-[44px] px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-black/20 disabled:opacity-50 inline-flex items-center justify-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
             >
-              {loading ? "Memuat..." : "Muat Lebih Banyak"}
+              {loading ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+                  Memuat...
+                </>
+              ) : (
+                "Muat Lebih Banyak"
+              )}
             </button>
           </div>
         )}

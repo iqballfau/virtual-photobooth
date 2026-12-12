@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus, Images } from "lucide-react";
 import type { EventRecord } from "@/types/booth";
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
   return (
     <div
-      className="min-h-screen w-full flex flex-col items-center justify-between px-6 py-10 text-center"
+      className="min-h-dvh w-full flex flex-col items-center justify-between px-6 py-10 text-center"
       style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
     >
       <div>
@@ -38,17 +39,19 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
         <button
           type="button"
           onClick={onStart}
-          className="w-full py-3.5 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98]"
+          className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
         >
+          <Plus className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
           Tambahkan Momen
         </button>
         <button
           type="button"
           onClick={onOpenGallery}
-          className="w-full py-3 rounded-full font-medium text-sm tracking-wider uppercase border transition active:scale-[0.98]"
+          className="w-full min-h-[44px] py-3 px-4 rounded-full font-medium text-sm tracking-wider uppercase border transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           style={{ borderColor: event.theme.textOnDark, color: event.theme.textOnDark }}
         >
+          <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
           Jelajahi Kenangan
         </button>
       </div>

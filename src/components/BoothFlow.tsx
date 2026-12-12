@@ -37,112 +37,120 @@ export function BoothFlow({ event }: { event: EventRecord }) {
     setView(3);
   };
 
-  if (view === 1) {
-    return <Step1Splash event={event} onOpen={() => setView(2)} />;
-  }
+  const renderCurrentStep = () => {
+    if (view === 1) {
+      return <Step1Splash event={event} onOpen={() => setView(2)} />;
+    }
 
-  if (view === 2) {
-    return (
-      <Step2Cover
-        event={event}
-        onStart={goToStep3}
-        onOpenGallery={() => setView("gallery")}
-      />
-    );
-  }
+    if (view === 2) {
+      return (
+        <Step2Cover
+          event={event}
+          onStart={goToStep3}
+          onOpenGallery={() => setView("gallery")}
+        />
+      );
+    }
 
-  if (view === 3) {
+    if (view === 3) {
+      return (
+        <Step3Name
+          event={event}
+          initialName={draft.guestName}
+          onBack={() => setView(2)}
+          onNext={(guestName) => {
+            draftStore.update({ guestName });
+            setView(4);
+          }}
+        />
+      );
+    }
+
+    if (view === 4) {
+      return (
+        <Step4Frame
+          event={event}
+          initialFrameId={draft.frameId || DEFAULT_FRAME_ID}
+          onBack={() => setView(3)}
+          onNext={(frameId) => {
+            draftStore.update({ frameId, photos: [], merged: null });
+            setView(5);
+          }}
+        />
+      );
+    }
+
+    if (view === 5) {
+      return (
+        <Step5Camera
+          event={event}
+          frameId={draft.frameId || DEFAULT_FRAME_ID}
+          initialPhotos={draft.photos}
+          onBack={() => setView(4)}
+          onNext={(photos) => {
+            draftStore.update({ photos, merged: null });
+            setView(6);
+          }}
+        />
+      );
+    }
+
+    if (view === 6) {
+      return (
+        <Step6Audio
+          event={event}
+          initialAudio={draft.audio}
+          onBack={() => setView(5)}
+          onNext={(audio) => {
+            draftStore.update({ audio });
+            setView(7);
+          }}
+        />
+      );
+    }
+
+    if (view === 7) {
+      return (
+        <Step7Review
+          event={event}
+          draft={draft}
+          onMergedReady={(merged) => draftStore.update({ merged })}
+          onBack={() => setView(6)}
+          onSuccess={(memory, mergedBlob) => {
+            markUploadDone();
+            setLastMemory(memory);
+            setLastMerged(mergedBlob);
+            draftStore.reset();
+            setView(8);
+          }}
+        />
+      );
+    }
+
+    if (view === 8 && lastMemory) {
+      return (
+        <Step8Success
+          event={event}
+          memory={lastMemory}
+          mergedBlob={lastMerged}
+          onOpenGallery={() => setView("gallery")}
+          onBackHome={() => setView(2)}
+        />
+      );
+    }
+
     return (
-      <Step3Name
+      <GalleryView
         event={event}
-        initialName={draft.guestName}
         onBack={() => setView(2)}
-        onNext={(guestName) => {
-          draftStore.update({ guestName });
-          setView(4);
-        }}
+        onAddMoment={goToStep3}
       />
     );
-  }
-
-  if (view === 4) {
-    return (
-      <Step4Frame
-        event={event}
-        initialFrameId={draft.frameId || DEFAULT_FRAME_ID}
-        onBack={() => setView(3)}
-        onNext={(frameId) => {
-          draftStore.update({ frameId, photos: [], merged: null });
-          setView(5);
-        }}
-      />
-    );
-  }
-
-  if (view === 5) {
-    return (
-      <Step5Camera
-        event={event}
-        frameId={draft.frameId || DEFAULT_FRAME_ID}
-        initialPhotos={draft.photos}
-        onBack={() => setView(4)}
-        onNext={(photos) => {
-          draftStore.update({ photos, merged: null });
-          setView(6);
-        }}
-      />
-    );
-  }
-
-  if (view === 6) {
-    return (
-      <Step6Audio
-        event={event}
-        initialAudio={draft.audio}
-        onBack={() => setView(5)}
-        onNext={(audio) => {
-          draftStore.update({ audio });
-          setView(7);
-        }}
-      />
-    );
-  }
-
-  if (view === 7) {
-    return (
-      <Step7Review
-        event={event}
-        draft={draft}
-        onMergedReady={(merged) => draftStore.update({ merged })}
-        onBack={() => setView(6)}
-        onSuccess={(memory, mergedBlob) => {
-          markUploadDone();
-          setLastMemory(memory);
-          setLastMerged(mergedBlob);
-          draftStore.reset();
-          setView(8);
-        }}
-      />
-    );
-  }
-
-  if (view === 8 && lastMemory) {
-    return (
-      <Step8Success
-        event={event}
-        memory={lastMemory}
-        mergedBlob={lastMerged}
-        onOpenGallery={() => setView("gallery")}
-        onBackHome={() => setView(2)}
-      />
-    );
-  }
+  };
 
   return (
-    <GalleryView
-      event={event}
-      onBack={() => setView(2)}
-      onAddMoment={goToStep3}
-    />
+    <div key={view} className="w-full min-h-dvh animate-step-in">
+      {renderCurrentStep()}
+    </div>
   );
 }

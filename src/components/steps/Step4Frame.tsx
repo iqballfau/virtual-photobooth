@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowLeft, LayoutTemplate } from "lucide-react";
 import { FRAMES, DEFAULT_FRAME_ID } from "@/lib/frameConfig";
 import type { EventRecord } from "@/types/booth";
 
@@ -17,12 +18,18 @@ export function Step4Frame({ event, initialFrameId, onBack, onNext }: Props) {
 
   return (
     <div
-      className="min-h-screen w-full flex flex-col px-6 py-8"
+      className="min-h-dvh w-full flex flex-col px-6 py-6"
       style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
     >
       <header className="flex items-center justify-between">
-        <button type="button" onClick={onBack} className="text-sm font-medium opacity-80">
-          ← Kembali
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg"
+          aria-label="Kembali ke langkah nama"
+        >
+          <ArrowLeft className="w-4 h-4 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
+          Kembali
         </button>
         <span className="text-xs uppercase tracking-widest opacity-60">Langkah 2 / 5</span>
       </header>
@@ -38,7 +45,7 @@ export function Step4Frame({ event, initialFrameId, onBack, onNext }: Props) {
           <img
             src={selected.overlayUrl}
             alt={selected.name}
-            className="max-h-full w-auto rounded-lg shadow-lg bg-neutral-200"
+            className="max-h-full w-auto rounded-lg shadow-lg bg-neutral-200 object-contain"
           />
         </div>
 
@@ -50,7 +57,7 @@ export function Step4Frame({ event, initialFrameId, onBack, onNext }: Props) {
                 key={frame.id}
                 type="button"
                 onClick={() => setSelectedId(frame.id)}
-                className="px-3.5 py-2 rounded-full text-xs font-medium border transition"
+                className="min-h-[44px] px-4 py-2.5 rounded-full text-xs font-medium border transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
                 style={
                   active
                     ? {
@@ -74,9 +81,10 @@ export function Step4Frame({ event, initialFrameId, onBack, onNext }: Props) {
         <button
           type="button"
           onClick={() => onNext(selected.id)}
-          className="mt-6 w-full max-w-xs py-3.5 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md"
+          className="mt-6 w-full max-w-xs min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
           style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
         >
+          <LayoutTemplate className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
           Pilih Bingkai Ini
         </button>
       </div>

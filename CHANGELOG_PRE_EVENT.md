@@ -150,3 +150,34 @@ Sebelum acara berjalan, pastikan menjalankan skenario ini secara langsung menggu
 
 **4. Limitasi Traffic Wi-Fi Venue (Dua HP):**
 - [ ] Hubungkan 2 perangkat ke 1 koneksi WiFi (misal *tethering*). Lakukan upload berurutan. Keduanya harus sukses tanpa terkena error rate limit IP (berkat pelonggaran ke 60/5-menit).
+
+---
+
+## Checklist Tes HP Asli — Poles UI & UX Minimalis
+
+Jalankan pengujian ini di **iPhone Safari (iOS 16+)** dan **Android Chrome** menggunakan jaringan data seluler dan Wi-Fi venue:
+
+**1. Navigasi Penuh & Kamera (Step 1 s/d Step 8):**
+- [ ] Alur penuh Step 1 - 8 terasa halus tanpa kedip (animasi masuk ~280ms berjalan lancar di HP kelas menengah).
+- [ ] Kamera menyala saat masuk Step 5 dan **langsung padam** saat berpindah langkah (indikator lampu hijau/oranye kamera di poni iPhone atau status bar Android padam seketika setelah meninggalkan Step 5).
+- [ ] Tidak ada remount berulang pada viewfinder kamera saat pose diambil.
+- [ ] Voice Note di Step 6 direkam, diputar melalui `<AudioPreview>` tanpa teks error apa pun, dan rekam ulang berfungsi bersih.
+
+**2. Alur Pengiriman Kenangan (Step 7 Review):**
+- [ ] **Ketuk Cepat (Double-Submit):** Ketuk tombol "Bagikan Momen" berkali-kali dengan cepat. Pastikan tombol langsung nonaktif (disabled) pada ketukan pertama melalui guard sinkron (`isSubmittingRef`) dan hanya ada tepat 1 kiriman yang terkirim ke server.
+- [ ] **Indikator Progres Bertahap:** Spinner `Loader2` berputar, dan teks progres berubah berbasis waktu nyata (0-3s "Memproses foto...", 3-10s "Mengunggah kenangan...", >10s "Hampir selesai...", >25s "Koneksi sedang lambat...").
+- [ ] **Overlay Pelindung:** Kartu pratinjau tertutup overlay semi-transparan dengan status jelas; tombol "Kembali" dan kontrol audio tidak dapat ditekan saat pengiriman berlangsung.
+- [ ] **Proteksi Tab:** Saat pengiriman berjalan, coba tutup tab browser; dialog peringatan browser (`beforeunload`) harus muncul.
+- [ ] **Simulasi Jaringan Terputus / Mode Pesawat:** Aktifkan mode pesawat saat mengirim. Sistem harus menampilkan pesan error yang ramah dengan ikon `AlertCircle`, tombol berganti menjadi "Coba Kirim Ulang", draft kenangan (nama, foto, audio) tetap utuh, dan tombol "Kembali" aktif kembali. Kirim ulang setelah koneksi pulih tidak menghasilkan file duplikat (menggunakan `idempotencyKey` yang sama).
+
+**3. Galeri & Modal Kenangan:**
+- [ ] Modal kenangan terbuka dengan animasi halus (`overlay-in` dan `modal-in`).
+- [ ] Saat modal terbuka, scroll body halaman belakang terkunci rapat (tidak bisa scroll halaman di balik modal).
+- [ ] Menekan tombol silang (✕), mengetuk overlay luar hitam, atau menekan tombol `Escape` pada keyboard menutup modal secara instan.
+- [ ] Audio yang sedang berputar di dalam modal otomatis berhenti ketika modal ditutup.
+
+**4. Mode Hemat Daya & Preferensi Aksesibilitas:**
+- [ ] Aktifkan mode "Kurangi Gerakan" (*Reduce Motion*) pada pengaturan HP (iOS: Settings > Accessibility > Motion > Reduce Motion; Android: Settings > Accessibility > Remove animations). Pastikan seluruh animasi CSS otomatis ditiadakan/beralih ke transisi instan tanpa efek translateY/scale.
+- [ ] Semua tombol dan target interaktif memiliki area sentuh minimal 44x44 px dan `focus-visible` ring yang jelas.
+- [ ] Tidak ada emoji atau simbol keyboard karakter mentah yang tersisa di seluruh antarmuka tamu (diverifikasi bersih via `scripts/check-emoji.mjs`).
+
