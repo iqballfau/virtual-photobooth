@@ -4,6 +4,7 @@ import { useEffect, useState, FormEvent } from "react";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { AudioPreview } from "@/components/AudioPreview";
 import { SafeImage } from "@/components/SafeImage";
+import { EventQRCode } from "@/components/admin/EventQRCode";
 
 export default function AdminPage() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -195,25 +196,8 @@ export default function AdminPage() {
             {selectedEvent ? (
               <>
                 <p className="text-xl font-bold">{selectedEvent.title}</p>
-                <div className="mt-2 flex gap-3 text-sm">
-                  <a
-                    href={`/${selectedEvent.slug}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-blue-600 hover:underline inline-flex items-center gap-1"
-                  >
-                    Buka Halaman Tamu ↗
-                  </a>
-                  <button
-                    onClick={() => {
-                      const url = `${window.location.origin}/${selectedEvent.slug}`;
-                      navigator.clipboard.writeText(url);
-                      alert("Link disalin!");
-                    }}
-                    className="text-gray-600 hover:text-black"
-                  >
-                    Salin Link
-                  </button>
+                <div className="mt-4 pt-4 border-t w-full">
+                  <EventQRCode slug={selectedEvent.slug} title={selectedEvent.title} />
                 </div>
               </>
             ) : (
