@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, Copy } from "lucide-react";
+import { Mail, Copy, MapPin } from "lucide-react";
 import type { EventRecord } from "@/types/booth";
+import { getEventDisplay } from "@/lib/eventInfo";
 
 interface Props {
   event: EventRecord;
@@ -11,6 +12,7 @@ interface Props {
 
 export function Step1Splash({ event, onOpen }: Props) {
   const [inApp, setInApp] = useState(false);
+  const display = getEventDisplay(event);
 
   useEffect(() => {
     const ua = navigator.userAgent || navigator.vendor || (window as any).opera;
@@ -47,8 +49,16 @@ export function Step1Splash({ event, onOpen }: Props) {
         </div>
       )}
 
-      <p className="text-xs uppercase tracking-[0.25em] opacity-80 mt-10">Wedding Memories</p>
-      <h1 className="mt-2 text-3xl font-serif font-bold">{event.title.replace(/^Wedding Memories:\s*/i, "")}</h1>
+      <p className="text-xs uppercase tracking-[0.25em] opacity-80 mt-10">
+        {display.isWedding ? "The Intimate Wedding of" : "Wedding Memories"}
+      </p>
+      <h1 className="mt-2 text-3xl font-serif font-bold">{display.coupleName}</h1>
+      {display.location && (
+        <p className="mt-2 inline-flex items-center text-xs tracking-wider opacity-85">
+          <MapPin className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} aria-hidden="true" />
+          {display.location}
+        </p>
+      )}
 
       <div
         className="mt-10 w-56 h-36 rounded-2xl border-2 flex flex-col items-center justify-center shadow-lg relative transition-transform duration-200"
@@ -58,12 +68,20 @@ export function Step1Splash({ event, onOpen }: Props) {
         }}
       >
         <Mail className="w-10 h-10 mb-1 opacity-90" strokeWidth={1.5} aria-hidden="true" />
-        <span className="mt-2 text-xs tracking-widest uppercase opacity-90">{event.eventDate}</span>
+        <span className="mt-2 text-xs tracking-widest uppercase opacity-90">{display.dateLabel}</span>
+        {display.isWedding && (
+          <span className="mt-1 text-[10px] tracking-wider opacity-75">Sebuah undangan doa untukmu</span>
+        )}
       </div>
 
       <p className="mt-10 text-xs uppercase tracking-[0.2em] animate-pulse opacity-90">
         Ketuk untuk Membuka
       </p>
+      {display.isWedding && (
+        <p className="mt-3 max-w-xs text-[11px] leading-relaxed opacity-70">
+          Dari mana pun kamu berada, ikut rayakan hari bahagia kami.
+        </p>
+      )}
     </button>
   );
 }

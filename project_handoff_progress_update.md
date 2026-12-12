@@ -58,7 +58,7 @@
 
   * `src/components/gallery/GalleryView.tsx` & `MemoryDetailModal.tsx`.
 
-  * **Hasil Tes Lokal:** Koneksi Google Drive (`events_db.json`), UI, akses kamera, countdown, dan alur hingga preview sudah berjalan di `http://localhost:3000/fatimah-naufal`.
+  * **Hasil Tes Lokal:** Koneksi Google Drive (`events_db.json`), UI, akses kamera, countdown, dan alur hingga preview sudah berjalan di `http://localhost:3000/iqbal-aprilivia`.
 
 ## 2. Masalah Aktif yang Perlu Dicek Pertama Kali
 

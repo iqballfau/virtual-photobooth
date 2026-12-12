@@ -194,10 +194,10 @@ Cocok untuk satu foto utama dengan bingkai ornamen di sekelilingnya.
 |  (Amplop Pembuka)     |      |  (Halaman Sambutan)   |      |  (Input Nama Tamu)    |
 +-----------------------+      +-----------------------+      +-----------------------+
 |   WEDDING MEMORIES    |      |   WEDDING MEMORIES    |      | <-- WEDDING MEMORIES  |
-|   Fatimah & Naufal    |      |   Fatimah & Naufal    |      |   Fatimah & Naufal    |
+|   Iqbal & Aprilivia   |      |   Iqbal & Aprilivia   |      |   Iqbal & Aprilivia   |
 |     +-----------+     | Tap  |  +-----------------+  | Btn  |      DARI SIAPA       |
 |     | \   A   / |     | ===> |  |  [Foto Couple]  |  | ===> |    KENANGAN INI?      |
-|     |  \ ( ) /  |     |      |  |   01 JULI 2026  |  |      |  [ Nama kamu...    ]  |
+|     |  \ ( ) /  |     |      |  | 10 JANUARI 2027 |  |      |  [ Nama kamu...    ]  |
 |     +-----------+     |      |  +-----------------+  |      |  [    SELANJUTNYA    ] |
 |  KETUK UNTUK MEMBUKA  |      | [  TAMBAHKAN MOMEN  ] |      +-----------------------+
 +-----------------------+      |   Jelajahi Kenangan   |                  |
@@ -263,9 +263,9 @@ Dapat diakses dari **Step 2 (Cover)** maupun **Step 8 (Layar Sukses)** melalui t
 [
   {
     "id": "evt-001",
-    "slug": "fatimah-naufal",
-    "title": "Wedding Memories: Fatimah & Naufal",
-    "eventDate": "01 JULI 2026",
+    "slug": "iqbal-aprilivia",
+    "title": "Wedding Memories: Iqbal & Aprilivia",
+    "eventDate": "10 JANUARI 2027",
     "quote": "Abadikan setiap momen indah dan ciptakan kenangan bersama",
     "theme": {
       "bgPrimary": "#5C161D",
@@ -291,8 +291,8 @@ Dapat diakses dari **Step 2 (Cover)** maupun **Step 8 (Layar Sukses)** melalui t
 [
   {
     "id": "mem-1750000001",
-    "eventSlug": "fatimah-naufal",
-    "guestName": "Iqbal Fauzan",
+    "eventSlug": "iqbal-aprilivia",
+    "guestName": "Nama Tamu",
     "frameId": "frame-2strip-1080x1620",
     "photoDriveId": "<FILE_ID_FOTO_DI_DRIVE>",
     "audioDriveId": "<FILE_ID_AUDIO_DI_DRIVE_ATAU_NULL>",

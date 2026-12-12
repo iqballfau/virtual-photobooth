@@ -1,26 +1,43 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getEventBySlug } from "@/lib/driveDb";
 import { BoothFlow } from "@/components/BoothFlow";
-import { AlertCircle } from "lucide-react";
+import { SITE_DESCRIPTION, SITE_TITLE, WEDDING } from "@/lib/eventInfo";
 
-export default async function EventPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+type PageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  if (slug === WEDDING.slug) {
+    return {
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      alternates: { canonical: `/${WEDDING.slug}` },
+      openGraph: {
+        type: "website",
+        locale: "id_ID",
+        siteName: "Virtual Photobooth",
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        url: `/${WEDDING.slug}`,
+        images: [{ url: "/images/cover-default.jpg", width: 800, height: 1000, alt: SITE_TITLE }],
+      },
+    };
+  }
+
+  // Acara lain: judul dari Drive; bila gagal dibaca, pakai metadata default dari layout.
+  const event = await getEventBySlug(slug).catch(() => null);
+  if (!event) return {};
+  const title = `${event.title.replace(/^Wedding Memories:\s*/i, "")} — Virtual Photobooth`;
+  return { title, openGraph: { title, url: `/${event.slug}` } };
+}
+
+export default async function EventPage({ params }: PageProps) {
   const { slug } = await params;
   const event = await getEventBySlug(slug);
 
-  if (!event) {
-    return (
-      <main className="min-h-dvh flex items-center justify-center p-6 text-center">
-        <div>
-          <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-3" strokeWidth={1.5} aria-hidden="true" />
-          <h1 className="text-2xl font-bold">Acara tidak ditemukan</h1>
-          <p className="mt-2 text-sm opacity-75">Slug: {slug}</p>
-        </div>
-      </main>
-    );
-  }
+  if (!event) notFound();
 
   return <BoothFlow event={event} />;
 }

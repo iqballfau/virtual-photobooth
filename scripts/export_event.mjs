@@ -17,6 +17,7 @@ const includeHidden = values["include-hidden"];
 
 if (!slug) {
   console.error("Gunakan: node scripts/export_event.mjs --slug <slug-acara> [--include-hidden]");
+  console.error("Contoh:  node scripts/export_event.mjs --slug iqbal-aprilivia");
   process.exit(1);
 }
 

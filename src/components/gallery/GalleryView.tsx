@@ -5,6 +5,7 @@ import { ArrowLeft, Plus, Mic, Images, Loader2 } from "lucide-react";
 import type { EventRecord, GalleryResponse, MemoryRecord } from "@/types/booth";
 import { MemoryDetailModal } from "./MemoryDetailModal";
 import { SafeImage } from "@/components/SafeImage";
+import { getEventDisplay } from "@/lib/eventInfo";
 
 interface Props {
   event: EventRecord;
@@ -19,6 +20,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<MemoryRecord | null>(null);
+  const display = getEventDisplay(event);
 
   const loadPage = useCallback(
     async (nextPage: number, append: boolean) => {
@@ -61,7 +63,10 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
           <ArrowLeft className="w-4 h-4 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
           Kembali
         </button>
-        <h1 className="text-base font-serif font-bold">Jelajahi Kenangan</h1>
+        <div className="text-center">
+          <h1 className="text-base font-serif font-bold">Doa & Kenangan</h1>
+          <p className="text-[10px] uppercase tracking-[0.2em] opacity-60">{display.coupleName}</p>
+        </div>
         <button
           type="button"
           onClick={onAddMoment}
@@ -79,7 +84,12 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
         {!loading && items.length === 0 && !error && (
           <div className="text-center py-16 opacity-75">
             <Images className="w-12 h-12 mx-auto mb-3 opacity-40" strokeWidth={1.5} aria-hidden="true" />
-            <p className="text-sm">Belum ada kenangan yang dibagikan.</p>
+            <p className="text-sm">Belum ada doa dan kenangan yang dibagikan.</p>
+            {display.isWedding && (
+              <p className="mt-1 text-xs opacity-80 max-w-xs mx-auto leading-relaxed">
+                Kirimkan foto dan pesan suaramu untuk {display.coupleName}, jadilah yang pertama menitipkan doa.
+              </p>
+            )}
             <button
               type="button"
               onClick={onAddMoment}

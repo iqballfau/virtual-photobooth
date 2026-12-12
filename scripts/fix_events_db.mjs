@@ -1,4 +1,42 @@
+/**
+ * scripts/fix_events_db.mjs
+ * Memperbarui entri acara "iqbal-aprilivia" di events_db.json (Google Drive).
+ *
+ * Default: DRY-RUN (hanya menampilkan hasil). Tambahkan --apply untuk menyimpan.
+ *
+ * Contoh:
+ *   node scripts/fix_events_db.mjs
+ *   node scripts/fix_events_db.mjs --apply \
+ *     --drive-folder <id> --photos-folder <id> --audios-folder <id> --memories-file <id>
+ *   # Mengganti slug entri lama (mis. acara template) menjadi iqbal-aprilivia:
+ *   node scripts/fix_events_db.mjs --rename-from <slug-lama> --apply
+ *
+ * Catatan: ID folder Drive TIDAK diisi otomatis. Gunakan folder/memories.json
+ * baru agar kenangan acara lain tidak ikut tampil di galeri.
+ */
 import fs from "fs";
+import { parseArgs } from "util";
+
+const SLUG = "iqbal-aprilivia";
+const EVENT_FIELDS = {
+  slug: SLUG,
+  title: "Wedding Memories: Iqbal & Aprilivia",
+  eventDate: "10 JANUARI 2027",
+  quote: "Terima kasih telah menjadi bagian dari perjalanan kami, meski dari kejauhan.",
+  coverImageUrl: "/images/cover-default.jpg",
+  isActive: true,
+};
+
+const { values } = parseArgs({
+  options: {
+    apply: { type: "boolean" },
+    "rename-from": { type: "string" },
+    "drive-folder": { type: "string" },
+    "photos-folder": { type: "string" },
+    "audios-folder": { type: "string" },
+    "memories-file": { type: "string" },
+  },
+});
 
 const envContent = fs.readFileSync(".env.local", "utf-8");
 for (const line of envContent.split("\n")) {
@@ -26,24 +64,37 @@ async function fixEventsDb() {
   const { access_token } = await tokenRes.json();
   const fileId = process.env.GOOGLE_EVENTS_DB_FILE_ID;
 
-  // 1. Read current events_db.json
+  // 1. Baca events_db.json saat ini
   const readRes = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
     headers: { Authorization: `Bearer ${access_token}` },
   });
   const events = await readRes.json();
-  console.log("Current events_db:", events);
 
-  // 2. Update placeholders with actual IDs
-  for (const ev of events) {
-    if (ev.slug === "fatimah-naufal") {
-      ev.driveFolderId = "1IB3iwMFN1gjYIpcTy1PPiqVdDgb3tN45";
-      ev.photosFolderId = "1ZjVRPNbd-Chx4alCCNfwByzf_EIp7iP5";
-      ev.audiosFolderId = "1xOYjubKZnMyab1ZlnDMzyKNEoyP7NBvA";
-      ev.memoriesJsonFileId = "1qRmc3f9U2fuKqVaZ-8_9k0TaF6aD_Svt";
-    }
+  // 2. Cari entri target (atau entri lama yang akan di-rename)
+  const sourceSlug = values["rename-from"] || SLUG;
+  const ev = events.find((e) => e.slug === sourceSlug);
+  if (!ev) {
+    console.error(`Entri dengan slug "${sourceSlug}" tidak ditemukan. Slug yang ada:`, events.map((e) => e.slug));
+    process.exit(1);
+  }
+  if (sourceSlug !== SLUG && events.some((e) => e.slug === SLUG)) {
+    console.error(`Slug "${SLUG}" sudah ada; hapus/ubah salah satu entri secara manual.`);
+    process.exit(1);
   }
 
-  // 3. Save back to Google Drive
+  Object.assign(ev, EVENT_FIELDS);
+  if (values["drive-folder"]) ev.driveFolderId = values["drive-folder"];
+  if (values["photos-folder"]) ev.photosFolderId = values["photos-folder"];
+  if (values["audios-folder"]) ev.audiosFolderId = values["audios-folder"];
+  if (values["memories-file"]) ev.memoriesJsonFileId = values["memories-file"];
+
+  console.log("Entri setelah diperbarui:", JSON.stringify(ev, null, 2));
+  if (!values.apply) {
+    console.log("\nDRY-RUN: tidak ada yang disimpan. Jalankan ulang dengan --apply untuk menyimpan.");
+    return;
+  }
+
+  // 3. Simpan kembali ke Google Drive
   const patchRes = await fetch(
     `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,
     {
@@ -59,9 +110,7 @@ async function fixEventsDb() {
   if (!patchRes.ok) {
     console.error("Patch failed:", patchRes.status, await patchRes.text());
   } else {
-    console.log("Successfully updated events_db.json on Google Drive!");
-    const updated = await patchRes.json();
-    console.log("Updated response:", updated);
+    console.log("Berhasil memperbarui events_db.json di Google Drive.");
   }
 }
 

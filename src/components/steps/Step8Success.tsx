@@ -5,6 +5,7 @@ import { CheckCircle2, Clock, Download, Images, ArrowLeft } from "lucide-react";
 import { cooldownRemainingSeconds } from "@/lib/uploadClient";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { SafeImage } from "@/components/SafeImage";
+import { getEventDisplay } from "@/lib/eventInfo";
 
 interface Props {
   event: EventRecord;
@@ -22,6 +23,7 @@ function formatSec(sec: number): string {
 
 export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackHome }: Props) {
   const [cooldown, setCooldown] = useState(() => cooldownRemainingSeconds());
+  const display = getEventDisplay(event);
 
   const localUrl = useMemo(
     () => (mergedBlob ? URL.createObjectURL(mergedBlob) : null),
@@ -52,7 +54,7 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: "Photobooth",
+            title: `Photobooth ${display.coupleName}`,
           });
           return;
         }
@@ -81,7 +83,11 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
 
       <CheckCircle2 className="w-12 h-12 text-white/90 mb-3" strokeWidth={1.5} aria-hidden="true" />
       <h2 className="text-2xl font-serif font-bold">Terima Kasih, {memory.guestName}!</h2>
-      <p className="mt-1 text-xs opacity-80">Kenanganmu sudah tersimpan di galeri acara.</p>
+      <p className="mt-2 max-w-xs text-sm opacity-85 leading-relaxed">
+        {display.isWedding
+          ? `Foto dan doamu sudah sampai untuk ${display.coupleName}. Meski tak bisa hadir di ${display.location}, kehangatanmu ikut menemani hari bahagia kami.`
+          : "Kenanganmu sudah tersimpan di galeri acara."}
+      </p>
 
       <div className="my-5">
         <SafeImage
@@ -111,7 +117,7 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
           style={{ borderColor: event.theme.textOnDark, color: event.theme.textOnDark }}
         >
           <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
-          Jelajahi Kenangan
+          {display.isWedding ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
         </button>
 
         <button

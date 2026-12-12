@@ -39,7 +39,7 @@ Jika deploy terbaru menyebabkan error fatal pada Hari H:
 Atau gunakan tag docker lama jika tersedia.
 
 ## 4. Pasca-acara (Arsip & Penutupan)
-1. **Jalankan Skrip Arsip:** Di laptop lokal, jalankan `node scripts/export_event.mjs --slug <slug-acara>`. (Menyalin semua foto & audio beserta `manifest.csv` ke folder lokal).
+1. **Jalankan Skrip Arsip:** Di laptop lokal, jalankan `node scripts/export_event.mjs --slug iqbal-aprilivia`. (Menyalin semua foto & audio beserta `manifest.csv` ke folder lokal).
 2. **Cadangkan Lokal:** Simpan folder hasil ekspor ke harddisk eksternal atau penyimpanan cloud lain.
 3. **Nonaktifkan Acara:** Buka `events_db.json` di Drive, ubah `"isActive": true` menjadi `"isActive": false` untuk acara tersebut agar tidak menerima unggahan baru lagi.
 
