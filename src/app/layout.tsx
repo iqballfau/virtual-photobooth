@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: "/",
-    images: [{ url: "/images/cover-default.jpg", width: 800, height: 1000, alt: SITE_TITLE }],
+    images: [{ url: "/images/og-iqbal-aprilivia.jpg", width: 1200, height: 630, alt: SITE_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/cover-default.jpg"],
+    images: ["/images/og-iqbal-aprilivia.jpg"],
   },
 };
 
