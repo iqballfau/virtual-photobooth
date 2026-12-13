@@ -24,7 +24,7 @@ export function SafeImage({ src, alt, className = "", errorClassName, loading }:
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-2 bg-black/5 text-center p-4 min-h-[120px] rounded-xl ${errorClassName ?? className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-black/5 text-center p-4 min-h-[120px] rounded-xl wedding:bg-wedding-linen ${errorClassName ?? className}`}
         role="img"
         aria-label={alt}
       >
@@ -34,7 +34,7 @@ export function SafeImage({ src, alt, className = "", errorClassName, loading }:
         <span
           role="button"
           tabIndex={0}
-          className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider underline cursor-pointer py-1.5 px-3 rounded-full hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+          className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider underline cursor-pointer py-1.5 px-3 rounded-full hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:text-wedding-maroon wedding:focus-visible:ring-wedding-maroon"
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -64,7 +64,7 @@ export function SafeImage({ src, alt, className = "", errorClassName, loading }:
   return (
     <div className="relative overflow-hidden">
       {!isLoaded && (
-        <div className={`absolute inset-0 bg-neutral-200/60 animate-pulse ${className}`} />
+        <div className={`absolute inset-0 bg-neutral-200/60 animate-pulse wedding:bg-wedding-linen ${className}`} />
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

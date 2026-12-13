@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
         url: `/${WEDDING.slug}`,
-        images: [{ url: "/images/cover-default.jpg", width: 800, height: 1000, alt: SITE_TITLE }],
+        images: [{ url: "/images/og-iqbal-aprilivia.jpg", width: 1200, height: 630, alt: SITE_TITLE }],
       },
     };
   }

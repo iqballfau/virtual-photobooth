@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: [
@@ -7,6 +8,24 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        wedding: {
+          maroon: "rgb(var(--wedding-maroon) / <alpha-value>)",
+          "maroon-deep": "rgb(var(--wedding-maroon-deep) / <alpha-value>)",
+          cream: "rgb(var(--wedding-cream) / <alpha-value>)",
+          linen: "rgb(var(--wedding-linen) / <alpha-value>)",
+          gold: "rgb(var(--wedding-gold) / <alpha-value>)",
+          "gold-soft": "rgb(var(--wedding-gold-soft) / <alpha-value>)",
+          "gold-deep": "rgb(var(--wedding-gold-deep) / <alpha-value>)",
+          ink: "rgb(var(--wedding-ink) / <alpha-value>)",
+        },
+      },
+      fontFamily: {
+        // Utility baru khusus tema; font-serif/font-sans bawaan TIDAK diubah agar acara lain tetap sama.
+        script: ["var(--font-wedding-script)", "'Great Vibes'", "cursive"],
+        "wedding-serif": ["var(--font-wedding-serif)", "'Cormorant Garamond'", "Georgia", "serif"],
+        "wedding-sans": ["var(--font-wedding-sans)", "'Plus Jakarta Sans'", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       keyframes: {
         "step-in": {
           "0%": { opacity: "0", transform: "translateY(8px)" },
@@ -33,7 +52,12 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `wedding:` = hanya berlaku di bawah scope tema stationery-gold; acara lain tidak terpengaruh.
+    plugin(({ addVariant }) => {
+      addVariant("wedding", '[data-theme="stationery-gold"] &');
+    }),
+  ],
 };
 
 export default config;

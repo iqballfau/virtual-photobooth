@@ -18,13 +18,23 @@ import fs from "fs";
 import { parseArgs } from "util";
 
 const SLUG = "iqbal-aprilivia";
+// Sinkron dengan docs/EVENT_IQBAL_APRILIVIA.json (tanpa ID folder).
 const EVENT_FIELDS = {
   slug: SLUG,
   title: "Wedding Memories: Iqbal & Aprilivia",
-  eventDate: "10 JANUARI 2027",
+  eventDate: "MINGGU, 10 JANUARI 2027",
   quote: "Terima kasih telah menjadi bagian dari perjalanan kami, meski dari kejauhan.",
   coverImageUrl: "/images/cover-default.jpg",
   isActive: true,
+  themePreset: "stationery-gold",
+  coupleShortName: "Iqbal & Aprilivia",
+  coupleFullNames: "Iqbal Fauzan & Aprilivia Ipara Suryana",
+  eventLabel: "PERNIKAHAN INTIMATE",
+  location: "GARUT",
+  schedule: "Akad Nikah: 08.00 - 10.00 WIB",
+  welcomeMessage:
+    "Pernikahan kami digelar secara intimate, hanya bersama keluarga inti. " +
+    "Kehadiranmu tetap terasa dekat lewat foto dan pesan suara yang kamu titipkan di sini.",
 };
 
 const { values } = parseArgs({

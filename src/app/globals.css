@@ -3,6 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Palet "Classic Intimate Wedding Stationery" sebagai kanal RGB (dukung opacity Tailwind). */
+    --wedding-maroon: 92 22 29;       /* #5C161D */
+    --wedding-maroon-deep: 67 14 20;  /* #430E14 */
+    --wedding-cream: 248 244 238;     /* #F8F4EE */
+    --wedding-linen: 239 233 224;     /* #EFE9E0 */
+    --wedding-gold: 198 156 69;       /* #C69C45 - dekoratif saja di atas terang */
+    --wedding-gold-soft: 224 190 116; /* #E0BE74 - aksen di atas maroon */
+    --wedding-gold-deep: 132 98 29;   /* #84621D (digelapkan dari #8F6A1F agar >= 4,5:1 di linen) - teks/ikon/batas di atas terang */
+    --wedding-ink: 42 18 21;          /* #2A1215 */
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
   }
@@ -14,6 +26,26 @@
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
   }
+}
+
+/*
+ * Scope tema "stationery-gold". Semua gaya tema berada di bawah selector ini,
+ * sehingga acara tanpa preset tidak terpengaruh sama sekali.
+ */
+[data-theme="stationery-gold"] {
+  color-scheme: light;
+  font-family: var(--font-wedding-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+[data-theme="stationery-gold"] .font-serif {
+  font-family: var(--font-wedding-serif), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* Angka tegak (lining) untuk tanggal/jam; angka old-style Cormorant kurang terbaca di layar kecil. */
+[data-theme="stationery-gold"] .font-serif,
+[data-theme="stationery-gold"] .font-wedding-serif {
+  font-variant-numeric: lining-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

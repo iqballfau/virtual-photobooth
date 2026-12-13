@@ -3,6 +3,9 @@
 import { Plus, Images, CalendarHeart, MapPin, Clock } from "lucide-react";
 import type { EventRecord } from "@/types/booth";
 import { getEventDisplay } from "@/lib/eventInfo";
+import { resolveThemePreset } from "@/lib/themePresets";
+import { StationeryCard } from "@/components/ui/WeddingOrnaments";
+import { InvitationDetails } from "@/components/ui/InvitationDetails";
 
 interface Props {
   event: EventRecord;
@@ -13,6 +16,43 @@ interface Props {
 export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
   const display = getEventDisplay(event);
 
+  if (resolveThemePreset(event) === "stationery-gold") {
+    return (
+      <div className="min-h-dvh w-full flex flex-col items-center justify-center gap-4 px-5 py-4 text-center text-wedding-ink">
+        <StationeryCard className="w-full max-w-sm">
+          <div className="mx-auto mb-2 h-[76px] w-[62px] rounded-t-full border border-wedding-gold p-[3px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={event.coverImageUrl}
+              alt={`Foto ${display.coupleName}`}
+              className="h-full w-full rounded-t-full object-cover"
+            />
+          </div>
+          <InvitationDetails display={display} />
+        </StationeryCard>
+
+        <div className="w-full max-w-sm flex flex-col gap-3">
+          <button
+            type="button"
+            onClick={onStart}
+            className="w-full min-h-[48px] py-3.5 px-4 rounded-full border border-wedding-gold-soft/70 bg-wedding-maroon text-wedding-cream font-semibold text-sm tracking-wider uppercase shadow-sm transition active:scale-[0.98] duration-150 hover:bg-wedding-maroon-deep active:bg-wedding-maroon-deep inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-wedding-linen focus-visible:ring-wedding-maroon"
+          >
+            <Plus className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
+            {display.personalized ? "Kirim Foto & Doa" : "Tambahkan Momen"}
+          </button>
+          <button
+            type="button"
+            onClick={onOpenGallery}
+            className="w-full min-h-[44px] py-3 px-4 rounded-full border border-wedding-maroon/70 text-wedding-maroon font-medium text-sm tracking-wider uppercase transition active:scale-[0.98] duration-150 hover:bg-wedding-maroon/5 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-maroon"
+          >
+            <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
+            {display.personalized ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className="min-h-dvh w-full flex flex-col items-center justify-between px-6 py-10 text-center"
@@ -20,7 +60,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
     >
       <div>
         <p className="text-xs uppercase tracking-[0.25em] opacity-80">
-          {display.isWedding ? "Intimate Wedding" : "Wedding Memories"}
+          {display.eventLabel ?? "Wedding Memories"}
         </p>
         <h1 className="mt-1 text-2xl font-serif font-bold">{display.coupleName}</h1>
         {display.intro && (
@@ -42,10 +82,10 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
             <CalendarHeart className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             {display.dateLabel}
           </span>
-          {display.akadTime && (
+          {display.schedule && (
             <span className="inline-flex items-center tracking-wider">
               <Clock className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
-              Akad Nikah {display.akadTime}
+              {display.schedule}
             </span>
           )}
           {display.location && (
@@ -66,7 +106,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
           style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
         >
           <Plus className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
-          {display.isWedding ? "Kirim Foto & Doa" : "Tambahkan Momen"}
+          {display.personalized ? "Kirim Foto & Doa" : "Tambahkan Momen"}
         </button>
         <button
           type="button"
@@ -75,7 +115,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
           style={{ borderColor: event.theme.textOnDark, color: event.theme.textOnDark }}
         >
           <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
-          {display.isWedding ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
+          {display.personalized ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}
         </button>
       </div>
     </div>
