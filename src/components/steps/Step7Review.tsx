@@ -175,7 +175,7 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
 
   return (
     <div
-      className="min-h-dvh w-full flex flex-col px-6 py-6"
+      className="min-h-dvh w-full flex flex-col px-6 py-6 wedding:!bg-transparent"
       style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
     >
       <header className="flex items-center justify-between">
@@ -183,13 +183,13 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
           type="button"
           onClick={onBack}
           disabled={uploading}
-          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg"
+          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg wedding:text-wedding-maroon wedding:opacity-100 wedding:focus-visible:ring-wedding-maroon"
           aria-label="Kembali ke langkah audio"
         >
           <ArrowLeft className="w-4 h-4 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
           Kembali
         </button>
-        <span className="text-xs uppercase tracking-widest opacity-60">Langkah 5 / 5 • Pratinjau</span>
+        <span className="text-xs uppercase tracking-widest opacity-60 wedding:font-semibold wedding:text-wedding-gold-deep wedding:opacity-100">Langkah 5 / 5 • Pratinjau</span>
       </header>
 
       <div className="flex-1 flex flex-col items-center justify-center max-w-xs w-full mx-auto my-4 text-center">
@@ -208,17 +208,17 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
             <img
               src={previewUrl}
               alt="Hasil Photobooth"
-              className="max-h-[420px] w-auto rounded-xl shadow-xl object-contain"
+              className="max-h-[420px] w-auto rounded-xl shadow-xl object-contain wedding:ring-1 wedding:ring-wedding-gold/60"
             />
           )}
 
           {/* Overlay pelindung interaksi saat upload berjalan */}
           {uploading && (
             <div
-              className="absolute inset-0 bg-black/45 backdrop-blur-[2px] rounded-xl flex flex-col items-center justify-center p-6 text-white z-20 pointer-events-auto"
+              className="absolute inset-0 bg-black/45 backdrop-blur-[2px] rounded-xl flex flex-col items-center justify-center p-6 text-white z-20 pointer-events-auto wedding:bg-wedding-maroon/70 wedding:text-wedding-cream"
               aria-live="polite"
             >
-              <Loader2 className="w-8 h-8 animate-spin text-white mb-3" strokeWidth={2} aria-hidden="true" />
+              <Loader2 className="w-8 h-8 animate-spin text-white mb-3 wedding:text-wedding-gold-soft" strokeWidth={2} aria-hidden="true" />
               <p className="text-xs font-semibold tracking-wide drop-shadow-md">{currentStatusText}</p>
             </div>
           )}
@@ -245,7 +245,7 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
             type="button"
             disabled={!mergedBlob || rendering || uploading}
             onClick={() => void handleUpload()}
-            className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 disabled:opacity-50 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
+            className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 disabled:opacity-50 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-gold-soft/70 wedding:hover:!bg-wedding-maroon-deep wedding:active:!bg-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-linen"
             style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
             aria-live="polite"
           >

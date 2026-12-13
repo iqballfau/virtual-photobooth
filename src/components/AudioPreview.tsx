@@ -245,12 +245,12 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
         />
       )}
 
-      <div className="flex items-center gap-3 bg-black/5 p-3 rounded-xl">
+      <div className="flex items-center gap-3 bg-black/5 p-3 rounded-xl wedding:bg-wedding-cream wedding:border wedding:border-wedding-gold/60">
         <button
           type="button"
           onClick={togglePlay}
           disabled={!effectiveSrc}
-          className="w-11 h-11 min-w-[44px] min-h-[44px] flex-shrink-0 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-40 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
+          className="w-11 h-11 min-w-[44px] min-h-[44px] flex-shrink-0 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-40 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-maroon wedding:text-wedding-cream wedding:hover:bg-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-cream"
           aria-label={playing ? "Jeda suara" : "Putar suara"}
         >
           {playing ? (
@@ -260,9 +260,9 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
           )}
         </button>
         <div className="flex-1">
-          <div className="w-full h-2 bg-black/10 rounded-full overflow-hidden relative">
+          <div className="w-full h-2 bg-black/10 rounded-full overflow-hidden relative wedding:bg-wedding-gold/25">
             <div
-              className="absolute top-0 left-0 h-full bg-black transition-all duration-100 ease-linear"
+              className="absolute top-0 left-0 h-full bg-black transition-all duration-100 ease-linear wedding:bg-wedding-maroon"
               style={{
                 width: actualDuration > 0 ? `${Math.min(100, (progress / actualDuration) * 100)}%` : "0%",
               }}
@@ -283,7 +283,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
           <button
             type="button"
             onClick={handleRetry}
-            className="text-[11px] font-semibold underline text-gray-700 hover:text-black py-1 px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded"
+            className="text-[11px] font-semibold underline text-gray-700 hover:text-black py-1 px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded wedding:text-wedding-maroon wedding:hover:text-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon"
           >
             Coba lagi
           </button>

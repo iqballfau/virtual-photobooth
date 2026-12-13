@@ -5,6 +5,7 @@ import { draftStore } from "@/lib/draftStore";
 import { DEFAULT_FRAME_ID } from "@/lib/frameConfig";
 import { markUploadDone, cooldownRemainingSeconds } from "@/lib/uploadClient";
 import { applyThemePreset, resolveThemePreset } from "@/lib/themePresets";
+import { BotanicalBackdrop } from "./ui/WeddingOrnaments";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { GalleryView } from "./gallery/GalleryView";
 import { Step1Splash } from "./steps/Step1Splash";
@@ -163,5 +164,10 @@ export function BoothFlow({ event: rawEvent }: { event: EventRecord }) {
 
   // Wrapper scope tema berada DI LUAR elemen beranimasi (transform) agar lapisan
   // `position: fixed` (latar ornamen) tetap relatif ke viewport.
-  return <div data-theme={themePreset}>{stepView}</div>;
+  return (
+    <div data-theme={themePreset}>
+      <BotanicalBackdrop />
+      {stepView}
+    </div>
+  );
 }

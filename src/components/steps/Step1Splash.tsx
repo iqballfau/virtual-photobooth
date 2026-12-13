@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { Mail, Copy, MapPin } from "lucide-react";
 import type { EventRecord } from "@/types/booth";
 import { getEventDisplay } from "@/lib/eventInfo";
+import { resolveThemePreset } from "@/lib/themePresets";
+import { StationeryCard } from "@/components/ui/WeddingOrnaments";
+import { InvitationDetails } from "@/components/ui/InvitationDetails";
 
 interface Props {
   event: EventRecord;
@@ -27,6 +30,43 @@ export function Step1Splash({ event, onOpen }: Props) {
     alert("Link disalin! Buka di browser Chrome atau Safari.");
   };
 
+  const inAppBanner = inApp && (
+    <div className="absolute top-0 left-0 right-0 bg-amber-100 text-amber-900 p-3 text-xs flex flex-col items-center gap-2 z-10 shadow">
+      <p>Browser bawaan aplikasi dapat membuat kamera error.</p>
+      <button
+        type="button"
+        onClick={handleCopyLink}
+        className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] bg-white text-black font-semibold rounded-full shadow transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
+      >
+        <Copy className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
+        Salin Link (Buka di Chrome/Safari)
+      </button>
+    </div>
+  );
+
+  if (resolveThemePreset(event) === "stationery-gold") {
+    return (
+      <button
+        type="button"
+        onClick={onOpen}
+        className="group min-h-dvh w-full flex flex-col items-center justify-center px-5 py-8 text-center relative text-wedding-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-wedding-maroon"
+        aria-label="Ketuk untuk membuka photobooth"
+      >
+        {inAppBanner}
+        <StationeryCard className={`w-full max-w-sm ${inApp ? "mt-24" : ""}`}>
+          <InvitationDetails display={display} />
+          <span className="mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-wedding-gold-soft/70 bg-wedding-maroon text-wedding-cream text-sm font-semibold uppercase tracking-wider shadow-sm transition-colors duration-150 group-hover:bg-wedding-maroon-deep group-active:bg-wedding-maroon-deep">
+            <Mail className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
+            Buka Undangan
+          </span>
+        </StationeryCard>
+        <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-wedding-gold-deep">
+          Ketuk di mana saja untuk membuka
+        </p>
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
@@ -35,19 +75,7 @@ export function Step1Splash({ event, onOpen }: Props) {
       style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
       aria-label="Ketuk untuk membuka photobooth"
     >
-      {inApp && (
-        <div className="absolute top-0 left-0 right-0 bg-amber-100 text-amber-900 p-3 text-xs flex flex-col items-center gap-2 z-10 shadow">
-          <p>Browser bawaan aplikasi dapat membuat kamera error.</p>
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] bg-white text-black font-semibold rounded-full shadow transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
-          >
-            <Copy className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
-            Salin Link (Buka di Chrome/Safari)
-          </button>
-        </div>
-      )}
+      {inAppBanner}
 
       <p className="text-xs uppercase tracking-[0.25em] opacity-80 mt-10">
         {display.eventLabel ?? "Wedding Memories"}

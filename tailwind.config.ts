@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: [
@@ -51,7 +52,12 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `wedding:` = hanya berlaku di bawah scope tema stationery-gold; acara lain tidak terpengaruh.
+    plugin(({ addVariant }) => {
+      addVariant("wedding", '[data-theme="stationery-gold"] &');
+    }),
+  ],
 };
 
 export default config;
