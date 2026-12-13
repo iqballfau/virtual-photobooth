@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X, Download, Plus } from "lucide-react";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { AudioPreview } from "@/components/AudioPreview";
@@ -41,7 +42,10 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  return (
+  // Dirender lewat portal ke <body>: wrapper langkah di BoothFlow memakai animasi transform,
+  // yang menjadikannya containing block bagi `position: fixed` sehingga overlay tidak lagi
+  // menempel ke viewport. Modal hanya dirender setelah interaksi, jadi `document` selalu ada.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -107,6 +111,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
