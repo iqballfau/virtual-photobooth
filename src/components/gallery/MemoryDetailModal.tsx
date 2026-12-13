@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X, Download, Plus } from "lucide-react";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { AudioPreview } from "@/components/AudioPreview";
@@ -103,7 +104,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
     </>
   );
 
-  return (
+  const dialog = (
     <div
       role="dialog"
       aria-modal="true"
@@ -126,4 +127,12 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
       )}
     </div>
   );
+
+  // Portal ke <body>: elemen step beranimasi menyimpan `transform`, yang membuat
+  // `position: fixed` relatif ke elemen itu, bukan viewport. Di <body> modal
+  // selalu di tengah layar walau galeri di-scroll jauh.
+  // Varian `wedding:` butuh leluhur ber-data-theme, jadi saat preset aktif
+  // dialog dibungkus elemen pembawa atribut tema.
+  if (typeof document === "undefined") return null;
+  return createPortal(themed ? <div data-theme="stationery-gold">{dialog}</div> : dialog, document.body);
 }

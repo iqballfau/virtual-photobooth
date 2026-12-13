@@ -189,8 +189,9 @@ Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (b
 
 ## 9. Risiko yang diketahui
 
-- **Bug posisi modal galeri yang sudah ada sebelum tema:** pembungkus step beranimasi menyimpan `transform` setelah animasi selesai, sehingga modal `position: fixed` diposisikan relatif ke pembungkus itu, bukan ke layar.
-  - Pada galeri yang panjang dan sedang di-scroll, modal bisa muncul di luar layar.
-  - Tidak diperbaiki di sini, karena aturan melarang mengubah animasi dan perilaku modal. Sudah dicatat sebagai tugas terpisah.
+- **Bug posisi modal galeri (sudah diperbaiki):** pembungkus step beranimasi menyimpan `transform` setelah animasi selesai, sehingga modal `position: fixed` diposisikan relatif ke pembungkus itu, bukan ke layar.
+  - Gejalanya: overlay setinggi seluruh galeri, dan halaman melompat sekitar 1.600 px ke tengah galeri saat modal dibuka (posisi tidak kembali setelah ditutup).
+  - Perbaikan: `MemoryDetailModal` dirender lewat `createPortal(..., document.body)`. Saat preset aktif, dialog dibungkus `<div data-theme="stationery-gold">`, karena varian `wedding:` butuh leluhur ber-atribut tema.
+  - Perilaku lain tidak berubah: Escape, ketuk latar, fokus awal ke tombol tutup, scroll lock, dan audio berhenti saat ditutup.
 - **Halaman `not-found` dan `error` bersifat global**, jadi tampilan bertema juga muncul di halaman error acara lain. Kedua halaman ini memang menyebut acara utama.
 - **Step 8 (sukses) belum diuji visual secara otomatis**, karena butuh upload sungguhan ke Drive. Kelasnya sudah diterapkan; cek lewat checklist no. 9.
