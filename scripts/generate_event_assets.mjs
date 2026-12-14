@@ -5,7 +5,7 @@
  *   public/frames/frame-3strip-1080x1920.png
  *   public/frames/frame-single-1080x1350.png
  *   public/images/cover-default.jpg          (800x1000, JPEG progresif)
- *   public/images/og-iqbal-aprilivia.jpg     (1200x630, preview WhatsApp/OpenGraph)
+ *   public/images/og-aprilivia-iqbal.jpg     (1200x630, preview WhatsApp/OpenGraph)
  *
  * - Geometri slot WAJIB sama dengan src/lib/frameConfig.ts. Slot dibiarkan
  *   transparan penuh (alpha 0) dan semua garis/ornamen/teks berjarak >= 8 px dari tepi slot.
@@ -38,9 +38,9 @@ const C = {
 };
 
 const TEXT = {
-  coupleFirst: "Iqbal",
-  coupleSecond: "Aprilivia",
-  coupleFull: "Iqbal Fauzan & Aprilivia Ipara Suryana",
+  coupleFirst: "Aprilivia",
+  coupleSecond: "Iqbal",
+  coupleFull: "Aprilivia Ipara Suryana & Iqbal Fauzan",
   label: "PERNIKAHAN INTIMATE",
   date: "10 Januari 2027",
   location: "Garut",
@@ -285,7 +285,7 @@ async function buildOg() {
     bg: C.cream,
     border: { outer: C.maroon, inner: C.gold, outerInset: 24, innerInset: 36, outerW: 3, innerW: 2 },
     items,
-    out: path.join(ROOT, "public", "images", "og-iqbal-aprilivia.jpg"),
+    out: path.join(ROOT, "public", "images", "og-aprilivia-iqbal.jpg"),
     jpeg: { quality: 86, progressive: true, mozjpeg: true, chromaSubsampling: "4:4:4" },
   });
 }

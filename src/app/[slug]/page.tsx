@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
         url: BASE_PATH,
-        images: [{ url: `${BASE_PATH}/images/og-iqbal-aprilivia.jpg`, width: 1200, height: 630, alt: SITE_TITLE }],
+        images: [{ url: `${BASE_PATH}/images/og-aprilivia-iqbal.jpg`, width: 1200, height: 630, alt: SITE_TITLE }],
       },
     };
   }

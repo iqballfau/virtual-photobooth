@@ -1,6 +1,6 @@
 # Tema "Classic Intimate Wedding Stationery" (`stationery-gold`)
 
-Tema visual Maroon, Warm Cream, dan Antique Gold untuk acara **Iqbal Fauzan & Aprilivia Ipara Suryana** (slug `iqbal-aprilivia`). Tema hanya aktif untuk acara yang memakai preset ini. Acara lain tampil persis seperti sebelumnya.
+Tema visual Maroon, Warm Cream, dan Antique Gold untuk acara **Aprilivia Ipara Suryana & Iqbal Fauzan** (slug `aprilivia-iqbal`). Tema hanya aktif untuk acara yang memakai preset ini. Acara lain tampil persis seperti sebelumnya.
 
 ---
 
@@ -62,7 +62,7 @@ Aturan di `src/lib/themePresets.ts` (`resolveThemePreset`):
 
 1. Field `themePreset` di data event berisi id valid (`"stationery-gold"`): preset itu aktif.
 2. `themePreset` ada tetapi kosong, `"none"`, atau tidak dikenal: **tanpa preset**. Ini cara mematikan tema.
-3. `themePreset` tidak ada: fallback per slug. Saat ini hanya `iqbal-aprilivia` yang memakai `stationery-gold`.
+3. `themePreset` tidak ada: fallback per slug. Saat ini hanya `aprilivia-iqbal` yang memakai `stationery-gold`.
 
 **Prioritas warna: preset lebih tinggi dari `event.theme`.** `BoothFlow` membuat salinan event dengan `theme` ditimpa palet preset, lalu meneruskannya ke semua step.
 
@@ -82,8 +82,8 @@ Ditambahkan ke `EventRecord` (`src/types/booth.ts`), semuanya opsional. Acara la
 | Field | Contoh | Fallback bila kosong |
 |---|---|---|
 | `themePreset` | `"stationery-gold"` | per slug (lihat bagian 3) |
-| `coupleShortName` | `"Iqbal & Aprilivia"` | `title` tanpa awalan "Wedding Memories:" |
-| `coupleFullNames` | `"Iqbal Fauzan & Aprilivia Ipara Suryana"` | tidak ditampilkan |
+| `coupleShortName` | `"Aprilivia & Iqbal"` | `title` tanpa awalan "Wedding Memories:" |
+| `coupleFullNames` | `"Aprilivia Ipara Suryana & Iqbal Fauzan"` | tidak ditampilkan |
 | `eventLabel` | `"PERNIKAHAN INTIMATE"` | "Wedding Memories" |
 | `location` | `"GARUT"` | tidak ditampilkan |
 | `schedule` | `"Akad Nikah: 08.00 - 10.00 WIB"` | tidak ditampilkan |
@@ -91,10 +91,10 @@ Ditambahkan ke `EventRecord` (`src/types/booth.ts`), semuanya opsional. Acara la
 
 Field lama `eventDate` dipakai untuk baris tanggal, misalnya `"MINGGU, 10 JANUARI 2027"`.
 
-- Teks UI dibaca dari data event lebih dulu. Untuk slug `iqbal-aprilivia` ada satu objek fallback di `src/lib/eventInfo.ts`, dipakai **hanya** untuk field yang belum diisi di Drive.
+- Teks UI dibaca dari data event lebih dulu. Untuk slug `aprilivia-iqbal` ada satu objek fallback di `src/lib/eventInfo.ts`, dipakai **hanya** untuk field yang belum diisi di Drive.
 - Karena data event diutamakan, nilai lama di Drive (misalnya `eventDate` tanpa "MINGGU,") akan tetap tampil sampai Drive diperbarui.
 
-Contoh data lengkap (tanpa ID asli): [`docs/EVENT_IQBAL_APRILIVIA.json`](./EVENT_IQBAL_APRILIVIA.json).
+Contoh data lengkap (tanpa ID asli): [`docs/EVENT_APRILIVIA_IQBAL.trial.json`](./EVENT_APRILIVIA_IQBAL.trial.json).
 
 Untuk memperbarui `events_db.json` di Drive (dry-run dulu, lalu `--apply`):
 
@@ -124,13 +124,13 @@ node scripts/fix_events_db.mjs --apply
 | `public/frames/frame-3strip-1080x1920.png` | 1080x1920 | sekitar 52 KB |
 | `public/frames/frame-single-1080x1350.png` | 1080x1350 | sekitar 46 KB |
 | `public/images/cover-default.jpg` | 800x1000 | JPEG progresif, sekitar 63 KB |
-| `public/images/og-iqbal-aprilivia.jpg` | 1200x630 | baru; `og:image` / preview WhatsApp, sekitar 64 KB |
+| `public/images/og-aprilivia-iqbal.jpg` | 1200x630 | baru; `og:image` / preview WhatsApp, sekitar 64 KB |
 
 Isi bingkai:
 - Double border: garis luar maroon bersudut notched dan garis dalam emas.
 - Garis emas tipis 10 px di luar setiap slot.
 - "10 Januari 2027 • Garut" (Cormorant SemiBold, kapital sekitar 37 px) di pita atas.
-- "Iqbal & Aprilivia" (Great Vibes, "&" emas) di pita bawah.
+- "Aprilivia & Iqbal" (Great Vibes, "&" emas) di pita bawah.
 - Slot transparan penuh pada koordinat persis `src/lib/frameConfig.ts`.
 
 ### Menjalankan skrip
@@ -158,18 +158,18 @@ node scripts/check-contrast.mjs
 
 ## 7. Catatan deploy (PENTING)
 
-1. **Bingkai berlaku global untuk semua acara**, dan teks Iqbal & Aprilivia tertanam di PNG. Bila dideploy saat acara lain masih berjalan, tamu acara itu akan memakai bingkai ini.
+1. **Bingkai berlaku global untuk semua acara**, dan teks Aprilivia & Iqbal tertanam di PNG. Bila dideploy saat acara lain masih berjalan, tamu acara itu akan memakai bingkai ini.
    - Foto gabungan lama tersimpan sebagai JPEG di Drive dan **tidak berubah**.
    - **Jangan deploy sebelum acara lain yang masih berjalan selesai.**
 2. Build butuh akses ke Google Fonts (lihat bagian 2).
-3. Setelah deploy, **purge cache Cloudflare** untuk `/frames/*`, `/images/*`, dan halaman HTML (`/`, `/iqbal-aprilivia`). Bila tidak, tamu bisa masih mendapat bingkai atau cover lama.
+3. Setelah deploy, **purge cache Cloudflare** untuk `/frames/*`, `/images/*`, dan halaman HTML (`/`, `/aprilivia-iqbal`). Bila tidak, tamu bisa masih mendapat bingkai atau cover lama.
 4. Cache preview WhatsApp bisa bertahan beberapa waktu. Uji dengan tautan baru atau parameter query.
 5. Perbarui `events_db.json` di Drive dengan field opsional di atas. Tidak wajib, karena ada fallback, tetapi dianjurkan.
 6. Uji dengan checklist di bawah sebelum membagikan tautan.
 
 ## 8. Checklist tes di HP asli
 
-Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (bukan WiFi), di `https://photobooth.iqbalfauzan.my.id/iqbal-aprilivia`.
+Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (bukan WiFi), di `https://photobooth.iqbalfauzan.my.id/aprilivia-iqbal`.
 
 | No | Uji | iPhone | Android |
 |---|---|---|---|
@@ -184,7 +184,7 @@ Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (b
 | 9 | Halaman sukses: teks terima kasih, tombol Unduh, Galeri, Kembali berfungsi | [ ] | [ ] |
 | 10 | Modal galeri terbuka dan tertutup normal (tombol X, ketuk latar, Escape di keyboard); audio berhenti saat ditutup; halaman tidak ikut scroll saat modal terbuka | [ ] | [ ] |
 | 11 | Transisi antar-langkah halus, tidak patah-patah | [ ] | [ ] |
-| 12 | Preview tautan di WhatsApp menampilkan judul "Iqbal & Aprilivia — Virtual Photobooth (10 Januari 2027)" dan gambar OG | [ ] | [ ] |
+| 12 | Preview tautan di WhatsApp menampilkan judul "Aprilivia & Iqbal — Virtual Photobooth (10 Januari 2027)" dan gambar OG | [ ] | [ ] |
 | 13 | Acara lain (mis. `/fatimah-naufal`, bila masih aktif) **tidak berubah tampilannya**, kecuali bingkai PNG yang memang global | [ ] | [ ] |
 
 ## 9. Risiko yang diketahui

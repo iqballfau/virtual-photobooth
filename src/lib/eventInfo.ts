@@ -13,8 +13,8 @@ type EventTextFields = Pick<
 
 const EVENT_TEXT_FALLBACKS: Record<string, EventTextFields> = {
   "aprilivia-iqbal": {
-    coupleShortName: "Iqbal & Aprilivia",
-    coupleFullNames: "Iqbal Fauzan & Aprilivia Ipara Suryana",
+    coupleShortName: "Aprilivia & Iqbal",
+    coupleFullNames: "Aprilivia Ipara Suryana & Iqbal Fauzan",
     eventLabel: "PERNIKAHAN INTIMATE",
     eventDate: "MINGGU, 10 JANUARI 2027",
     location: "GARUT",
@@ -28,7 +28,7 @@ const EVENT_TEXT_FALLBACKS: Record<string, EventTextFields> = {
 /** Acara utama situs trial: dibuka di /photobooth; dipakai juga untuk metadata global dan halaman error. */
 export const WEDDING = {
   slug: "aprilivia-iqbal",
-  coupleShort: "Iqbal & Aprilivia",
+  coupleShort: "Aprilivia & Iqbal",
   dateLabel: "10 Januari 2027",
   location: "Garut",
   akadTime: "08.00 - 10.00 WIB",

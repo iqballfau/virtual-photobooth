@@ -1,5 +1,7 @@
 # Project Handoff & Progress Update: Virtual Photobooth
 
+> **Catatan branch `trial/aprilivia`:** dokumen ini adalah catatan sistem **PRODUKSI** (photobooth.iqbalfauzan.my.id, slug `iqbal-aprilivia`) dan sengaja tidak diubah. Untuk versi trial (aprilivia.iqbalfauzan.my.id/photobooth, slug `aprilivia-iqbal`, urutan nama "Aprilivia & Iqbal", palet sage) lihat `deploy/trial/README.md` dan `docs/THEME_STATIONERY_GOLD.md`.
+
 **Terakhir diperbarui:** 11 Desember 2026
 
 **Repository Target:** `https://github.com/iqbalfau/<nama-repo-photobooth>`

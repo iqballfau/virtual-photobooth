@@ -98,7 +98,7 @@ async function runTests() {
   }
 
   // Test 5: audio MIME ilegal -> 400, ditolak SEBELUM upload ke Drive
-  // (slug/event dibaca dari TEST_EVENT_SLUG, default acara utama "iqbal-aprilivia"; validasi audio
+  // (slug/event dibaca dari TEST_EVENT_SLUG, default acara trial "aprilivia-iqbal"; validasi audio
   //  terjadi sebelum cek event, jadi request ini ditolak 400 tanpa menyentuh Drive.)
   try {
     const slug = process.env.TEST_EVENT_SLUG || "aprilivia-iqbal";
