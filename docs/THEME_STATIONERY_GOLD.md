@@ -1,73 +1,93 @@
-# Tema undangan (`stationery-gold`), palet TRIAL "Fresh Romantic"
+# Tema undangan (`stationery-gold`), palet TRIAL "Classic Intimate Wedding Stationery"
 
-> **Branch `trial/aprilivia`.** Palet Maroon/Cream/Gold produksi diganti palet Sage, Soft Green, Blush, dan Light Brown.
+> **Branch `trial/aprilivia`.** Palet Maroon/Cream/Gold produksi (dan palet trial sage sebelumnya) diganti palet hangat ivory, taupe/mocha/brown, sage/eucalyptus, dan dusty/blush, dengan CTA olive.
 >
 > - Id preset tetap `stationery-gold`, dan varian Tailwind tetap `wedding:`, agar data event dan struktur komponen tidak berubah.
 > - Palet produksi yang asli ada di branch `main`.
 
-Tema visual untuk acara **Aprilivia Ipara Suryana & Iqbal Fauzan** (slug `aprilivia-iqbal`). Tema hanya aktif untuk acara yang memakai preset ini. Acara lain tampil persis seperti sebelumnya.
+Tema visual untuk acara **Aprilivia Ipara Suryana & Iqbal Fauzan** (slug `aprilivia-iqbal`). Tema hanya aktif untuk acara yang memakai preset ini; halaman admin, error, dan 404 memakai palet yang sama.
 
 ---
 
 ## 1. Token warna dan aturan kontras
 
-Token didefinisikan sebagai kanal RGB `--color-*` di `src/app/globals.css`, lalu didaftarkan di `tailwind.config.ts` sebagai `wedding-*`. Dengan begitu token mendukung opacity, misalnya `bg-wedding-primary/10`. Nilai hex yang sama ada di `src/lib/themePresets.ts` dan `scripts/generate_event_assets.mjs`.
+Sumber tunggal ada di `:root` pada `src/app/globals.css`:
 
-| CSS variable | Token Tailwind | Hex | Kegunaan |
+- `--rgb-*`: kanal RGB, didaftarkan di `tailwind.config.ts` sebagai `wedding-*` sehingga mendukung opacity (mis. `bg-wedding-brown/80`);
+- `--color-*`: warna jadi untuk CSS biasa;
+- alias semantik (`--bg-page`, `--text-primary`, `--btn-primary`, `--focus-ring`, dst.).
+
+Hex yang sama ada di `src/lib/themePresets.ts` (`STATIONERY_GOLD_PALETTE`) dan `scripts/generate_event_assets.mjs`. `node scripts/check-contrast.mjs` gagal bila ketiganya tidak sinkron.
+
+Proporsi 45/30/20/5:
+
+| Kelompok | Token (`--color-*` / Tailwind `wedding-*`) | Hex | Kegunaan |
 |---|---|---|---|
-| `--color-bg` | `wedding-bg` | `#F8F8F8` | latar utama (White), input, kertas bingkai |
-| `--color-surface` | `wedding-surface` | `#C8D8B8` | kartu, kotak ucapan, tile galeri (Soft Green) |
-| `--color-primary` | `wedding-primary` | `#6F8F6B` | Sage: ikon, garis luar kartu, ornamen, progress audio |
-| `--color-primary-strong` | `wedding-primary-strong` | `#5B7957` | tombol berteks putih, nama pasangan (script), fokus ring |
-| `--color-primary-hover` | `wedding-primary-hover` | `#4E6A4A` | hover/active tombol |
-| `--color-primary-ink` | `wedding-primary-ink` | `#435A40` | teks sage kecil (judul bagian, tombol outline, tautan) |
-| `--color-accent` | `wedding-accent` | `#F6C8CF` | Blush: badge, border tombol, aksen di latar gelap (dekoratif di latar terang) |
-| `--color-border` | `wedding-border` | `#C9A27A` | Light Brown: garis dalam, divider, bingkai (dekoratif) |
-| `--color-earth` | `wedding-earth` | `#6B4F33` | teks aksen hangat (label "INTIMATE WEDDING", nomor langkah, "&") |
-| `--color-text` | `wedding-text` | `#2D362C` | teks utama; latar kamera dan backdrop viewer |
-| `--color-on-primary` | `wedding-on-primary` | `#F8F8F8` | teks di atas tombol sage |
+| 45% ivory/cream | `ivory` | `#F6F3ED` | latar utama, kartu, input, kertas bingkai |
+| | `beige` | `#E7E1D6` | panel/section alternatif, skeleton, hover lembut |
+| 30% taupe/mocha/brown | `taupe` | `#BFAF9D` | border 1px, divider, tombol nonaktif |
+| | `mocha` | `#8B735B` | nama mempelai (script), judul besar, border input |
+| | `brown` | `#6B4F3B` | teks isi, label caps, quote; layar kamera; backdrop modal |
+| 20% sage/eucalyptus | `sage` | `#A8B59A` | aksen daun, garis luar kartu, ring input, border CTA |
+| | `eucalyptus` | `#6E856F` | ikon, border tombol sekunder, ring fokus, progres audio, tautan polos |
+| 5% dusty/blush | `dusty` | `#D8A8A4` | aksen kecil (border badge/pesan, ring tombol Stop) |
+| | `blush` | `#F2C7C4` | `::selection`, badge, pesan error lembut, aksen di latar gelap |
+| CTA | `olive` | `#556B4D` | tombol utama; teks hijau kecil |
+| | `olive-hover` | `#4E6247` | hover/active (olive ±8% lebih gelap) |
+| | `on-dark` | `#FFFFFF` | teks di atas tombol gelap |
+
+Alias semantik: `--bg-page` ivory, `--bg-section-alt` beige, `--bg-card` ivory, `--text-primary` brown, `--text-secondary` mocha (teks besar), `--text-muted` brown 90%, `--border-soft` taupe, `--accent-primary` olive, `--accent-secondary` eucalyptus, `--accent-romantic` blush, `--btn-primary` olive, `--btn-secondary` eucalyptus, `--btn-disabled` taupe, `--focus-ring` eucalyptus, `--link` eucalyptus, `--link-hover` olive, `--shadow-soft` `0 8px 24px rgba(107,79,59,0.10)`.
+
+Global: `color-scheme: light`, `::selection` blush/brown, scrollbar track beige dan thumb taupe, tautan polos (`a` tanpa kelas) eucalyptus → olive, `<meta name="theme-color" content="#F6F3ED">`, dan bayangan Tailwind (`shadow-sm` … `shadow-2xl`) memakai `rgba(107,79,59,0.08–0.15)`.
 
 **Keputusan kontras (WCAG AA):**
 
-- Teks putih di atas Sage `#6F8F6B` hanya **3,40:1**, dan teks gelap di atasnya juga hanya 3,47:1. Keduanya gagal AA untuk teks biasa.
-  - Karena itu tombol berteks putih memakai sage tua `#5B7957` (4,58:1), dengan hover `#4E6A4A` (5,67:1).
-  - `#6F8F6B` dipakai untuk ikon, garis, dan dekorasi.
-- Teks sage kecil memakai `#435A40` (7,13:1 di putih, 5,03:1 di Soft Green).
-- Putih di atas Soft Green hanya 1,42:1, jadi semua teks di kartu memakai warna gelap.
-- Blush (1,40:1) dan Light Brown (2,21:1) di latar terang hanya untuk dekorasi, bukan teks.
-- Overlay saat mengirim memakai `primary-ink/85`. Teks putih di atasnya tetap ≥ 4,83:1 meski foto di bawahnya putih.
-- Placeholder input memakai `text/70` (4,78:1).
+- CTA olive dengan teks putih 5,84:1 (hover 6,64:1). Putih di atas eucalyptus hanya 4,00:1, jadi eucalyptus tidak dipakai sebagai latar tombol berteks.
+- Eucalyptus di atas ivory 3,61:1: cukup untuk ikon, border, dan ring fokus (≥ 3:1), tidak cukup untuk teks kecil. Teks hijau kecil (Kembali, tombol outline, tanggal, tautan kecil) memakai olive (5,27:1).
+- Mocha 4,03:1: hanya teks besar (nama script 42px, judul 24px tebal). Judul galeri 18px memakai brown.
+- Label tracked caps memakai brown, bukan taupe (taupe hanya 1,93:1).
+- Teks sekunder dan placeholder memakai `brown/90` (5,33:1); `brown/80` hanya 4,21:1.
+- Border input memakai mocha (4,03:1) agar batas kolom ≥ 3:1; saat fokus border eucalyptus + ring sage.
+- Hover tombol outline memakai `beige/60` (olive 4,78:1); beige penuh hanya 4,49:1.
+- Tombol nonaktif: latar taupe + teks brown (3,50:1). WCAG mengecualikan kontrol nonaktif; status tetap terbaca.
 
 Hasil `node scripts/check-contrast.mjs` (semua lulus):
 
 | Pasangan | Rasio | Ambang |
 |---|---|---|
-| text / bg | 11,80:1 | 4,5 |
-| text / surface | 8,34:1 | 4,5 |
-| text/80 / surface | 5,11:1 | 4,5 |
-| text/70 / bg (placeholder) | 4,78:1 | 4,5 |
-| primary-ink / bg | 7,13:1 | 4,5 |
-| primary-ink / surface | 5,03:1 | 4,5 |
-| on-primary / primary-strong | 4,58:1 | 4,5 |
-| on-primary / primary-hover | 5,67:1 | 4,5 |
-| earth / bg | 7,08:1 | 4,5 |
-| earth / surface | 5,00:1 | 4,5 |
-| text / accent (badge) | 8,40:1 | 4,5 |
-| on-primary / overlay primary-ink 85% di atas putih | 4,83:1 | 4,5 |
-| primary-strong / surface (script 42 px, fokus ring) | 3,24:1 | 3 |
+| brown / ivory | 6,76:1 | 4,5 |
+| brown / beige | 5,75:1 | 4,5 |
+| brown 90% / ivory (teks sekunder, placeholder) | 5,33:1 | 4,5 |
+| brown 90% / beige | 4,63:1 | 4,5 |
+| olive / ivory | 5,27:1 | 4,5 |
+| olive / beige 60% (hover outline) | 4,78:1 | 4,5 |
+| putih / olive (CTA) | 5,84:1 | 4,5 |
+| putih / olive-hover | 6,64:1 | 4,5 |
+| putih / brown (kamera, tombol Stop) | 7,48:1 | 4,5 |
+| brown / blush (badge, selection) | 4,90:1 | 4,5 |
+| brown / blush 60% (pesan error) | 5,60:1 | 4,5 |
+| blush / brown (label kamera) | 4,90:1 | 4,5 |
+| putih / overlay brown 85% di atas foto putih | 5,13:1 | 4,5 |
+| mocha / ivory (teks besar, border input) | 4,03:1 | 3 |
+| eucalyptus / ivory (ikon, ring fokus, border) | 3,61:1 | 3 |
 
-Pemetaan dari token produksi:
+Skrip yang sama juga memeriksa sinkronisasi token dan menolak sisa warna palet lama (hex trial sage, maroon produksi, `rgba(45,54,44,…)`, nama kelas `wedding-primary`/`wedding-surface`/dst., dan `#000`). Pengecualian yang disengaja: QR admin (hitam di atas putih agar terbaca pemindai) dan fallback `#ffffff` di `canvasMerge.ts` (preset selalu mengirim `bgSurface` ivory).
+
+Pemetaan dari token trial sage:
 
 | Lama | Baru |
 |---|---|
-| `maroon` | `primary-strong` (latar tombol), `primary-ink` (teks), `primary` (border), `primary-strong` (fokus ring) |
-| `maroon-deep` | `primary-hover` |
-| `cream` | `surface` (kartu), `on-primary` (teks di tombol), `bg` (input, tombol kamera) |
-| `linen` | `bg` |
-| `gold` | `border` |
-| `gold-soft` | `accent` |
-| `gold-deep` | `earth` |
-| `ink` | `text` |
+| `bg` `#F8F8F8` | `ivory` (latar, input); `beige` untuk skeleton |
+| `surface` `#C8D8B8` | `ivory` (kartu, tile), `beige` (kotak audio, pratinjau bingkai) |
+| `primary-strong` `#5B7957` | `olive` (CTA), `mocha` (nama script), `eucalyptus` (ring fokus, progres) |
+| `primary-hover` `#4E6A4A` | `olive-hover` |
+| `primary-ink` `#435A40` | `olive` (teks kecil), `mocha` (judul error/404), `brown` (judul galeri, overlay) |
+| `primary` `#6F8F6B` | `eucalyptus` (border outline, fokus input), `sage` (ornamen) |
+| `accent` `#F6C8CF` | `blush` (badge, latar gelap), `sage/70` (border CTA) |
+| `border` `#C9A27A` | `taupe` |
+| `earth` `#6B4F33` | `brown` (label), `eucalyptus` (ikon, border chip bingkai) |
+| `text` `#2D362C` | `brown` |
+| `on-primary` `#F8F8F8` | `on-dark` `#FFFFFF` |
 
 ## 2. Tipografi
 
@@ -138,10 +158,11 @@ node scripts/fix_events_db.mjs --apply
 - `src/components/ui/WeddingOrnaments.tsx`:
   - `StationeryCard` (light/dark, double-line border dan sudut notched)
   - `BotanicalDivider`
-  - `BotanicalBackdrop`: latar linen tetap; hanya gradien CSS tipis dan siluet daun opacity 0,07; tanpa filter SVG, `background-attachment: fixed`, atau animasi
+  - `BotanicalBackdrop`: latar ivory tetap; hanya gradien CSS tipis (beige, sage, blush) dan siluet daun eucalyptus opacity 0,12; tanpa filter SVG, `background-attachment: fixed`, atau animasi
   - Semua SVG inline 0,5–1,2 KB, `aria-hidden`, garis `vector-effect="non-scaling-stroke"`.
 - `src/components/ui/InvitationDetails.tsx`: susunan teks undangan di Splash dan Cover. Semua teksnya dari data event.
-- Step5Camera, Step6Audio, Step7Review, dan AudioPreview hanya mendapat **tambahan kelas `wedding:*`**. Bila semua token itu dihapus, file-filenya identik byte demi byte dengan versi sebelum tema.
+- Step5Camera, Step6Audio, dan Step7Review hanya mendapat **tambahan kelas `wedding:*`** (warna saja; logika kamera, audio, dan unggah tidak berubah).
+- AudioPreview dan SafeImage juga dipakai di admin (tanpa scope tema), jadi kelas warna dasarnya ikut diganti ke token palet. Hanya kelas warna yang berubah.
 
 ## 6. Aset statis yang diregenerasi
 
@@ -150,14 +171,14 @@ node scripts/fix_events_db.mjs --apply
 | `public/frames/frame-2strip-1080x1620.png` | 1080x1620 | sekitar 49 KB |
 | `public/frames/frame-3strip-1080x1920.png` | 1080x1920 | sekitar 52 KB |
 | `public/frames/frame-single-1080x1350.png` | 1080x1350 | sekitar 46 KB |
-| `public/images/cover-default.jpg` | 800x1000 | JPEG progresif sage tua, sekitar 54 KB |
+| `public/images/cover-default.jpg` | 800x1000 | JPEG progresif latar olive |
 | `public/images/og-aprilivia-iqbal.jpg` | 1200x630 | `og:image` / preview WhatsApp, sekitar 55 KB |
 
 Isi bingkai:
-- Double border: garis luar sage bersudut notched dan garis dalam light brown.
-- Garis light brown tipis 10 px di luar setiap slot.
+- Double border: garis luar sage bersudut notched dan garis dalam taupe.
+- Garis taupe tipis 10 px di luar setiap slot.
 - "10 Januari 2027 • Garut" (Cormorant SemiBold, kapital sekitar 37 px) di pita atas.
-- "Aprilivia & Iqbal" (Great Vibes sage tua, "&" light brown) di pita bawah, di atas kertas putih #F8F8F8.
+- "10 Januari 2027 • Garut" berwarna olive; "Aprilivia & Iqbal" (Great Vibes mocha, "&" taupe) di pita bawah, di atas kertas ivory #F6F3ED.
 - Slot transparan penuh pada koordinat persis `src/lib/frameConfig.ts`.
 
 ### Menjalankan skrip
@@ -207,7 +228,7 @@ Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (b
 | 5 | Kamera menyala di Step 5 dan **padam** saat kembali atau lanjut ke langkah lain | [ ] | [ ] |
 | 6 | Foto gabungan memakai bingkai baru; foto pas di slot dan tidak bergeser (cek ketiga bingkai) | [ ] | [ ] |
 | 7 | Rekam pesan suara, putar ulang di pratinjau, tidak ada teks error | [ ] | [ ] |
-| 8 | Loading saat mengirim tampil (overlay sage tua, spinner blush); ketukan cepat berulang hanya menghasilkan **satu** kiriman | [ ] | [ ] |
+| 8 | Loading saat mengirim tampil (overlay brown 85%, spinner blush); ketukan cepat berulang hanya menghasilkan **satu** kiriman | [ ] | [ ] |
 | 9 | Halaman sukses: teks terima kasih, tombol Unduh, Galeri, Kembali berfungsi | [ ] | [ ] |
 | 10 | Modal galeri terbuka dan tertutup normal (tombol X, ketuk latar, Escape di keyboard); audio berhenti saat ditutup; halaman tidak ikut scroll saat modal terbuka | [ ] | [ ] |
 | 11 | Transisi antar-langkah halus, tidak patah-patah | [ ] | [ ] |

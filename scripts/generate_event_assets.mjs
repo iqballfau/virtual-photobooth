@@ -26,17 +26,18 @@ const FONTS = {
   serif: { file: path.join(FONT_DIR, "CormorantGaramond-VF.ttf"), family: "Cormorant Garamond SemiBold" },
 };
 
-// Palet trial (sinkron dengan src/lib/themePresets.ts dan --color-* di globals.css)
+// Palet "Classic Intimate Wedding Stationery" (sinkron dengan src/lib/themePresets.ts dan --rgb-* di globals.css)
 const C = {
-  paper: "#F8F8F8", // White: kertas bingkai & latar OG
-  primary: "#6F8F6B", // Sage: garis luar
-  primaryStrong: "#5B7957", // Sage tua: nama pasangan, latar cover
-  primaryInk: "#435A40", // teks sage kecil
-  accent: "#F6C8CF", // Blush: aksen di atas sage
-  border: "#C9A27A", // Light Brown: garis dalam, ornamen, "&"
-  earth: "#6B4F33", // cokelat tua: label teks
-  text: "#2D362C",
-  onPrimary: "#F8F8F8",
+  paper: "#F6F3ED", // Ivory: kertas bingkai & latar OG
+  primary: "#A8B59A", // Sage: garis luar (aksen daun)
+  primaryStrong: "#8B735B", // Mocha: nama pasangan (teks besar)
+  primaryInk: "#556B4D", // Olive: tanggal & lokasi
+  accent: "#F2C7C4", // Blush: aksen di atas olive (cover)
+  border: "#BFAF9D", // Taupe: garis dalam, ornamen, "&"
+  earth: "#6B4F3B", // Brown: label teks
+  text: "#6B4F3B", // Brown: teks isi
+  onPrimary: "#FFFFFF", // teks di atas olive (cover)
+  coverBg: "#556B4D", // Olive: latar cover
 };
 
 const TEXT = {
@@ -254,7 +255,7 @@ async function buildCover() {
   return stackedCard({
     w,
     h,
-    bg: C.primaryStrong,
+    bg: C.coverBg,
     border: { outer: C.accent, inner: C.accent, outerInset: 28, innerInset: 42, outerW: 3, innerW: 1.5 },
     items,
     out: path.join(ROOT, "public", "images", "cover-default.jpg"),

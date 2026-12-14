@@ -19,9 +19,9 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
 
   if (resolveThemePreset(event) === "stationery-gold") {
     return (
-      <div className="min-h-dvh w-full flex flex-col items-center justify-center gap-4 px-5 py-4 text-center text-wedding-text">
+      <div className="min-h-dvh w-full flex flex-col items-center justify-center gap-4 px-5 py-4 text-center text-wedding-brown">
         <StationeryCard className="w-full max-w-sm">
-          <div className="mx-auto mb-2 h-[76px] w-[62px] rounded-t-full border border-wedding-border p-[3px]">
+          <div className="mx-auto mb-2 h-[76px] w-[62px] rounded-t-full border border-wedding-taupe p-[3px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={withBasePath(event.coverImageUrl)}
@@ -36,7 +36,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
           <button
             type="button"
             onClick={onStart}
-            className="w-full min-h-[48px] py-3.5 px-4 rounded-full border border-wedding-accent/70 bg-wedding-primary-strong text-wedding-on-primary font-semibold text-sm tracking-wider uppercase shadow-sm transition active:scale-[0.98] duration-150 hover:bg-wedding-primary-hover active:bg-wedding-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-wedding-bg focus-visible:ring-wedding-primary-strong"
+            className="w-full min-h-[48px] py-3.5 px-4 rounded-full border border-wedding-sage/70 bg-wedding-olive text-wedding-on-dark font-semibold text-sm tracking-wider uppercase shadow-sm transition active:scale-[0.98] duration-150 hover:bg-wedding-olive-hover active:bg-wedding-olive-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-wedding-ivory focus-visible:ring-wedding-eucalyptus"
           >
             <Plus className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
             {display.personalized ? "Kirim Foto & Doa" : "Tambahkan Momen"}
@@ -44,7 +44,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
           <button
             type="button"
             onClick={onOpenGallery}
-            className="w-full min-h-[44px] py-3 px-4 rounded-full border border-wedding-primary/70 text-wedding-primary-ink font-medium text-sm tracking-wider uppercase transition active:scale-[0.98] duration-150 hover:bg-wedding-primary/10 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-primary-strong"
+            className="w-full min-h-[44px] py-3 px-4 rounded-full border border-wedding-eucalyptus text-wedding-olive font-medium text-sm tracking-wider uppercase transition active:scale-[0.98] duration-150 hover:bg-wedding-beige/60 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-eucalyptus"
           >
             <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
             {display.personalized ? "Lihat Doa & Kenangan" : "Jelajahi Kenangan"}

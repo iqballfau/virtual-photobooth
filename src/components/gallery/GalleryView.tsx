@@ -80,20 +80,20 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg wedding:text-wedding-primary-ink wedding:opacity-100 wedding:focus-visible:ring-wedding-primary-strong"
+          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg wedding:text-wedding-olive wedding:opacity-100 wedding:focus-visible:ring-wedding-eucalyptus"
           aria-label="Kembali ke halaman utama"
         >
           <ArrowLeft className="w-4 h-4 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
           Kembali
         </button>
         <div className="text-center">
-          <h1 className="text-base font-serif font-bold wedding:text-lg wedding:text-wedding-primary-ink">Doa & Kenangan</h1>
-          <p className="text-[10px] uppercase tracking-[0.2em] opacity-60 wedding:font-semibold wedding:text-wedding-earth wedding:opacity-100">{display.coupleName}</p>
+          <h1 className="text-base font-serif font-bold wedding:text-lg wedding:text-wedding-brown">Doa & Kenangan</h1>
+          <p className="text-[10px] uppercase tracking-[0.2em] opacity-60 wedding:font-semibold wedding:text-wedding-brown wedding:opacity-100">{display.coupleName}</p>
         </div>
         <button
           type="button"
           onClick={onAddMoment}
-          className="inline-flex items-center min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-accent/70 wedding:hover:!bg-wedding-primary-hover wedding:active:!bg-wedding-primary-hover wedding:focus-visible:ring-wedding-primary-strong wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-bg"
+          className="inline-flex items-center min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:active:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-ivory"
           style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
         >
           <Plus className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} aria-hidden="true" />
@@ -106,19 +106,19 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
         {loading && items.length === 0 && !error && (
           // Loading awal: teks status + kerangka grid dengan ukuran sama seperti tile asli (tanpa layout shift).
           <div role="status" aria-live="polite">
-            <p className="mb-4 flex items-center justify-center gap-2 text-sm opacity-75 wedding:text-wedding-text/80 wedding:opacity-100">
-              <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none wedding:text-wedding-primary-ink" strokeWidth={1.75} aria-hidden="true" />
+            <p className="mb-4 flex items-center justify-center gap-2 text-sm opacity-75 wedding:text-wedding-brown/90 wedding:opacity-100">
+              <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none wedding:text-wedding-eucalyptus" strokeWidth={1.75} aria-hidden="true" />
               Memuat doa &amp; kenangan…
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" aria-hidden="true">
               {Array.from({ length: SKELETON_TILES }, (_, i) => (
                 <div
                   key={i}
-                  className="rounded-xl overflow-hidden bg-white shadow-sm border border-black/5 wedding:rounded-md wedding:bg-wedding-surface wedding:p-1 wedding:border-wedding-border/60"
+                  className="rounded-xl overflow-hidden bg-white shadow-sm border border-black/5 wedding:rounded-md wedding:bg-wedding-ivory wedding:p-1 wedding:border-wedding-taupe"
                 >
-                  <div className="w-full aspect-[3/4] bg-neutral-200/60 animate-pulse motion-reduce:animate-none wedding:bg-wedding-bg" />
+                  <div className="w-full aspect-[3/4] bg-neutral-200/60 animate-pulse motion-reduce:animate-none wedding:bg-wedding-beige" />
                   <div className="p-2.5">
-                    <div className="h-3 w-2/3 rounded-full bg-neutral-200/80 animate-pulse motion-reduce:animate-none wedding:bg-wedding-bg" />
+                    <div className="h-3 w-2/3 rounded-full bg-neutral-200/80 animate-pulse motion-reduce:animate-none wedding:bg-wedding-beige" />
                   </div>
                 </div>
               ))}
@@ -128,15 +128,15 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
 
         {error && items.length === 0 && (
           <div role="alert" className="text-center py-12">
-            <Images className="w-12 h-12 mx-auto mb-3 opacity-40 wedding:text-wedding-primary-ink wedding:opacity-60" strokeWidth={1.5} aria-hidden="true" />
+            <Images className="w-12 h-12 mx-auto mb-3 opacity-40 wedding:text-wedding-eucalyptus wedding:opacity-100" strokeWidth={1.5} aria-hidden="true" />
             <p className="text-sm font-medium">Doa &amp; kenangan belum bisa dimuat.</p>
-            <p className="mt-1 text-xs opacity-75 max-w-xs mx-auto leading-relaxed wedding:text-wedding-text/80 wedding:opacity-100">
+            <p className="mt-1 text-xs opacity-75 max-w-xs mx-auto leading-relaxed wedding:text-wedding-brown/90 wedding:opacity-100">
               Periksa koneksi internetmu, lalu coba lagi.
             </p>
             <button
               type="button"
               onClick={() => void loadPage(1, false)}
-              className="mt-4 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-black/20 inline-flex items-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border-wedding-primary/70 wedding:text-wedding-primary-ink wedding:hover:bg-wedding-primary/10 wedding:focus-visible:ring-wedding-primary-strong"
+              className="mt-4 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-black/20 inline-flex items-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border-wedding-eucalyptus wedding:text-wedding-olive wedding:hover:bg-wedding-beige/60 wedding:focus-visible:ring-wedding-eucalyptus"
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
               Coba lagi
@@ -156,7 +156,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
             <button
               type="button"
               onClick={onAddMoment}
-              className="mt-4 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider inline-flex items-center transition active:scale-95 duration-150 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-accent/70 wedding:hover:!bg-wedding-primary-hover wedding:active:!bg-wedding-primary-hover wedding:focus-visible:ring-wedding-primary-strong wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-bg"
+              className="mt-4 min-h-[44px] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider inline-flex items-center transition active:scale-95 duration-150 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:active:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-ivory"
               style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
             >
               <Plus className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
@@ -174,7 +174,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
               onPointerEnter={() => preloadImage(fullPhotoUrl(item, event.slug))}
               onPointerDown={() => preloadImage(fullPhotoUrl(item, event.slug))}
               onFocus={() => preloadImage(fullPhotoUrl(item, event.slug))}
-              className="group relative rounded-xl overflow-hidden bg-white shadow-sm border border-black/5 text-left transition active:scale-[0.98] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:rounded-md wedding:bg-wedding-surface wedding:p-1 wedding:border-wedding-border/60 wedding:focus-visible:ring-wedding-primary-strong"
+              className="group relative rounded-xl overflow-hidden bg-white shadow-sm border border-black/5 text-left transition active:scale-[0.98] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:rounded-md wedding:bg-wedding-ivory wedding:p-1 wedding:border-wedding-taupe wedding:focus-visible:ring-wedding-eucalyptus"
             >
               <SafeImage
                 src={withBasePath(`/api/photo/${item.photoDriveId}?w=400&e=${encodeURIComponent(event.slug)}`)}
@@ -197,7 +197,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
         </div>
 
         {error && items.length > 0 && (
-          <p role="alert" className="mt-6 text-center text-xs text-red-700 wedding:text-wedding-primary-ink">
+          <p role="alert" className="mt-6 text-center text-xs text-red-700 wedding:text-wedding-olive">
             Gagal memuat lebih banyak. Ketuk &ldquo;Muat Lebih Banyak&rdquo; untuk mencoba lagi.
           </p>
         )}
@@ -208,7 +208,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
               type="button"
               disabled={loading}
               onClick={() => void loadPage(page + 1, true)}
-              className="min-h-[44px] px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-black/20 disabled:opacity-50 inline-flex items-center justify-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border-wedding-primary/70 wedding:text-wedding-primary-ink wedding:focus-visible:ring-wedding-primary-strong"
+              className="min-h-[44px] px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-black/20 disabled:opacity-50 inline-flex items-center justify-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border-wedding-eucalyptus wedding:text-wedding-olive wedding:focus-visible:ring-wedding-eucalyptus"
             >
               {loading ? (
                 <>

@@ -262,12 +262,12 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
         />
       )}
 
-      <div className="flex items-center gap-3 bg-black/5 p-3 rounded-xl wedding:bg-wedding-surface wedding:border wedding:border-wedding-border/60">
+      <div className="flex items-center gap-3 bg-wedding-beige p-3 rounded-xl wedding:bg-wedding-beige wedding:border wedding:border-wedding-taupe">
         <button
           type="button"
           onClick={togglePlay}
           disabled={!effectiveSrc}
-          className="w-11 h-11 min-w-[44px] min-h-[44px] flex-shrink-0 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-40 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-primary-strong wedding:text-wedding-on-primary wedding:hover:bg-wedding-primary-hover wedding:focus-visible:ring-wedding-primary-strong wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-surface"
+          className="w-11 h-11 min-w-[44px] min-h-[44px] flex-shrink-0 flex items-center justify-center bg-wedding-olive text-wedding-on-dark rounded-full disabled:opacity-40 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-eucalyptus wedding:bg-wedding-olive wedding:text-wedding-on-dark wedding:hover:bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-beige"
           aria-label={buffering ? "Memuat suara" : playing ? "Jeda suara" : "Putar suara"}
           aria-busy={buffering}
         >
@@ -280,15 +280,15 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
           )}
         </button>
         <div className="flex-1">
-          <div className="w-full h-2 bg-black/10 rounded-full overflow-hidden relative wedding:bg-wedding-border/25">
+          <div className="w-full h-2 bg-wedding-taupe/50 rounded-full overflow-hidden relative wedding:bg-wedding-taupe/50">
             <div
-              className="absolute top-0 left-0 h-full bg-black transition-all duration-100 ease-linear wedding:bg-wedding-primary-strong"
+              className="absolute top-0 left-0 h-full bg-wedding-eucalyptus transition-all duration-100 ease-linear wedding:bg-wedding-eucalyptus"
               style={{
                 width: actualDuration > 0 ? `${Math.min(100, (progress / actualDuration) * 100)}%` : "0%",
               }}
             />
           </div>
-          <div className="flex justify-between text-[10px] uppercase font-semibold opacity-60 mt-1">
+          <div className="flex justify-between text-[10px] uppercase font-semibold text-wedding-brown/90 mt-1">
             <span>{buffering ? "Memuat…" : formatMs(progress)}</span>
             <span>{actualDuration > 0 ? formatMs(actualDuration) : "--:--"}</span>
           </div>
@@ -297,18 +297,18 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
 
       {hasPlaybackError && (
         <div className="flex flex-col items-center gap-1 mt-1">
-          <p className="text-[11px] text-amber-800 text-center font-medium">
+          <p className="text-[11px] text-wedding-brown text-center font-medium wedding:text-wedding-brown">
             Suara belum bisa diputar. Ketuk lagi untuk mencoba.
           </p>
           <button
             type="button"
             onClick={handleRetry}
-            className="text-[11px] font-semibold underline text-gray-700 hover:text-black py-1 px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded wedding:text-wedding-primary-ink wedding:hover:text-wedding-primary-hover wedding:focus-visible:ring-wedding-primary-strong"
+            className="text-[11px] font-semibold underline text-wedding-olive hover:text-wedding-olive-hover py-1 px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-eucalyptus rounded wedding:text-wedding-olive wedding:hover:text-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus"
           >
             Coba lagi
           </button>
           {isDebug && technicalDetails && (
-            <p className="text-[9px] text-red-600 font-mono text-center mt-0.5">
+            <p className="text-[9px] text-wedding-brown font-mono text-center mt-0.5 wedding:text-wedding-brown">
               [Debug] {technicalDetails}
             </p>
           )}

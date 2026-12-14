@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_TITLE, WEDDING } from "@/lib/eventInfo";
@@ -24,6 +24,12 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [`${BASE_PATH}/images/og-aprilivia-iqbal.jpg`],
   },
+};
+
+// Warna bilah browser seluler = ivory (--bg-page); hanya skema terang.
+export const viewport: Viewport = {
+  themeColor: "#F6F3ED",
+  colorScheme: "light",
 };
 
 // Font tema "stationery-gold". Hanya mendefinisikan CSS variable di <html>;

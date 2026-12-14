@@ -183,13 +183,13 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
           type="button"
           onClick={onBack}
           disabled={uploading}
-          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg wedding:text-wedding-primary-ink wedding:opacity-100 wedding:focus-visible:ring-wedding-primary-strong"
+          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg wedding:text-wedding-olive wedding:opacity-100 wedding:focus-visible:ring-wedding-eucalyptus"
           aria-label="Kembali ke langkah audio"
         >
           <ArrowLeft className="w-4 h-4 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
           Kembali
         </button>
-        <span className="text-xs uppercase tracking-widest opacity-60 wedding:font-semibold wedding:text-wedding-earth wedding:opacity-100">Langkah 5 / 5 • Pratinjau</span>
+        <span className="text-xs uppercase tracking-widest opacity-60 wedding:font-semibold wedding:text-wedding-brown wedding:opacity-100">Langkah 5 / 5 • Pratinjau</span>
       </header>
 
       <div className="flex-1 flex flex-col items-center justify-center max-w-xs w-full mx-auto my-4 text-center">
@@ -202,23 +202,23 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
               <p className="text-sm opacity-80 animate-pulse">Menyiapkan bingkai fotomu...</p>
             </div>
           )}
-          {renderError && <p className="text-sm text-red-700 p-4">{renderError}</p>}
+          {renderError && <p className="text-sm text-red-700 p-4 wedding:text-wedding-brown">{renderError}</p>}
           {previewUrl && (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={previewUrl}
               alt="Hasil Photobooth"
-              className="max-h-[420px] w-auto rounded-xl shadow-xl object-contain wedding:ring-1 wedding:ring-wedding-border/60"
+              className="max-h-[420px] w-auto rounded-xl shadow-xl object-contain wedding:ring-1 wedding:ring-wedding-taupe"
             />
           )}
 
           {/* Overlay pelindung interaksi saat upload berjalan */}
           {uploading && (
             <div
-              className="absolute inset-0 bg-black/45 backdrop-blur-[2px] rounded-xl flex flex-col items-center justify-center p-6 text-white z-20 pointer-events-auto wedding:bg-wedding-primary-ink/85 wedding:text-wedding-on-primary"
+              className="absolute inset-0 bg-black/45 backdrop-blur-[2px] rounded-xl flex flex-col items-center justify-center p-6 text-white z-20 pointer-events-auto wedding:bg-wedding-brown/85 wedding:text-wedding-on-dark"
               aria-live="polite"
             >
-              <Loader2 className="w-8 h-8 animate-spin text-white mb-3 wedding:text-wedding-accent" strokeWidth={2} aria-hidden="true" />
+              <Loader2 className="w-8 h-8 animate-spin text-white mb-3 wedding:text-wedding-blush" strokeWidth={2} aria-hidden="true" />
               <p className="text-xs font-semibold tracking-wide drop-shadow-md">{currentStatusText}</p>
             </div>
           )}
@@ -231,8 +231,8 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
         )}
 
         {uploadError && (
-          <div className="mt-4 w-full text-xs text-red-800 bg-red-100 p-3 rounded-xl flex items-start text-left gap-2 border border-red-200">
-            <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+          <div className="mt-4 w-full text-xs text-red-800 bg-red-100 p-3 rounded-xl flex items-start text-left gap-2 border border-red-200 wedding:text-wedding-brown wedding:bg-wedding-blush/60 wedding:border-wedding-dusty">
+            <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5 wedding:text-wedding-brown" strokeWidth={1.75} aria-hidden="true" />
             <div className="flex-1">
               <p className="font-semibold">Pengiriman belum berhasil</p>
               <p className="mt-0.5 opacity-90">{uploadError.message}</p>
@@ -245,7 +245,7 @@ export function Step7Review({ event, draft, onMergedReady, onBack, onSuccess }: 
             type="button"
             disabled={!mergedBlob || rendering || uploading}
             onClick={() => void handleUpload()}
-            className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 disabled:opacity-50 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-accent/70 wedding:hover:!bg-wedding-primary-hover wedding:active:!bg-wedding-primary-hover wedding:focus-visible:ring-wedding-primary-strong wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-bg"
+            className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 disabled:opacity-50 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:active:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-ivory wedding:disabled:!bg-wedding-taupe wedding:disabled:!text-wedding-brown wedding:disabled:!border-wedding-taupe wedding:disabled:!opacity-100"
             style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
             aria-live="polite"
           >

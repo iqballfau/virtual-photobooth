@@ -43,7 +43,7 @@ function ViewerImage({ thumbSrc, fullSrc, alt, className, errorClassName }: {
         // Sebelum thumbnail siap: kotak shimmer agar area viewer tidak kosong.
         <div
           aria-hidden="true"
-          className="h-64 w-full max-w-xs mx-auto rounded-xl bg-neutral-200/60 animate-pulse motion-reduce:animate-none wedding:rounded-md wedding:bg-wedding-bg"
+          className="h-64 w-full max-w-xs mx-auto rounded-xl bg-neutral-200/60 animate-pulse motion-reduce:animate-none wedding:rounded-md wedding:bg-wedding-beige"
         />
       )}
       {!fullLoaded && (
@@ -74,7 +74,7 @@ function ViewerImage({ thumbSrc, fullSrc, alt, className, errorClassName }: {
       />
       {!fullLoaded && (
         <div role="status" className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3.5 py-2 text-xs font-medium text-black/70 shadow-sm wedding:bg-wedding-surface/90 wedding:text-wedding-primary-ink">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3.5 py-2 text-xs font-medium text-black/70 shadow-sm wedding:bg-wedding-ivory/90 wedding:text-wedding-brown">
             <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" strokeWidth={1.75} aria-hidden="true" />
             Memuat foto…
           </span>
@@ -131,7 +131,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] -mr-2 -mt-2 rounded-full flex items-center justify-center bg-black/5 hover:bg-black/10 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-bg wedding:text-wedding-primary-ink wedding:focus-visible:ring-wedding-primary-strong"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] -mr-2 -mt-2 rounded-full flex items-center justify-center bg-black/5 hover:bg-black/10 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-ivory wedding:text-wedding-olive wedding:focus-visible:ring-wedding-eucalyptus"
             aria-label="Tutup detail kenangan"
           >
             <X className="w-4 h-4 opacity-80" strokeWidth={1.75} aria-hidden="true" />
@@ -143,7 +143,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
           thumbSrc={thumbImg}
           fullSrc={fullImg}
           alt={memory.guestName}
-          className="max-h-[55vh] w-auto mx-auto rounded-xl shadow wedding:rounded-md wedding:ring-1 wedding:ring-wedding-border/60"
+          className="max-h-[55vh] w-auto mx-auto rounded-xl shadow wedding:rounded-md wedding:ring-1 wedding:ring-wedding-taupe"
           errorClassName="h-48 w-full max-w-xs mx-auto rounded-xl"
         />
 
@@ -157,7 +157,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
           <a
             href={originalImg}
             download={`photobooth-${event.slug}-${memory.id}.jpg`}
-            className="flex-1 min-h-[44px] py-2.5 px-3 bg-black/10 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-black/15 transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:bg-transparent wedding:border wedding:border-wedding-primary/70 wedding:text-wedding-primary-ink wedding:hover:bg-wedding-primary/10 wedding:focus-visible:ring-wedding-primary-strong"
+            className="flex-1 min-h-[44px] py-2.5 px-3 bg-black/10 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-black/15 transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:bg-transparent wedding:border wedding:border-wedding-eucalyptus wedding:text-wedding-olive wedding:hover:bg-wedding-beige/60 wedding:focus-visible:ring-wedding-eucalyptus"
           >
             <Download className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             Unduh Foto
@@ -165,7 +165,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
           <button
             type="button"
             onClick={onAddMoment}
-            className="flex-1 min-h-[44px] py-2.5 px-3 rounded-full text-xs font-semibold uppercase tracking-wider transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border wedding:border-wedding-accent/70 wedding:hover:!bg-wedding-primary-hover wedding:focus-visible:ring-wedding-primary-strong wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-surface"
+            className="flex-1 min-h-[44px] py-2.5 px-3 rounded-full text-xs font-semibold uppercase tracking-wider transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-ivory"
             style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
           >
             <Plus className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
@@ -180,7 +180,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-guest-name"
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-overlay-in wedding:bg-wedding-text/80"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-overlay-in wedding:bg-wedding-brown/80"
       onClick={onClose}
     >
       {themed ? (

@@ -5,11 +5,11 @@
   "eventDate": "10 JANUARI 2027",
   "quote": "Terima kasih telah menjadi bagian dari perjalanan kami, meski dari kejauhan.",
   "theme": {
-    "bgPrimary": "#5B7957",
-    "bgSurface": "#F8F8F8",
-    "accent": "#435A40",
-    "textOnDark": "#F8F8F8",
-    "textOnLight": "#2D362C"
+    "bgPrimary": "#556B4D",
+    "bgSurface": "#F6F3ED",
+    "accent": "#8B735B",
+    "textOnDark": "#FFFFFF",
+    "textOnLight": "#6B4F3B"
   },
   "coverImageUrl": "/images/cover-default.jpg",
   "driveFolderId": "<ID_FOLDER_EVENT_TRIAL_DI_DRIVE>",

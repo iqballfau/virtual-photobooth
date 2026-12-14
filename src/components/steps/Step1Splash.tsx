@@ -31,12 +31,12 @@ export function Step1Splash({ event, onOpen }: Props) {
   };
 
   const inAppBanner = inApp && (
-    <div className="absolute top-0 left-0 right-0 bg-amber-100 text-amber-900 p-3 text-xs flex flex-col items-center gap-2 z-10 shadow">
+    <div className="absolute top-0 left-0 right-0 bg-amber-100 text-amber-900 p-3 text-xs flex flex-col items-center gap-2 z-10 shadow wedding:bg-wedding-blush wedding:text-wedding-brown">
       <p>Browser bawaan aplikasi dapat membuat kamera error.</p>
       <button
         type="button"
         onClick={handleCopyLink}
-        className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] bg-white text-black font-semibold rounded-full shadow transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30"
+        className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] bg-white text-black font-semibold rounded-full shadow transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-ivory wedding:text-wedding-brown wedding:focus-visible:ring-wedding-eucalyptus"
       >
         <Copy className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
         Salin Link (Buka di Chrome/Safari)
@@ -49,18 +49,18 @@ export function Step1Splash({ event, onOpen }: Props) {
       <button
         type="button"
         onClick={onOpen}
-        className="group min-h-dvh w-full flex flex-col items-center justify-center px-5 py-8 text-center relative text-wedding-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-wedding-primary-strong"
+        className="group min-h-dvh w-full flex flex-col items-center justify-center px-5 py-8 text-center relative text-wedding-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-wedding-eucalyptus"
         aria-label="Ketuk untuk membuka photobooth"
       >
         {inAppBanner}
         <StationeryCard className={`w-full max-w-sm ${inApp ? "mt-24" : ""}`}>
           <InvitationDetails display={display} />
-          <span className="mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-wedding-accent/70 bg-wedding-primary-strong text-wedding-on-primary text-sm font-semibold uppercase tracking-wider shadow-sm transition-colors duration-150 group-hover:bg-wedding-primary-hover group-active:bg-wedding-primary-hover">
+          <span className="mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-wedding-sage/70 bg-wedding-olive text-wedding-on-dark text-sm font-semibold uppercase tracking-wider shadow-sm transition-colors duration-150 group-hover:bg-wedding-olive-hover group-active:bg-wedding-olive-hover">
             <Mail className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
             Kirim Foto & Doa
           </span>
         </StationeryCard>
-        <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-wedding-earth">
+        <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-wedding-brown">
           Ketuk di mana saja untuk menyapa
         </p>
       </button>

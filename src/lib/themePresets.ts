@@ -7,21 +7,23 @@ import type { EventRecord, EventTheme } from "@/types/booth";
 export type ThemePresetId = "stationery-gold";
 
 /**
- * Palet trial "Fresh Romantic" (hex; sama dengan --color-* di globals.css).
- * Id preset tetap "stationery-gold" agar data event & varian Tailwind `wedding:` tidak berubah.
+ * Palet "Classic Intimate Wedding Stationery" (hex; sama dengan --rgb-* di globals.css
+ * dan wedding-* di tailwind.config.ts). Id preset tetap "stationery-gold" agar data event
+ * & varian Tailwind `wedding:` tidak berubah.
  */
 export const STATIONERY_GOLD_PALETTE = {
-  bg: "#F8F8F8",
-  surface: "#C8D8B8",
-  primary: "#6F8F6B",
-  primaryStrong: "#5B7957",
-  primaryHover: "#4E6A4A",
-  primaryInk: "#435A40",
-  accent: "#F6C8CF",
-  border: "#C9A27A",
-  earth: "#6B4F33",
-  text: "#2D362C",
-  onPrimary: "#F8F8F8",
+  ivory: "#F6F3ED",
+  beige: "#E7E1D6",
+  taupe: "#BFAF9D",
+  mocha: "#8B735B",
+  brown: "#6B4F3B",
+  sage: "#A8B59A",
+  eucalyptus: "#6E856F",
+  dusty: "#D8A8A4",
+  blush: "#F2C7C4",
+  olive: "#556B4D",
+  oliveHover: "#4E6247",
+  onDark: "#FFFFFF",
 } as const;
 
 interface ThemePreset {
@@ -34,13 +36,14 @@ const PRESETS: Record<ThemePresetId, ThemePreset> = {
   "stationery-gold": {
     id: "stationery-gold",
     theme: {
-      // Tombol berteks putih memakai sage tua (#5B7957) agar kontras >= 4,5:1.
-      bgPrimary: STATIONERY_GOLD_PALETTE.primaryStrong,
-      // Juga latar canvas saat menggabungkan foto + bingkai.
-      bgSurface: STATIONERY_GOLD_PALETTE.bg,
-      accent: STATIONERY_GOLD_PALETTE.primaryInk,
-      textOnDark: STATIONERY_GOLD_PALETTE.onPrimary,
-      textOnLight: STATIONERY_GOLD_PALETTE.text,
+      // Tombol utama olive berteks putih (5,84:1).
+      bgPrimary: STATIONERY_GOLD_PALETTE.olive,
+      // Juga latar canvas saat menggabungkan foto + bingkai (sama dengan kertas bingkai).
+      bgSurface: STATIONERY_GOLD_PALETTE.ivory,
+      // Dipakai sebagai border input nama: mocha (4,03:1) memenuhi batas komponen >= 3:1.
+      accent: STATIONERY_GOLD_PALETTE.mocha,
+      textOnDark: STATIONERY_GOLD_PALETTE.onDark,
+      textOnLight: STATIONERY_GOLD_PALETTE.brown,
     },
   },
 };
