@@ -45,7 +45,7 @@ function assertSecureMediaSupport(device: "kamera" | "mikrofon") {
   if (!window.isSecureContext) {
     throw new MediaAccessError({
       code: "insecure_context",
-      message: `Akses ${device} membutuhkan HTTPS. Buka lewat https://photobooth.iqbalfauzan.my.id.`,
+      message: `Akses ${device} membutuhkan HTTPS. Buka lewat https://aprilivia.iqbalfauzan.my.id/photobooth.`,
     });
   }
   if (!navigator.mediaDevices?.getUserMedia) {

@@ -196,7 +196,7 @@ node scripts/check-contrast.mjs
 
 ## 8. Checklist tes di HP asli
 
-Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (bukan WiFi), di `https://photobooth.iqbalfauzan.my.id/aprilivia-iqbal`.
+Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (bukan WiFi), di `https://aprilivia.iqbalfauzan.my.id/photobooth`.
 
 | No | Uji | iPhone | Android |
 |---|---|---|---|
