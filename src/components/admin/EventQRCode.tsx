@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Download, Copy } from "lucide-react";
+import { BASE_PATH, withBasePath } from "@/lib/basePath";
+import { DEFAULT_EVENT_SLUG } from "@/lib/eventInfo";
 
 // GF(256) tables
 const GF_EXP = new Uint8Array(512);
@@ -210,7 +212,8 @@ export function EventQRCode({ slug }: { slug: string; title: string }) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const fullUrl = `${window.location.origin}/${slug}`;
+      // Acara utama trial dibuka di /photobooth; acara lain di /photobooth/<slug>.
+      const fullUrl = `${window.location.origin}${slug === DEFAULT_EVENT_SLUG ? BASE_PATH : withBasePath(`/${slug}`)}`;
       setUrl(fullUrl);
       const matrix = generateQRMatrix(fullUrl);
       matrixRef.current = matrix;

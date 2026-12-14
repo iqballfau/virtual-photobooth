@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowLeft, LayoutTemplate } from "lucide-react";
 import { FRAMES, DEFAULT_FRAME_ID } from "@/lib/frameConfig";
 import type { EventRecord } from "@/types/booth";
+import { withBasePath } from "@/lib/basePath";
 
 interface Props {
   event: EventRecord;
@@ -43,7 +44,7 @@ export function Step4Frame({ event, initialFrameId, onBack, onNext }: Props) {
         <div className="mt-5 h-80 flex items-center justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={selected.overlayUrl}
+            src={withBasePath(selected.overlayUrl)}
             alt={selected.name}
             className="max-h-full w-auto rounded-lg shadow-lg bg-neutral-200 object-contain wedding:bg-wedding-cream wedding:ring-1 wedding:ring-wedding-gold/60"
           />

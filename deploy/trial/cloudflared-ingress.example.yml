@@ -1,0 +1,16 @@
+# Contoh ingress cloudflared (bila tunnel dikelola lewat file config, bukan dashboard).
+# Tambahkan entri trial DI ATAS entri produksi; entri produksi JANGAN diubah.
+tunnel: <TUNNEL_ID>
+credentials-file: <PATH_KE>/<TUNNEL_ID>.json
+ingress:
+  # --- Opsi A: hostname trial langsung ke container trial (port 3006) ---
+  - hostname: aprilivia.iqbalfauzan.my.id
+    path: ^/photobooth(/.*)?$
+    service: http://localhost:3006
+  # --- Opsi B: origin khusus untuk Worker proxy (pakai salah satu, A atau B) ---
+  # - hostname: aprilivia-photobooth-origin.iqbalfauzan.my.id
+  #   service: http://localhost:3006
+  # --- PRODUKSI (contoh; biarkan seperti konfigurasi yang sekarang) ---
+  # - hostname: photobooth.iqbalfauzan.my.id
+  #   service: http://localhost:3005
+  - service: http_status:404

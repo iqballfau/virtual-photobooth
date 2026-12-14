@@ -6,6 +6,7 @@ import { getEventDisplay } from "@/lib/eventInfo";
 import { resolveThemePreset } from "@/lib/themePresets";
 import { StationeryCard } from "@/components/ui/WeddingOrnaments";
 import { InvitationDetails } from "@/components/ui/InvitationDetails";
+import { withBasePath } from "@/lib/basePath";
 
 interface Props {
   event: EventRecord;
@@ -23,7 +24,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
           <div className="mx-auto mb-2 h-[76px] w-[62px] rounded-t-full border border-wedding-gold p-[3px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={event.coverImageUrl}
+              src={withBasePath(event.coverImageUrl)}
               alt={`Foto ${display.coupleName}`}
               className="h-full w-full rounded-t-full object-cover"
             />
@@ -72,7 +73,7 @@ export function Step2Cover({ event, onStart, onOpenGallery }: Props) {
         <div className="overflow-hidden rounded-2xl shadow-xl border border-white/20 aspect-[4/5] bg-black/20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={event.coverImageUrl}
+            src={withBasePath(event.coverImageUrl)}
             alt={`Foto ${display.coupleName}`}
             className="w-full h-full object-cover"
           />

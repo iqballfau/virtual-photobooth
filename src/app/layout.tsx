@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_TITLE, WEDDING } from "@/lib/eventInfo";
+import { BASE_PATH } from "@/lib/basePath";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL?.trim() || WEDDING.siteUrl),
+  // Sengaja tidak membaca NEXT_PUBLIC_APP_URL agar metadata trial tidak pernah menunjuk domain produksi.
+  metadataBase: new URL(WEDDING.siteUrl),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   openGraph: {
@@ -13,14 +15,14 @@ export const metadata: Metadata = {
     siteName: "Virtual Photobooth",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: "/",
-    images: [{ url: "/images/og-iqbal-aprilivia.jpg", width: 1200, height: 630, alt: SITE_TITLE }],
+    url: BASE_PATH,
+    images: [{ url: `${BASE_PATH}/images/og-iqbal-aprilivia.jpg`, width: 1200, height: 630, alt: SITE_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/og-iqbal-aprilivia.jpg"],
+    images: [`${BASE_PATH}/images/og-iqbal-aprilivia.jpg`],
   },
 };
 

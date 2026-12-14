@@ -6,6 +6,7 @@ import { cooldownRemainingSeconds } from "@/lib/uploadClient";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { SafeImage } from "@/components/SafeImage";
 import { getEventDisplay } from "@/lib/eventInfo";
+import { withBasePath } from "@/lib/basePath";
 
 interface Props {
   event: EventRecord;
@@ -42,8 +43,8 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
     return () => clearInterval(t);
   }, [cooldown]);
 
-  const previewSrc = localUrl ?? `/api/photo/${memory.photoDriveId}?w=800&e=${encodeURIComponent(event.slug)}`;
-  const downloadSrc = localUrl ?? `/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`;
+  const previewSrc = localUrl ?? withBasePath(`/api/photo/${memory.photoDriveId}?w=800&e=${encodeURIComponent(event.slug)}`);
+  const downloadSrc = localUrl ?? withBasePath(`/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`);
 
   const handleDownload = async () => {
     try {

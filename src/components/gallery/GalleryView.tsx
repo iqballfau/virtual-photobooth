@@ -8,6 +8,7 @@ import { SafeImage } from "@/components/SafeImage";
 import { getEventDisplay } from "@/lib/eventInfo";
 import { resolveThemePreset } from "@/lib/themePresets";
 import { BotanicalDivider } from "@/components/ui/WeddingOrnaments";
+import { withBasePath } from "@/lib/basePath";
 
 interface Props {
   event: EventRecord;
@@ -31,7 +32,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
       setError(null);
       try {
         const res = await fetch(
-          `/api/gallery?slug=${encodeURIComponent(event.slug)}&page=${nextPage}&limit=12`
+          withBasePath(`/api/gallery?slug=${encodeURIComponent(event.slug)}&page=${nextPage}&limit=12`)
         );
         if (!res.ok) throw new Error("Gagal memuat galeri.");
         const data = (await res.json()) as GalleryResponse;
@@ -115,7 +116,7 @@ export function GalleryView({ event, onBack, onAddMoment }: Props) {
               className="group relative rounded-xl overflow-hidden bg-white shadow-sm border border-black/5 text-left transition active:scale-[0.98] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:rounded-md wedding:bg-wedding-cream wedding:p-1 wedding:border-wedding-gold/60 wedding:focus-visible:ring-wedding-maroon"
             >
               <SafeImage
-                src={`/api/photo/${item.photoDriveId}?w=400&e=${encodeURIComponent(event.slug)}`}
+                src={withBasePath(`/api/photo/${item.photoDriveId}?w=400&e=${encodeURIComponent(event.slug)}`)}
                 alt={item.guestName}
                 loading="lazy"
                 className="w-full aspect-[3/4] object-cover"

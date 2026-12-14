@@ -1,0 +1,16 @@
+# Opsi B (lihat deploy/trial/README.md): dipakai HANYA bila hostname
+# aprilivia.iqbalfauzan.my.id sudah dipakai project undangan (Cloudflare Pages).
+# Worker ini meneruskan /photobooth* ke origin trial (Cloudflare Tunnel -> NUC:3006).
+# Tidak ada kredensial di file ini. Deploy: npx wrangler deploy (dari folder ini).
+name = "aprilivia-photobooth-proxy"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = false
+
+routes = [
+  { pattern = "aprilivia.iqbalfauzan.my.id/photobooth*", zone_name = "iqbalfauzan.my.id" }
+]
+
+[vars]
+# Hostname Cloudflare Tunnel KHUSUS TRIAL (buat baru; JANGAN photobooth.iqbalfauzan.my.id).
+ORIGIN_URL = "https://aprilivia-photobooth-origin.iqbalfauzan.my.id"

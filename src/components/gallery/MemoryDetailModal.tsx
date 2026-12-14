@@ -8,6 +8,7 @@ import { AudioPreview } from "@/components/AudioPreview";
 import { SafeImage } from "@/components/SafeImage";
 import { resolveThemePreset } from "@/lib/themePresets";
 import { StationeryCard } from "@/components/ui/WeddingOrnaments";
+import { withBasePath } from "@/lib/basePath";
 
 interface Props {
   event: EventRecord;
@@ -18,8 +19,8 @@ interface Props {
 
 export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const fullImg = `/api/photo/${memory.photoDriveId}?w=1600&e=${encodeURIComponent(event.slug)}`;
-  const originalImg = `/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`;
+  const fullImg = withBasePath(`/api/photo/${memory.photoDriveId}?w=1600&e=${encodeURIComponent(event.slug)}`);
+  const originalImg = withBasePath(`/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`);
 
   // 1. Kunci scroll body saat modal terbuka, dan pulihkan saat unmount
   useEffect(() => {
@@ -78,7 +79,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
 
         {memory.audioDriveId && (
           <div className="mt-4">
-            <AudioPreview src={`/api/audio/${memory.audioDriveId}?e=${encodeURIComponent(event.slug)}`} />
+            <AudioPreview src={withBasePath(`/api/audio/${memory.audioDriveId}?e=${encodeURIComponent(event.slug)}`)} />
           </div>
         )}
 

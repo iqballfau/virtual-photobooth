@@ -5,6 +5,7 @@ import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { AudioPreview } from "@/components/AudioPreview";
 import { SafeImage } from "@/components/SafeImage";
 import { EventQRCode } from "@/components/admin/EventQRCode";
+import { withBasePath } from "@/lib/basePath";
 
 export default function AdminPage() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -24,7 +25,7 @@ export default function AdminPage() {
 
   async function checkSession() {
     try {
-      const res = await fetch("/api/admin/session");
+      const res = await fetch(withBasePath("/api/admin/session"));
       const data = await res.json();
       setIsAuthenticated(!!data.authenticated);
       if (data.authenticated) {
@@ -40,7 +41,7 @@ export default function AdminPage() {
   async function loadData(slug?: string) {
     setLoading(true);
     try {
-      const url = slug ? `/api/admin/moderate?slug=${encodeURIComponent(slug)}` : "/api/admin/moderate";
+      const url = withBasePath(slug ? `/api/admin/moderate?slug=${encodeURIComponent(slug)}` : "/api/admin/moderate");
       const res = await fetch(url);
       if (res.status === 401) {
         setIsAuthenticated(false);
@@ -66,7 +67,7 @@ export default function AdminPage() {
     setLoginError("");
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/login", {
+      const res = await fetch(withBasePath("/api/admin/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pin }),
@@ -88,7 +89,7 @@ export default function AdminPage() {
   async function handleLogout() {
     setLoading(true);
     try {
-      await fetch("/api/admin/logout", { method: "POST" });
+      await fetch(withBasePath("/api/admin/logout"), { method: "POST" });
       setIsAuthenticated(false);
       setPin("");
       setEvents([]);
@@ -106,7 +107,7 @@ export default function AdminPage() {
     }
 
     try {
-      const res = await fetch("/api/admin/moderate", {
+      const res = await fetch(withBasePath("/api/admin/moderate"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action, eventSlug: selectedEvent.slug, memoryId }),
@@ -253,9 +254,9 @@ export default function AdminPage() {
             {filteredMemories.map((m) => (
               <div key={m.id} className={`bg-white border rounded-xl overflow-hidden shadow-sm flex flex-col transition-all ${!m.isApproved ? "opacity-75 grayscale-[20%]" : ""}`}>
                 <div className="relative aspect-[3/4] bg-gray-100">
-                  <a href={`/api/photo/${m.photoDriveId}?e=${encodeURIComponent(m.eventSlug)}`} target="_blank" rel="noreferrer">
+                  <a href={withBasePath(`/api/photo/${m.photoDriveId}?e=${encodeURIComponent(m.eventSlug)}`)} target="_blank" rel="noreferrer">
                     <SafeImage
-                      src={`/api/photo/${m.photoDriveId}?w=400&e=${encodeURIComponent(m.eventSlug)}`}
+                      src={withBasePath(`/api/photo/${m.photoDriveId}?w=400&e=${encodeURIComponent(m.eventSlug)}`)}
                       alt={m.guestName}
                       className="w-full h-full object-cover object-top hover:opacity-90 transition"
                       loading="lazy"
@@ -274,7 +275,7 @@ export default function AdminPage() {
                   </p>
                   
                   {m.audioDriveId && (
-                    <AudioPreview src={`/api/audio/${m.audioDriveId}?e=${encodeURIComponent(m.eventSlug)}`} className="mb-4" />
+                    <AudioPreview src={withBasePath(`/api/audio/${m.audioDriveId}?e=${encodeURIComponent(m.eventSlug)}`)} className="mb-4" />
                   )}
                   
                   <div className="mt-auto grid grid-cols-2 gap-2 pt-2 border-t">

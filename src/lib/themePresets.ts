@@ -39,7 +39,7 @@ const PRESETS: Record<ThemePresetId, ThemePreset> = {
 
 /** Fallback bila data event belum punya field `themePreset`. */
 const SLUG_DEFAULT_PRESET: Record<string, ThemePresetId> = {
-  "iqbal-aprilivia": "stationery-gold",
+  "aprilivia-iqbal": "stationery-gold",
 };
 
 function isPresetId(value: unknown): value is ThemePresetId {
