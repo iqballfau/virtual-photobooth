@@ -49,18 +49,18 @@ export function Step1Splash({ event, onOpen }: Props) {
       <button
         type="button"
         onClick={onOpen}
-        className="group min-h-dvh w-full flex flex-col items-center justify-center px-5 py-8 text-center relative text-wedding-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-wedding-maroon"
+        className="group min-h-dvh w-full flex flex-col items-center justify-center px-5 py-8 text-center relative text-wedding-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-wedding-primary-strong"
         aria-label="Ketuk untuk membuka photobooth"
       >
         {inAppBanner}
         <StationeryCard className={`w-full max-w-sm ${inApp ? "mt-24" : ""}`}>
           <InvitationDetails display={display} />
-          <span className="mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-wedding-gold-soft/70 bg-wedding-maroon text-wedding-cream text-sm font-semibold uppercase tracking-wider shadow-sm transition-colors duration-150 group-hover:bg-wedding-maroon-deep group-active:bg-wedding-maroon-deep">
+          <span className="mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-wedding-accent/70 bg-wedding-primary-strong text-wedding-on-primary text-sm font-semibold uppercase tracking-wider shadow-sm transition-colors duration-150 group-hover:bg-wedding-primary-hover group-active:bg-wedding-primary-hover">
             <Mail className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
             Kirim Foto & Doa
           </span>
         </StationeryCard>
-        <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-wedding-gold-deep">
+        <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-wedding-earth">
           Ketuk di mana saja untuk menyapa
         </p>
       </button>

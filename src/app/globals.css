@@ -4,15 +4,23 @@
 
 @layer base {
   :root {
-    /* Palet "Classic Intimate Wedding Stationery" sebagai kanal RGB (dukung opacity Tailwind). */
-    --wedding-maroon: 92 22 29;       /* #5C161D */
-    --wedding-maroon-deep: 67 14 20;  /* #430E14 */
-    --wedding-cream: 248 244 238;     /* #F8F4EE */
-    --wedding-linen: 239 233 224;     /* #EFE9E0 */
-    --wedding-gold: 198 156 69;       /* #C69C45 - dekoratif saja di atas terang */
-    --wedding-gold-soft: 224 190 116; /* #E0BE74 - aksen di atas maroon */
-    --wedding-gold-deep: 132 98 29;   /* #84621D (digelapkan dari #8F6A1F agar >= 4,5:1 di linen) - teks/ikon/batas di atas terang */
-    --wedding-ink: 42 18 21;          /* #2A1215 */
+    /*
+     * Palet trial "Fresh Romantic" (Sage, Soft Green, Blush, Light Brown) sebagai kanal RGB
+     * agar mendukung opacity Tailwind (mis. bg-wedding-primary/10). Dipakai lewat token
+     * Tailwind `wedding-*` (tailwind.config.ts) hanya di dalam [data-theme="stationery-gold"].
+     * Kontras diverifikasi dengan: node scripts/check-contrast.mjs
+     */
+    --color-bg: 248 248 248;            /* #F8F8F8 White - latar utama */
+    --color-surface: 200 216 184;       /* #C8D8B8 Soft Green - card, kotak ucapan, latar selang-seling */
+    --color-primary: 111 143 107;       /* #6F8F6B Sage Green - ikon, garis, aksen besar */
+    --color-primary-strong: 91 121 87;  /* #5B7957 Sage tua - tombol berteks putih (>= 4,5:1) */
+    --color-primary-hover: 78 106 74;   /* #4E6A4A hover/active tombol sage */
+    --color-primary-ink: 67 90 64;      /* #435A40 teks sage kecil di atas putih & soft green (>= 4,5:1) */
+    --color-accent: 246 200 207;        /* #F6C8CF Blush Pink - aksen pemanis, badge (dekoratif) */
+    --color-border: 201 162 122;        /* #C9A27A Light Brown - garis tipis, border, bingkai (dekoratif) */
+    --color-earth: 107 79 51;           /* #6B4F33 cokelat tua - teks aksen hangat (>= 4,5:1) */
+    --color-text: 45 54 44;             /* #2D362C abu gelap kehijauan - teks utama */
+    --color-on-primary: 248 248 248;    /* #F8F8F8 teks di atas tombol sage */
   }
 
   html {

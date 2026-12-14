@@ -1,46 +1,73 @@
-# Tema "Classic Intimate Wedding Stationery" (`stationery-gold`)
+# Tema undangan (`stationery-gold`), palet TRIAL "Fresh Romantic"
 
-Tema visual Maroon, Warm Cream, dan Antique Gold untuk acara **Aprilivia Ipara Suryana & Iqbal Fauzan** (slug `aprilivia-iqbal`). Tema hanya aktif untuk acara yang memakai preset ini. Acara lain tampil persis seperti sebelumnya.
+> **Branch `trial/aprilivia`.** Palet Maroon/Cream/Gold produksi diganti palet Sage, Soft Green, Blush, dan Light Brown.
+>
+> - Id preset tetap `stationery-gold`, dan varian Tailwind tetap `wedding:`, agar data event dan struktur komponen tidak berubah.
+> - Palet produksi yang asli ada di branch `main`.
+
+Tema visual untuk acara **Aprilivia Ipara Suryana & Iqbal Fauzan** (slug `aprilivia-iqbal`). Tema hanya aktif untuk acara yang memakai preset ini. Acara lain tampil persis seperti sebelumnya.
 
 ---
 
 ## 1. Token warna dan aturan kontras
 
-Didefinisikan sebagai kanal RGB di `src/app/globals.css` (`--wedding-*`) dan didaftarkan di `tailwind.config.ts` sebagai `wedding-*`, sehingga mendukung opacity (`bg-wedding-maroon/70`). Nilai hex yang sama ada di `src/lib/themePresets.ts`.
+Token didefinisikan sebagai kanal RGB `--color-*` di `src/app/globals.css`, lalu didaftarkan di `tailwind.config.ts` sebagai `wedding-*`. Dengan begitu token mendukung opacity, misalnya `bg-wedding-primary/10`. Nilai hex yang sama ada di `src/lib/themePresets.ts` dan `scripts/generate_event_assets.mjs`.
 
-| Token | Hex | Kegunaan |
-|---|---|---|
-| `maroon` | `#5C161D` | warna utama, kartu gelap, CTA utama |
-| `maroon-deep` | `#430E14` | hover/active CTA |
-| `cream` | `#F8F4EE` | permukaan kartu terang |
-| `linen` | `#EFE9E0` | latar halaman bernuansa kertas |
-| `gold` | `#C69C45` | **dekoratif saja**: garis, ornamen, "&" besar di bingkai |
-| `gold-soft` | `#E0BE74` | aksen teks/border di atas maroon |
-| `gold-deep` | `#84621D` | teks, ikon, dan batas fungsional emas di atas krem/linen |
-| `ink` | `#2A1215` | teks utama di atas krem/linen |
+| CSS variable | Token Tailwind | Hex | Kegunaan |
+|---|---|---|---|
+| `--color-bg` | `wedding-bg` | `#F8F8F8` | latar utama (White), input, kertas bingkai |
+| `--color-surface` | `wedding-surface` | `#C8D8B8` | kartu, kotak ucapan, tile galeri (Soft Green) |
+| `--color-primary` | `wedding-primary` | `#6F8F6B` | Sage: ikon, garis luar kartu, ornamen, progress audio |
+| `--color-primary-strong` | `wedding-primary-strong` | `#5B7957` | tombol berteks putih, nama pasangan (script), fokus ring |
+| `--color-primary-hover` | `wedding-primary-hover` | `#4E6A4A` | hover/active tombol |
+| `--color-primary-ink` | `wedding-primary-ink` | `#435A40` | teks sage kecil (judul bagian, tombol outline, tautan) |
+| `--color-accent` | `wedding-accent` | `#F6C8CF` | Blush: badge, border tombol, aksen di latar gelap (dekoratif di latar terang) |
+| `--color-border` | `wedding-border` | `#C9A27A` | Light Brown: garis dalam, divider, bingkai (dekoratif) |
+| `--color-earth` | `wedding-earth` | `#6B4F33` | teks aksen hangat (label "INTIMATE WEDDING", nomor langkah, "&") |
+| `--color-text` | `wedding-text` | `#2D362C` | teks utama; latar kamera dan backdrop viewer |
+| `--color-on-primary` | `wedding-on-primary` | `#F8F8F8` | teks di atas tombol sage |
 
-> `gold-deep` digelapkan dari usulan awal `#8F6A1F` ke `#84621D`. Warna awal hanya 4,10:1 di atas linen, gagal ambang 4,5:1 untuk teks biasa.
+**Keputusan kontras (WCAG AA):**
 
-**Aturan:**
-- `gold` (#C69C45) di atas krem/linen hanya sekitar 2,3:1, jadi **tidak boleh** dipakai untuk teks, ikon fungsional, tepi input, atau fokus ring.
-- Teks emas di latar terang memakai `gold-deep`. Teks emas di latar maroon memakai `gold-soft`.
-- Fokus ring: `maroon` di latar terang, `gold-soft` di latar gelap (kamera, overlay).
-- Overlay saat mengirim memakai `maroon/70`, bukan /60. Dengan /60, teks krem di atas foto terang hanya 3,71:1. Dengan /70 menjadi 5,0:1.
-- Placeholder input memakai `ink/60` (4,52:1).
+- Teks putih di atas Sage `#6F8F6B` hanya **3,40:1**, dan teks gelap di atasnya juga hanya 3,47:1. Keduanya gagal AA untuk teks biasa.
+  - Karena itu tombol berteks putih memakai sage tua `#5B7957` (4,58:1), dengan hover `#4E6A4A` (5,67:1).
+  - `#6F8F6B` dipakai untuk ikon, garis, dan dekorasi.
+- Teks sage kecil memakai `#435A40` (7,13:1 di putih, 5,03:1 di Soft Green).
+- Putih di atas Soft Green hanya 1,42:1, jadi semua teks di kartu memakai warna gelap.
+- Blush (1,40:1) dan Light Brown (2,21:1) di latar terang hanya untuk dekorasi, bukan teks.
+- Overlay saat mengirim memakai `primary-ink/85`. Teks putih di atasnya tetap ≥ 4,83:1 meski foto di bawahnya putih.
+- Placeholder input memakai `text/70` (4,78:1).
 
-Hasil `node scripts/check-contrast.mjs`:
+Hasil `node scripts/check-contrast.mjs` (semua lulus):
 
 | Pasangan | Rasio | Ambang |
 |---|---|---|
-| ink / cream | 16,03:1 | 4,5 |
-| ink / linen | 14,55:1 | 4,5 |
-| maroon / cream | 12,07:1 | 4,5 |
-| cream / maroon | 12,07:1 | 4,5 |
-| cream / maroon-deep | 14,61:1 | 4,5 |
-| gold-soft / maroon | 7,42:1 | 4,5 |
-| gold-deep / cream | 5,12:1 | 4,5 |
-| gold-deep / linen | 4,65:1 | 4,5 |
-| gold / cream | 2,33:1 | dekoratif saja, tidak dinilai |
+| text / bg | 11,80:1 | 4,5 |
+| text / surface | 8,34:1 | 4,5 |
+| text/80 / surface | 5,11:1 | 4,5 |
+| text/70 / bg (placeholder) | 4,78:1 | 4,5 |
+| primary-ink / bg | 7,13:1 | 4,5 |
+| primary-ink / surface | 5,03:1 | 4,5 |
+| on-primary / primary-strong | 4,58:1 | 4,5 |
+| on-primary / primary-hover | 5,67:1 | 4,5 |
+| earth / bg | 7,08:1 | 4,5 |
+| earth / surface | 5,00:1 | 4,5 |
+| text / accent (badge) | 8,40:1 | 4,5 |
+| on-primary / overlay primary-ink 85% di atas putih | 4,83:1 | 4,5 |
+| primary-strong / surface (script 42 px, fokus ring) | 3,24:1 | 3 |
+
+Pemetaan dari token produksi:
+
+| Lama | Baru |
+|---|---|
+| `maroon` | `primary-strong` (latar tombol), `primary-ink` (teks), `primary` (border), `primary-strong` (fokus ring) |
+| `maroon-deep` | `primary-hover` |
+| `cream` | `surface` (kartu), `on-primary` (teks di tombol), `bg` (input, tombol kamera) |
+| `linen` | `bg` |
+| `gold` | `border` |
+| `gold-soft` | `accent` |
+| `gold-deep` | `earth` |
+| `ink` | `text` |
 
 ## 2. Tipografi
 
@@ -123,14 +150,14 @@ node scripts/fix_events_db.mjs --apply
 | `public/frames/frame-2strip-1080x1620.png` | 1080x1620 | sekitar 49 KB |
 | `public/frames/frame-3strip-1080x1920.png` | 1080x1920 | sekitar 52 KB |
 | `public/frames/frame-single-1080x1350.png` | 1080x1350 | sekitar 46 KB |
-| `public/images/cover-default.jpg` | 800x1000 | JPEG progresif, sekitar 63 KB |
-| `public/images/og-aprilivia-iqbal.jpg` | 1200x630 | baru; `og:image` / preview WhatsApp, sekitar 64 KB |
+| `public/images/cover-default.jpg` | 800x1000 | JPEG progresif sage tua, sekitar 54 KB |
+| `public/images/og-aprilivia-iqbal.jpg` | 1200x630 | `og:image` / preview WhatsApp, sekitar 55 KB |
 
 Isi bingkai:
-- Double border: garis luar maroon bersudut notched dan garis dalam emas.
-- Garis emas tipis 10 px di luar setiap slot.
+- Double border: garis luar sage bersudut notched dan garis dalam light brown.
+- Garis light brown tipis 10 px di luar setiap slot.
 - "10 Januari 2027 • Garut" (Cormorant SemiBold, kapital sekitar 37 px) di pita atas.
-- "Aprilivia & Iqbal" (Great Vibes, "&" emas) di pita bawah.
+- "Aprilivia & Iqbal" (Great Vibes sage tua, "&" light brown) di pita bawah, di atas kertas putih #F8F8F8.
 - Slot transparan penuh pada koordinat persis `src/lib/frameConfig.ts`.
 
 ### Menjalankan skrip
@@ -176,11 +203,11 @@ Lakukan di **iPhone Safari** dan **Android Chrome**, memakai **data seluler** (b
 | 1 | Splash dan Cover tampil utuh di layar kecil; tidak ada teks atau tombol terpotong; tanggal satu baris rapi | [ ] | [ ] |
 | 2 | Teks terbaca di bawah sinar matahari terang (kontras) | [ ] | [ ] |
 | 3 | Font (script, serif, sans) tampil benar tanpa lompatan tata letak yang mengganggu saat dimuat | [ ] | [ ] |
-| 4 | Mode gelap HP aktif: warna tetap krem/maroon (tidak terbalik) | [ ] | [ ] |
+| 4 | Mode gelap HP aktif: warna tetap putih/sage (tidak terbalik) | [ ] | [ ] |
 | 5 | Kamera menyala di Step 5 dan **padam** saat kembali atau lanjut ke langkah lain | [ ] | [ ] |
 | 6 | Foto gabungan memakai bingkai baru; foto pas di slot dan tidak bergeser (cek ketiga bingkai) | [ ] | [ ] |
 | 7 | Rekam pesan suara, putar ulang di pratinjau, tidak ada teks error | [ ] | [ ] |
-| 8 | Loading saat mengirim tampil (overlay maroon, spinner emas); ketukan cepat berulang hanya menghasilkan **satu** kiriman | [ ] | [ ] |
+| 8 | Loading saat mengirim tampil (overlay sage tua, spinner blush); ketukan cepat berulang hanya menghasilkan **satu** kiriman | [ ] | [ ] |
 | 9 | Halaman sukses: teks terima kasih, tombol Unduh, Galeri, Kembali berfungsi | [ ] | [ ] |
 | 10 | Modal galeri terbuka dan tertutup normal (tombol X, ketuk latar, Escape di keyboard); audio berhenti saat ditutup; halaman tidak ikut scroll saat modal terbuka | [ ] | [ ] |
 | 11 | Transisi antar-langkah halus, tidak patah-patah | [ ] | [ ] |

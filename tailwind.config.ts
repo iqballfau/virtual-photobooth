@@ -10,14 +10,17 @@ const config: Config = {
     extend: {
       colors: {
         wedding: {
-          maroon: "rgb(var(--wedding-maroon) / <alpha-value>)",
-          "maroon-deep": "rgb(var(--wedding-maroon-deep) / <alpha-value>)",
-          cream: "rgb(var(--wedding-cream) / <alpha-value>)",
-          linen: "rgb(var(--wedding-linen) / <alpha-value>)",
-          gold: "rgb(var(--wedding-gold) / <alpha-value>)",
-          "gold-soft": "rgb(var(--wedding-gold-soft) / <alpha-value>)",
-          "gold-deep": "rgb(var(--wedding-gold-deep) / <alpha-value>)",
-          ink: "rgb(var(--wedding-ink) / <alpha-value>)",
+          bg: "rgb(var(--color-bg) / <alpha-value>)",
+          surface: "rgb(var(--color-surface) / <alpha-value>)",
+          primary: "rgb(var(--color-primary) / <alpha-value>)",
+          "primary-strong": "rgb(var(--color-primary-strong) / <alpha-value>)",
+          "primary-hover": "rgb(var(--color-primary-hover) / <alpha-value>)",
+          "primary-ink": "rgb(var(--color-primary-ink) / <alpha-value>)",
+          accent: "rgb(var(--color-accent) / <alpha-value>)",
+          border: "rgb(var(--color-border) / <alpha-value>)",
+          earth: "rgb(var(--color-earth) / <alpha-value>)",
+          text: "rgb(var(--color-text) / <alpha-value>)",
+          "on-primary": "rgb(var(--color-on-primary) / <alpha-value>)",
         },
       },
       fontFamily: {

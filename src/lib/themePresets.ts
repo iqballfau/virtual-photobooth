@@ -6,16 +6,22 @@ import type { EventRecord, EventTheme } from "@/types/booth";
  */
 export type ThemePresetId = "stationery-gold";
 
-/** Palet "Classic Intimate Wedding Stationery" (hex; sama dengan --wedding-* di globals.css). */
+/**
+ * Palet trial "Fresh Romantic" (hex; sama dengan --color-* di globals.css).
+ * Id preset tetap "stationery-gold" agar data event & varian Tailwind `wedding:` tidak berubah.
+ */
 export const STATIONERY_GOLD_PALETTE = {
-  maroon: "#5C161D",
-  maroonDeep: "#430E14",
-  cream: "#F8F4EE",
-  linen: "#EFE9E0",
-  gold: "#C69C45",
-  goldSoft: "#E0BE74",
-  goldDeep: "#84621D",
-  ink: "#2A1215",
+  bg: "#F8F8F8",
+  surface: "#C8D8B8",
+  primary: "#6F8F6B",
+  primaryStrong: "#5B7957",
+  primaryHover: "#4E6A4A",
+  primaryInk: "#435A40",
+  accent: "#F6C8CF",
+  border: "#C9A27A",
+  earth: "#6B4F33",
+  text: "#2D362C",
+  onPrimary: "#F8F8F8",
 } as const;
 
 interface ThemePreset {
@@ -28,11 +34,13 @@ const PRESETS: Record<ThemePresetId, ThemePreset> = {
   "stationery-gold": {
     id: "stationery-gold",
     theme: {
-      bgPrimary: STATIONERY_GOLD_PALETTE.maroon,
-      bgSurface: STATIONERY_GOLD_PALETTE.cream,
-      accent: STATIONERY_GOLD_PALETTE.goldDeep,
-      textOnDark: STATIONERY_GOLD_PALETTE.cream,
-      textOnLight: STATIONERY_GOLD_PALETTE.ink,
+      // Tombol berteks putih memakai sage tua (#5B7957) agar kontras >= 4,5:1.
+      bgPrimary: STATIONERY_GOLD_PALETTE.primaryStrong,
+      // Juga latar canvas saat menggabungkan foto + bingkai.
+      bgSurface: STATIONERY_GOLD_PALETTE.bg,
+      accent: STATIONERY_GOLD_PALETTE.primaryInk,
+      textOnDark: STATIONERY_GOLD_PALETTE.onPrimary,
+      textOnLight: STATIONERY_GOLD_PALETTE.text,
     },
   },
 };
