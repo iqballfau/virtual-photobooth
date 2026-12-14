@@ -16,16 +16,16 @@ type CardVariant = "light" | "dark";
 
 const CARD_STYLES: Record<CardVariant, { surface: string; outer: string; inner: string; mask: string }> = {
   light: {
-    surface: "bg-wedding-cream text-wedding-ink",
-    outer: "border-wedding-maroon/80 text-wedding-maroon/80",
-    inner: "border-wedding-gold text-wedding-gold",
-    mask: "text-wedding-cream",
+    surface: "bg-wedding-ivory text-wedding-brown",
+    outer: "border-wedding-sage text-wedding-sage",
+    inner: "border-wedding-taupe text-wedding-taupe",
+    mask: "text-wedding-ivory",
   },
   dark: {
-    surface: "bg-wedding-maroon text-wedding-cream",
-    outer: "border-wedding-gold-soft/80 text-wedding-gold-soft/80",
-    inner: "border-wedding-gold-soft/50 text-wedding-gold-soft/50",
-    mask: "text-wedding-maroon",
+    surface: "bg-wedding-olive text-wedding-on-dark",
+    outer: "border-wedding-blush/80 text-wedding-blush/80",
+    inner: "border-wedding-sage/60 text-wedding-sage/60",
+    mask: "text-wedding-olive",
   },
 };
 
@@ -72,7 +72,7 @@ export function StationeryCard({
   const s = CARD_STYLES[variant];
   return (
     <Tag
-      className={`relative ${s.surface} shadow-[0_1px_2px_rgba(42,18,21,0.06),0_8px_20px_-12px_rgba(42,18,21,0.18)] ${className}`}
+      className={`relative ${s.surface} shadow-[0_1px_2px_rgba(107,79,59,0.08),0_8px_24px_rgba(107,79,59,0.10)] ${className}`}
       {...rest}
     >
       <span aria-hidden="true" className={`pointer-events-none absolute inset-[6px] border ${s.outer}`} />
@@ -103,7 +103,7 @@ export function BotanicalDivider({ width = 188, className = "" }: { width?: numb
       viewBox="0 0 200 20"
       width={width}
       height={(width * 20) / 200}
-      className={`mx-auto block text-wedding-gold ${className}`}
+      className={`mx-auto block text-wedding-taupe ${className}`}
       aria-hidden="true"
       focusable="false"
     >
@@ -134,7 +134,7 @@ function BackdropSprig({ className }: { className: string }) {
   return (
     <svg
       viewBox="0 0 120 120"
-      className={`absolute h-40 w-40 text-wedding-maroon opacity-[0.07] sm:h-56 sm:w-56 ${className}`}
+      className={`absolute h-40 w-40 text-wedding-eucalyptus opacity-[0.12] sm:h-56 sm:w-56 ${className}`}
       aria-hidden="true"
       focusable="false"
     >
@@ -144,7 +144,7 @@ function BackdropSprig({ className }: { className: string }) {
 }
 
 /**
- * Latar kertas linen untuk alur tamu. Murah dirender: hanya gradien CSS tipis
+ * Latar putih lembut untuk alur tamu. Murah dirender: hanya gradien CSS tipis
  * (tanpa filter SVG, tanpa background-attachment: fixed, tanpa blur/animasi).
  * `contain: strict` + layer sendiri agar tidak memicu repaint saat scroll.
  */
@@ -152,12 +152,14 @@ export function BotanicalBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-wedding-linen [contain:strict] [transform:translateZ(0)]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-wedding-ivory [contain:strict] [transform:translateZ(0)]"
       style={{
         backgroundImage:
-          "radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0) 60%)," +
-          "radial-gradient(90% 60% at 50% 100%, rgba(198,156,69,0.07), rgba(198,156,69,0) 70%)," +
-          "repeating-linear-gradient(0deg, rgba(42,18,21,0.012) 0 1px, transparent 1px 3px)",
+          "radial-gradient(120% 80% at 50% 0%, rgba(246,243,237,0.9), rgba(246,243,237,0) 60%)," +
+          "radial-gradient(90% 60% at 50% 100%, rgba(231,225,214,0.85), rgba(231,225,214,0) 70%)," +
+          "radial-gradient(70% 45% at 0% 100%, rgba(168,181,154,0.18), rgba(168,181,154,0) 70%)," +
+          "radial-gradient(60% 40% at 100% 0%, rgba(242,199,196,0.18), rgba(242,199,196,0) 70%)," +
+          "repeating-linear-gradient(0deg, rgba(107,79,59,0.012) 0 1px, transparent 1px 3px)",
       }}
     >
       <BackdropSprig className="-left-2 -top-2" />

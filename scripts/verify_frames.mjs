@@ -17,7 +17,7 @@ import sharp from "sharp";
 const ROOT = process.cwd();
 const MAX_BYTES = 400 * 1024;
 const SAFE_PX = 8;
-const PAPER = [0xf8, 0xf4, 0xee]; // cream #F8F4EE
+const PAPER = [0xf6, 0xf3, 0xed]; // kertas ivory #F6F3ED (palet Classic Intimate Wedding Stationery)
 const PAPER_TOL = 3;
 
 // Baca konfigurasi langsung dari frameConfig.ts (sumber kebenaran) tanpa mengeksekusi TS.

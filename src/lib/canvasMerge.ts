@@ -1,4 +1,5 @@
 import type { CapturedPhoto, FrameConfig, FrameSlot } from "@/types/booth";
+import { withBasePath } from "./basePath";
 
 /* =====================================================================
  * canvasMerge.ts — hanya dipakai di browser.
@@ -176,7 +177,7 @@ export async function renderComposite(
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   const [overlay, bitmaps] = await Promise.all([
-    loadOverlay(frame.overlayUrl),
+    loadOverlay(withBasePath(frame.overlayUrl)),
     Promise.all(photos.map((p) => loadBitmap(p.blob))),
   ]);
 

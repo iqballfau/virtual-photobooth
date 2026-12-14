@@ -4,7 +4,7 @@ import type { EventRecord } from "@/types/booth";
  * Teks khusus acara dibaca dari data event (`events_db.json`). Objek fallback di
  * bawah HANYA dipakai bila field opsional belum diisi di Drive, agar acara utama
  * tetap tampil lengkap sebelum data Drive diperbarui. Contoh data lengkap:
- * docs/EVENT_IQBAL_APRILIVIA.json
+ * docs/EVENT_APRILIVIA_IQBAL.trial.json
  */
 type EventTextFields = Pick<
   EventRecord,
@@ -12,30 +12,31 @@ type EventTextFields = Pick<
 > & { eventDate: string };
 
 const EVENT_TEXT_FALLBACKS: Record<string, EventTextFields> = {
-  "iqbal-aprilivia": {
-    coupleShortName: "Iqbal & Aprilivia",
-    coupleFullNames: "Iqbal Fauzan & Aprilivia Ipara Suryana",
-    eventLabel: "PERNIKAHAN INTIMATE",
-    eventDate: "MINGGU, 10 JANUARI 2027",
+  "aprilivia-iqbal": {
+    coupleShortName: "Aprilivia & Iqbal",
+    coupleFullNames: "Aprilivia Ipara Suryana & Iqbal Fauzan",
+    eventLabel: "INTIMATE WEDDING",
+    eventDate: "10 JANUARI 2027",
     location: "GARUT",
-    schedule: "Akad Nikah: 08.00 - 10.00 WIB",
+    schedule: "Akad Nikah: 08.00 – 10.00 WIB",
     welcomeMessage:
-      "Pernikahan kami digelar secara intimate, hanya bersama keluarga inti. " +
-      "Kehadiranmu tetap terasa dekat lewat foto dan pesan suara yang kamu titipkan di sini.",
+      "Momen ini kami gelar secara intimate bersama keluarga inti. " +
+      "Kehadiranmu tetap terasa hangat dan dekat lewat foto serta pesan suara yang kamu titipkan di sini.",
   },
 };
 
-/** Acara utama situs: dipakai untuk redirect "/", metadata global, dan halaman error. */
+/** Acara utama situs trial: dibuka di /photobooth; dipakai juga untuk metadata global dan halaman error. */
 export const WEDDING = {
-  slug: "iqbal-aprilivia",
-  coupleShort: "Iqbal & Aprilivia",
+  slug: "aprilivia-iqbal",
+  coupleShort: "Aprilivia & Iqbal",
   dateLabel: "10 Januari 2027",
   location: "Garut",
-  akadTime: "08.00 - 10.00 WIB",
-  siteUrl: "https://photobooth.iqbalfauzan.my.id",
+  akadTime: "08.00 – 10.00 WIB",
+  /** Origin situs trial (tanpa base path; base path ada di src/lib/basePath.ts). */
+  siteUrl: "https://aprilivia.iqbalfauzan.my.id",
 } as const;
 
-/** Slug yang dibuka saat tamu mengakses "/" (bisa ditimpa lewat env). */
+/** Slug acara yang ditampilkan di halaman utama /photobooth (bisa ditimpa lewat env). */
 export const DEFAULT_EVENT_SLUG =
   process.env.NEXT_PUBLIC_DEFAULT_EVENT_SLUG?.trim() || WEDDING.slug;
 

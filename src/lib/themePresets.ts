@@ -6,16 +6,24 @@ import type { EventRecord, EventTheme } from "@/types/booth";
  */
 export type ThemePresetId = "stationery-gold";
 
-/** Palet "Classic Intimate Wedding Stationery" (hex; sama dengan --wedding-* di globals.css). */
+/**
+ * Palet "Classic Intimate Wedding Stationery" (hex; sama dengan --rgb-* di globals.css
+ * dan wedding-* di tailwind.config.ts). Id preset tetap "stationery-gold" agar data event
+ * & varian Tailwind `wedding:` tidak berubah.
+ */
 export const STATIONERY_GOLD_PALETTE = {
-  maroon: "#5C161D",
-  maroonDeep: "#430E14",
-  cream: "#F8F4EE",
-  linen: "#EFE9E0",
-  gold: "#C69C45",
-  goldSoft: "#E0BE74",
-  goldDeep: "#84621D",
-  ink: "#2A1215",
+  ivory: "#F6F3ED",
+  beige: "#E7E1D6",
+  taupe: "#BFAF9D",
+  mocha: "#8B735B",
+  brown: "#6B4F3B",
+  sage: "#A8B59A",
+  eucalyptus: "#6E856F",
+  dusty: "#D8A8A4",
+  blush: "#F2C7C4",
+  olive: "#556B4D",
+  oliveHover: "#4E6247",
+  onDark: "#FFFFFF",
 } as const;
 
 interface ThemePreset {
@@ -28,18 +36,21 @@ const PRESETS: Record<ThemePresetId, ThemePreset> = {
   "stationery-gold": {
     id: "stationery-gold",
     theme: {
-      bgPrimary: STATIONERY_GOLD_PALETTE.maroon,
-      bgSurface: STATIONERY_GOLD_PALETTE.cream,
-      accent: STATIONERY_GOLD_PALETTE.goldDeep,
-      textOnDark: STATIONERY_GOLD_PALETTE.cream,
-      textOnLight: STATIONERY_GOLD_PALETTE.ink,
+      // Tombol utama olive berteks putih (5,84:1).
+      bgPrimary: STATIONERY_GOLD_PALETTE.olive,
+      // Juga latar canvas saat menggabungkan foto + bingkai (sama dengan kertas bingkai).
+      bgSurface: STATIONERY_GOLD_PALETTE.ivory,
+      // Dipakai sebagai border input nama: mocha (4,03:1) memenuhi batas komponen >= 3:1.
+      accent: STATIONERY_GOLD_PALETTE.mocha,
+      textOnDark: STATIONERY_GOLD_PALETTE.onDark,
+      textOnLight: STATIONERY_GOLD_PALETTE.brown,
     },
   },
 };
 
 /** Fallback bila data event belum punya field `themePreset`. */
 const SLUG_DEFAULT_PRESET: Record<string, ThemePresetId> = {
-  "iqbal-aprilivia": "stationery-gold",
+  "aprilivia-iqbal": "stationery-gold",
 };
 
 function isPresetId(value: unknown): value is ThemePresetId {

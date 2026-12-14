@@ -47,7 +47,7 @@ export interface EventRecord {
   /* --- Opsional (acara lama tetap valid tanpa field ini) --- */
   /** Id preset tema visual, mis. "stationery-gold". Tidak ada = fallback per slug. */
   themePreset?: string;
-  /** Nama panggilan pasangan, mis. "Iqbal & Aprilivia". Fallback: `title`. */
+  /** Nama panggilan pasangan, mis. "Aprilivia & Iqbal". Fallback: `title`. */
   coupleShortName?: string;
   /** Nama lengkap pasangan. */
   coupleFullNames?: string;

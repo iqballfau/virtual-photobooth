@@ -1,5 +1,7 @@
 # Master Blueprint — Virtual Photobooth
 
+> **Catatan branch `trial/aprilivia`:** dokumen ini adalah catatan sistem **PRODUKSI** (photobooth.iqbalfauzan.my.id, slug `iqbal-aprilivia`) dan sengaja tidak diubah. Untuk versi trial (aprilivia.iqbalfauzan.my.id/photobooth, slug `aprilivia-iqbal`, urutan nama "Aprilivia & Iqbal", palet sage) lihat `deploy/trial/README.md` dan `docs/THEME_STATIONERY_GOLD.md`.
+
 > Dokumen induk: cara kerja sistem secara menyeluruh, peta komponen, sistem desain, operasional, dan **daftar PR yang harus dikerjakan** sampai hari H.
 >
 > - Acara aktif: **Intimate Wedding Iqbal Fauzan & Aprilivia Ipara Suryana** (`iqbal-aprilivia`)

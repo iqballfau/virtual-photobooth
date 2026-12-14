@@ -1,0 +1,27 @@
+{
+  "id": "evt-aprilivia-iqbal-trial",
+  "slug": "aprilivia-iqbal",
+  "title": "Wedding Memories: Aprilivia & Iqbal",
+  "eventDate": "10 JANUARI 2027",
+  "quote": "Terima kasih telah menjadi bagian dari perjalanan kami, meski dari kejauhan.",
+  "theme": {
+    "bgPrimary": "#556B4D",
+    "bgSurface": "#F6F3ED",
+    "accent": "#8B735B",
+    "textOnDark": "#FFFFFF",
+    "textOnLight": "#6B4F3B"
+  },
+  "coverImageUrl": "/images/cover-default.jpg",
+  "driveFolderId": "<ID_FOLDER_EVENT_TRIAL_DI_DRIVE>",
+  "photosFolderId": "<ID_FOLDER_PHOTOS_TRIAL_DI_DRIVE>",
+  "audiosFolderId": "<ID_FOLDER_AUDIOS_TRIAL_DI_DRIVE>",
+  "memoriesJsonFileId": "<ID_FILE_MEMORIES_JSON_TRIAL_DI_DRIVE>",
+  "isActive": true,
+  "themePreset": "stationery-gold",
+  "coupleShortName": "Aprilivia & Iqbal",
+  "coupleFullNames": "Aprilivia Ipara Suryana & Iqbal Fauzan",
+  "eventLabel": "INTIMATE WEDDING",
+  "location": "GARUT",
+  "schedule": "Akad Nikah: 08.00 – 10.00 WIB",
+  "welcomeMessage": "Momen ini kami gelar secara intimate bersama keluarga inti. Kehadiranmu tetap terasa hangat dan dekat lewat foto serta pesan suara yang kamu titipkan di sini."
+}

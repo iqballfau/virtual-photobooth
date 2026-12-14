@@ -3,7 +3,7 @@ import path from "path";
 import { parseArgs } from "util";
 import dotenv from "dotenv";
 
-dotenv.config({ path: ".env.local" });
+dotenv.config({ path: process.env.ENV_FILE || ".env.trial" });
 
 const { values } = parseArgs({
   options: {
@@ -17,7 +17,7 @@ const includeHidden = values["include-hidden"];
 
 if (!slug) {
   console.error("Gunakan: node scripts/export_event.mjs --slug <slug-acara> [--include-hidden]");
-  console.error("Contoh:  node scripts/export_event.mjs --slug iqbal-aprilivia");
+  console.error("Contoh:  node scripts/export_event.mjs --slug aprilivia-iqbal");
   process.exit(1);
 }
 
@@ -32,7 +32,7 @@ async function getAccessToken() {
   const refreshToken = process.env.GOOGLE_REFRESH_TOKEN;
   
   if (!clientId || !clientSecret || !refreshToken) {
-    throw new Error("Kredensial Google Drive tidak lengkap di .env.local.");
+    throw new Error("Kredensial Google Drive tidak lengkap di .env.trial (atau file ENV_FILE).");
   }
   
   const res = await fetch("https://oauth2.googleapis.com/token", {

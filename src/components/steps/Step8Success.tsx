@@ -6,6 +6,7 @@ import { cooldownRemainingSeconds } from "@/lib/uploadClient";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { SafeImage } from "@/components/SafeImage";
 import { getEventDisplay } from "@/lib/eventInfo";
+import { withBasePath } from "@/lib/basePath";
 
 interface Props {
   event: EventRecord;
@@ -42,8 +43,8 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
     return () => clearInterval(t);
   }, [cooldown]);
 
-  const previewSrc = localUrl ?? `/api/photo/${memory.photoDriveId}?w=800&e=${encodeURIComponent(event.slug)}`;
-  const downloadSrc = localUrl ?? `/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`;
+  const previewSrc = localUrl ?? withBasePath(`/api/photo/${memory.photoDriveId}?w=800&e=${encodeURIComponent(event.slug)}`);
+  const downloadSrc = localUrl ?? withBasePath(`/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`);
 
   const handleDownload = async () => {
     try {
@@ -71,17 +72,17 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
 
   return (
     <div
-      className="min-h-dvh w-full flex flex-col items-center justify-center px-6 py-8 text-center wedding:!bg-transparent wedding:!text-wedding-ink"
+      className="min-h-dvh w-full flex flex-col items-center justify-center px-6 py-8 text-center wedding:!bg-transparent wedding:!text-wedding-brown"
       style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
     >
       {cooldown > 0 && (
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs bg-white/15 mb-3 wedding:bg-wedding-cream wedding:border wedding:border-wedding-gold/60">
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs bg-white/15 mb-3 wedding:bg-wedding-blush wedding:border wedding:border-wedding-dusty">
           <Clock className="w-3.5 h-3.5 mr-1.5 opacity-80" strokeWidth={1.75} aria-hidden="true" />
           Cooldown foto berikutnya: {formatSec(cooldown)}
         </span>
       )}
 
-      <CheckCircle2 className="w-12 h-12 text-white/90 mb-3 wedding:text-wedding-gold-deep" strokeWidth={1.5} aria-hidden="true" />
+      <CheckCircle2 className="w-12 h-12 text-white/90 mb-3 wedding:text-wedding-eucalyptus" strokeWidth={1.5} aria-hidden="true" />
       <h2 className="text-2xl font-serif font-bold">Terima Kasih, {memory.guestName}!</h2>
       <p className="mt-2 max-w-xs text-sm opacity-85 leading-relaxed">
         {display.personalized
@@ -93,7 +94,7 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
         <SafeImage
           src={previewSrc}
           alt={memory.guestName}
-          className="max-h-[380px] w-auto rounded-xl shadow-2xl mx-auto wedding:ring-1 wedding:ring-wedding-gold/60"
+          className="max-h-[380px] w-auto rounded-xl shadow-2xl mx-auto wedding:ring-1 wedding:ring-wedding-taupe"
           errorClassName="h-48 w-full max-w-xs rounded-xl mx-auto"
         />
         <p className="mt-2 text-[10px] opacity-60 wedding:opacity-80">Tekan lama foto untuk menyimpan ke Galeri</p>
@@ -103,7 +104,7 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
         <button
           type="button"
           onClick={handleDownload}
-          className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 wedding:!bg-wedding-maroon wedding:!text-wedding-cream wedding:border wedding:border-wedding-gold-soft/70 wedding:hover:!bg-wedding-maroon-deep wedding:active:!bg-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-linen"
+          className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 wedding:!bg-wedding-olive wedding:!text-wedding-on-dark wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:active:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-ivory"
           style={{ backgroundColor: event.theme.bgSurface, color: event.theme.textOnLight }}
         >
           <Download className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
@@ -113,7 +114,7 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
         <button
           type="button"
           onClick={onOpenGallery}
-          className="w-full min-h-[44px] py-3 px-4 rounded-full font-medium text-sm tracking-wider uppercase border transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 wedding:!border-wedding-maroon/70 wedding:!text-wedding-maroon wedding:hover:bg-wedding-maroon/5 wedding:focus-visible:ring-wedding-maroon"
+          className="w-full min-h-[44px] py-3 px-4 rounded-full font-medium text-sm tracking-wider uppercase border transition active:scale-[0.98] duration-150 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 wedding:!border-wedding-eucalyptus wedding:!text-wedding-olive wedding:hover:bg-wedding-beige/60 wedding:focus-visible:ring-wedding-eucalyptus"
           style={{ borderColor: event.theme.textOnDark, color: event.theme.textOnDark }}
         >
           <Images className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
@@ -123,7 +124,7 @@ export function Step8Success({ event, memory, mergedBlob, onOpenGallery, onBackH
         <button
           type="button"
           onClick={onBackHome}
-          className="mt-1 min-h-[44px] inline-flex items-center justify-center text-xs opacity-75 hover:opacity-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded wedding:text-wedding-maroon wedding:opacity-100 wedding:focus-visible:ring-wedding-maroon"
+          className="mt-1 min-h-[44px] inline-flex items-center justify-center text-xs opacity-75 hover:opacity-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded wedding:text-wedding-olive wedding:opacity-100 wedding:focus-visible:ring-wedding-eucalyptus"
         >
           <ArrowLeft className="w-3.5 h-3.5 mr-1" strokeWidth={1.75} aria-hidden="true" />
           Kembali ke Halaman Utama

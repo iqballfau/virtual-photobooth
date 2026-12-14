@@ -1,11 +1,11 @@
 /**
  * scripts/generate_event_assets.mjs
- * Membuat ulang aset statis bertema "stationery-gold" (Maroon, Warm Cream, Antique Gold):
+ * Membuat ulang aset statis untuk TRIAL (palet Sage, Soft Green, Blush, Light Brown):
  *   public/frames/frame-2strip-1080x1620.png
  *   public/frames/frame-3strip-1080x1920.png
  *   public/frames/frame-single-1080x1350.png
  *   public/images/cover-default.jpg          (800x1000, JPEG progresif)
- *   public/images/og-iqbal-aprilivia.jpg     (1200x630, preview WhatsApp/OpenGraph)
+ *   public/images/og-aprilivia-iqbal.jpg     (1200x630, preview WhatsApp/OpenGraph)
  *
  * - Geometri slot WAJIB sama dengan src/lib/frameConfig.ts. Slot dibiarkan
  *   transparan penuh (alpha 0) dan semua garis/ornamen/teks berjarak >= 8 px dari tepi slot.
@@ -26,25 +26,28 @@ const FONTS = {
   serif: { file: path.join(FONT_DIR, "CormorantGaramond-VF.ttf"), family: "Cormorant Garamond SemiBold" },
 };
 
-// Palet (sinkron dengan src/lib/themePresets.ts)
+// Palet "Classic Intimate Wedding Stationery" (sinkron dengan src/lib/themePresets.ts dan --rgb-* di globals.css)
 const C = {
-  maroon: "#5C161D",
-  cream: "#F8F4EE",
-  linen: "#EFE9E0",
-  gold: "#C69C45",
-  goldSoft: "#E0BE74",
-  goldDeep: "#84621D",
-  ink: "#2A1215",
+  paper: "#F6F3ED", // Ivory: kertas bingkai & latar OG
+  primary: "#A8B59A", // Sage: garis luar (aksen daun)
+  primaryStrong: "#8B735B", // Mocha: nama pasangan (teks besar)
+  primaryInk: "#556B4D", // Olive: tanggal & lokasi
+  accent: "#F2C7C4", // Blush: aksen di atas olive (cover)
+  border: "#BFAF9D", // Taupe: garis dalam, ornamen, "&"
+  earth: "#6B4F3B", // Brown: label teks
+  text: "#6B4F3B", // Brown: teks isi
+  onPrimary: "#FFFFFF", // teks di atas olive (cover)
+  coverBg: "#556B4D", // Olive: latar cover
 };
 
 const TEXT = {
-  coupleFirst: "Iqbal",
-  coupleSecond: "Aprilivia",
-  coupleFull: "Iqbal Fauzan & Aprilivia Ipara Suryana",
-  label: "PERNIKAHAN INTIMATE",
+  coupleFirst: "Aprilivia",
+  coupleSecond: "Iqbal",
+  coupleFull: "Aprilivia Ipara Suryana & Iqbal Fauzan",
+  label: "INTIMATE WEDDING",
   date: "10 Januari 2027",
   location: "Garut",
-  dateUpper: "MINGGU, 10 JANUARI 2027",
+  dateUpper: "10 JANUARI 2027",
   locationUpper: "GARUT",
 };
 
@@ -96,7 +99,7 @@ const span = (color, s, extra = "") => `<span foreground="${color}"${extra}>${es
 const LNUM = ' font_features="lnum"';
 const spacing = (pt) => ` letter_spacing="${Math.round(pt * 1024)}"`;
 
-/** Nama panggilan (script) dengan "&" emas. */
+/** Nama panggilan (script) dengan "&" berwarna aksen. */
 const coupleMarkup = (nameColor, ampColor) =>
   span(nameColor, `${TEXT.coupleFirst} `) + span(ampColor, "&") + span(nameColor, ` ${TEXT.coupleSecond}`);
 
@@ -156,7 +159,7 @@ function doubleBorder(w, h, { outer, inner, outerInset = 24, innerInset = 36, ou
 
 /* --------------------------------- Bingkai -------------------------------- */
 
-const SLOT_GAP = 10; // jarak garis emas dari tepi slot (aturan: >= 8 px)
+const SLOT_GAP = 10; // jarak garis tepi slot (light brown) dari tepi slot (aturan: >= 8 px)
 
 async function buildFrame(frame) {
   const { w, h, slots } = frame;
@@ -164,11 +167,11 @@ async function buildFrame(frame) {
   const slotLines = slots
     .map(
       ({ x, y, width, height }) =>
-        `<rect x="${x - SLOT_GAP}" y="${y - SLOT_GAP}" width="${width + 2 * SLOT_GAP}" height="${height + 2 * SLOT_GAP}" fill="none" stroke="${C.gold}" stroke-width="1.5"/>`
+        `<rect x="${x - SLOT_GAP}" y="${y - SLOT_GAP}" width="${width + 2 * SLOT_GAP}" height="${height + 2 * SLOT_GAP}" fill="none" stroke="${C.border}" stroke-width="1.5"/>`
     )
     .join("");
 
-  const innerTop = 38; // tepi dalam garis emas border
+  const innerTop = 38; // tepi dalam garis dalam border
   const topBandMid = Math.round((innerTop + slots[0].y - SLOT_GAP) / 2);
   const last = slots[slots.length - 1];
   const bottomTop = last.y + last.height + SLOT_GAP;
@@ -176,11 +179,11 @@ async function buildFrame(frame) {
 
   // Teks
   const dateT = await text(
-    span(C.maroon, `${TEXT.date}`, LNUM + spacing(1)) + span(C.gold, "   •   ") + span(C.maroon, TEXT.location, spacing(1)),
+    span(C.primaryInk, `${TEXT.date}`, LNUM + spacing(1)) + span(C.border, "   •   ") + span(C.primaryInk, TEXT.location, spacing(1)),
     "serif",
     56 // kapital/angka ~37 px (syarat >= 28 px pada lebar 1080)
   );
-  const nameT = await text(coupleMarkup(C.maroon, C.gold), "script", 112);
+  const nameT = await text(coupleMarkup(C.primaryStrong, C.border), "script", 112);
 
   const dividerH = 26;
   const groupH = nameT.h + 16 + dividerH;
@@ -189,12 +192,12 @@ async function buildFrame(frame) {
   const dateTop = Math.round(topBandMid - dateT.h / 2);
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-    <path fill="${C.cream}" fill-rule="evenodd" d="M0 0H${w}V${h}H0Z ${holes}"/>
-    ${doubleBorder(w, h, { outer: C.maroon, inner: C.gold })}
+    <path fill="${C.paper}" fill-rule="evenodd" d="M0 0H${w}V${h}H0Z ${holes}"/>
+    ${doubleBorder(w, h, { outer: C.primary, inner: C.border })}
     ${slotLines}
-    ${sprig(dateLeft - 22, topBandMid, 150, C.gold, "left")}
-    ${sprig(dateLeft + dateT.w + 22, topBandMid, 150, C.gold, "right")}
-    ${divider(w / 2, groupTop + nameT.h + 16 + dividerH / 2, 300, C.gold)}
+    ${sprig(dateLeft - 22, topBandMid, 150, C.border, "left")}
+    ${sprig(dateLeft + dateT.w + 22, topBandMid, 150, C.border, "right")}
+    ${divider(w / 2, groupTop + nameT.h + 16 + dividerH / 2, 300, C.border)}
   </svg>`;
 
   const out = path.join(ROOT, "public", "frames", frame.file);
@@ -237,23 +240,23 @@ async function stackedCard({ w, h, bg, border, items, out, jpeg }) {
 async function buildCover() {
   const w = 800, h = 1000;
   const items = [
-    { t: await text(span(C.goldSoft, TEXT.label, spacing(6)), "serif", 26) },
+    { t: await text(span(C.accent, TEXT.label, spacing(6)), "serif", 26) },
     { gap: 22 },
-    { divider: 260, color: C.goldSoft, gap: 26 },
+    { divider: 260, color: C.accent, gap: 26 },
     { gap: 26 },
-    { t: await text(coupleMarkup(C.cream, C.goldSoft), "script", 96) },
+    { t: await text(coupleMarkup(C.onPrimary, C.accent), "script", 96) },
     { gap: 20 },
-    { t: await text(span(C.cream, TEXT.coupleFull), "serif", 30) },
+    { t: await text(span(C.onPrimary, TEXT.coupleFull), "serif", 30) },
     { gap: 40 },
-    { t: await text(span(C.goldSoft, TEXT.dateUpper, LNUM + spacing(2.5)), "serif", 28) },
+    { t: await text(span(C.accent, TEXT.dateUpper, LNUM + spacing(2.5)), "serif", 28) },
     { gap: 14 },
-    { t: await text(span(C.goldSoft, TEXT.locationUpper, spacing(5)), "serif", 26) },
+    { t: await text(span(C.accent, TEXT.locationUpper, spacing(5)), "serif", 26) },
   ];
   return stackedCard({
     w,
     h,
-    bg: C.maroon,
-    border: { outer: C.goldSoft, inner: C.goldSoft, outerInset: 28, innerInset: 42, outerW: 3, innerW: 1.5 },
+    bg: C.coverBg,
+    border: { outer: C.accent, inner: C.accent, outerInset: 28, innerInset: 42, outerW: 3, innerW: 1.5 },
     items,
     out: path.join(ROOT, "public", "images", "cover-default.jpg"),
     jpeg: { quality: 86, progressive: true, mozjpeg: true, chromaSubsampling: "4:4:4" },
@@ -263,17 +266,17 @@ async function buildCover() {
 async function buildOg() {
   const w = 1200, h = 630;
   const items = [
-    { t: await text(span(C.goldDeep, TEXT.label, spacing(6)), "serif", 26) },
+    { t: await text(span(C.earth, TEXT.label, spacing(6)), "serif", 26) },
     { gap: 16 },
-    { divider: 260, color: C.gold, gap: 26 },
+    { divider: 260, color: C.border, gap: 26 },
     { gap: 18 },
-    { t: await text(coupleMarkup(C.maroon, C.goldDeep), "script", 110) },
+    { t: await text(coupleMarkup(C.primaryStrong, C.border), "script", 110) },
     { gap: 16 },
-    { t: await text(span(C.ink, TEXT.coupleFull), "serif", 34) },
+    { t: await text(span(C.text, TEXT.coupleFull), "serif", 34) },
     { gap: 26 },
     {
       t: await text(
-        span(C.maroon, TEXT.dateUpper, LNUM + spacing(2.5)) + span(C.goldDeep, "   •   ") + span(C.maroon, TEXT.locationUpper, spacing(2.5)),
+        span(C.primaryInk, TEXT.dateUpper, LNUM + spacing(2.5)) + span(C.border, "   •   ") + span(C.primaryInk, TEXT.locationUpper, spacing(2.5)),
         "serif",
         28
       ),
@@ -282,10 +285,10 @@ async function buildOg() {
   return stackedCard({
     w,
     h,
-    bg: C.cream,
-    border: { outer: C.maroon, inner: C.gold, outerInset: 24, innerInset: 36, outerW: 3, innerW: 2 },
+    bg: C.paper,
+    border: { outer: C.primary, inner: C.border, outerInset: 24, innerInset: 36, outerW: 3, innerW: 2 },
     items,
-    out: path.join(ROOT, "public", "images", "og-iqbal-aprilivia.jpg"),
+    out: path.join(ROOT, "public", "images", "og-aprilivia-iqbal.jpg"),
     jpeg: { quality: 86, progressive: true, mozjpeg: true, chromaSubsampling: "4:4:4" },
   });
 }

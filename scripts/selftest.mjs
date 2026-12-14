@@ -4,7 +4,7 @@
  * Jalankan terhadap server lokal yang sedang aktif (PORT default: 3000 atau kirim via argumen).
  */
 
-const BASE_URL = process.env.TEST_BASE_URL || "http://localhost:3000";
+const BASE_URL = process.env.TEST_BASE_URL || "http://localhost:3006/photobooth";
 
 async function runTests() {
   console.log(`[SelfTest] Memulai pengujian terhadap: ${BASE_URL}\n`);
@@ -98,10 +98,10 @@ async function runTests() {
   }
 
   // Test 5: audio MIME ilegal -> 400, ditolak SEBELUM upload ke Drive
-  // (slug/event dibaca dari TEST_EVENT_SLUG, default acara utama "iqbal-aprilivia"; validasi audio
+  // (slug/event dibaca dari TEST_EVENT_SLUG, default acara trial "aprilivia-iqbal"; validasi audio
   //  terjadi sebelum cek event, jadi request ini ditolak 400 tanpa menyentuh Drive.)
   try {
-    const slug = process.env.TEST_EVENT_SLUG || "iqbal-aprilivia";
+    const slug = process.env.TEST_EVENT_SLUG || "aprilivia-iqbal";
     const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1]);
     const form = new FormData();
     form.append("eventSlug", slug);

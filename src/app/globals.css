@@ -4,15 +4,65 @@
 
 @layer base {
   :root {
-    /* Palet "Classic Intimate Wedding Stationery" sebagai kanal RGB (dukung opacity Tailwind). */
-    --wedding-maroon: 92 22 29;       /* #5C161D */
-    --wedding-maroon-deep: 67 14 20;  /* #430E14 */
-    --wedding-cream: 248 244 238;     /* #F8F4EE */
-    --wedding-linen: 239 233 224;     /* #EFE9E0 */
-    --wedding-gold: 198 156 69;       /* #C69C45 - dekoratif saja di atas terang */
-    --wedding-gold-soft: 224 190 116; /* #E0BE74 - aksen di atas maroon */
-    --wedding-gold-deep: 132 98 29;   /* #84621D (digelapkan dari #8F6A1F agar >= 4,5:1 di linen) - teks/ikon/batas di atas terang */
-    --wedding-ink: 42 18 21;          /* #2A1215 */
+    /*
+     * Palet "Classic Intimate Wedding Stationery" (hangat, proporsi 45/30/20/5).
+     * --rgb-*   : kanal RGB agar mendukung opacity Tailwind (mis. bg-wedding-brown/80).
+     * --color-* : warna jadi (hex setara), sumber tunggal untuk CSS biasa.
+     * Sinkron dengan tailwind.config.ts (wedding-*) dan src/lib/themePresets.ts.
+     * Kontras diverifikasi dengan: node scripts/check-contrast.mjs
+     */
+    /* 45% ivory / cream */
+    --rgb-ivory: 246 243 237;        /* #F6F3ED latar utama, kartu */
+    --rgb-beige: 231 225 214;        /* #E7E1D6 section/panel alternatif, skeleton, hover lembut */
+    /* 30% taupe / mocha / brown */
+    --rgb-taupe: 191 175 157;        /* #BFAF9D border 1px, divider (dekoratif, bukan teks) */
+    --rgb-mocha: 139 115 91;         /* #8B735B nama mempelai, judul besar (teks besar saja) */
+    --rgb-brown: 107 79 59;          /* #6B4F3B teks isi, label, quote */
+    /* 20% sage / eucalyptus */
+    --rgb-sage: 168 181 154;         /* #A8B59A aksen daun, ring input, border sekunder */
+    --rgb-eucalyptus: 110 133 111;   /* #6E856F ikon, border tombol sekunder, ring fokus */
+    /* 5% dusty / blush */
+    --rgb-dusty: 216 168 164;        /* #D8A8A4 aksen kecil */
+    --rgb-blush: 242 199 196;        /* #F2C7C4 selection, badge, latar pesan lembut */
+    /* CTA */
+    --rgb-olive: 85 107 77;          /* #556B4D tombol utama, teks hijau kecil */
+    --rgb-olive-hover: 78 98 71;     /* #4E6247 olive ~8% lebih gelap (hover/active) */
+    --rgb-on-dark: 255 255 255;      /* #FFFFFF teks di atas tombol gelap */
+
+    --color-ivory: rgb(var(--rgb-ivory));
+    --color-beige: rgb(var(--rgb-beige));
+    --color-taupe: rgb(var(--rgb-taupe));
+    --color-mocha: rgb(var(--rgb-mocha));
+    --color-brown: rgb(var(--rgb-brown));
+    --color-sage: rgb(var(--rgb-sage));
+    --color-eucalyptus: rgb(var(--rgb-eucalyptus));
+    --color-dusty: rgb(var(--rgb-dusty));
+    --color-blush: rgb(var(--rgb-blush));
+    --color-olive: rgb(var(--rgb-olive));
+    --color-olive-hover: rgb(var(--rgb-olive-hover));
+
+    /* Alias semantik */
+    --bg-page: var(--color-ivory);
+    --bg-section-alt: var(--color-beige);
+    --bg-card: var(--color-ivory);
+    --text-primary: var(--color-brown);
+    --text-secondary: var(--color-mocha);           /* hanya teks besar (>= 24px / 18,66px tebal) */
+    --text-muted: rgb(var(--rgb-brown) / 0.9);      /* teks sekunder kecil, >= 4,5:1 */
+    --text-on-dark: rgb(var(--rgb-on-dark));
+    --border-soft: var(--color-taupe);
+    --accent-primary: var(--color-olive);
+    --accent-secondary: var(--color-eucalyptus);
+    --accent-romantic: var(--color-blush);
+    --btn-primary: var(--color-olive);
+    --btn-primary-hover: var(--color-olive-hover);
+    --btn-secondary: var(--color-eucalyptus);
+    --btn-disabled: var(--color-taupe);
+    --focus-ring: var(--color-eucalyptus);
+    --link: var(--color-eucalyptus);
+    --link-hover: var(--color-olive);
+    --shadow-soft: 0 8px 24px rgba(107, 79, 59, 0.1);
+
+    color-scheme: light;
   }
 
   html {
@@ -21,11 +71,49 @@
 
   body {
     min-height: 100dvh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
   }
+}
+
+/* Seleksi teks, scrollbar, dan tautan polos memakai palet hangat. */
+::selection {
+  background-color: var(--color-blush);
+  color: var(--color-brown);
+}
+
+html {
+  scrollbar-color: var(--color-taupe) var(--color-beige);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-beige);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-taupe);
+  border-radius: 9999px;
+  border: 2px solid var(--color-beige);
+}
+
+/* Hanya tautan tanpa kelas (teks biasa); tautan bergaya tombol tetap memakai kelasnya sendiri. */
+a:not([class]) {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:not([class]):hover {
+  color: var(--link-hover);
 }
 
 /*

@@ -1,4 +1,5 @@
 import type { MemoryRecord, UploadError, UploadResult } from "@/types/booth";
+import { withBasePath } from "./basePath";
 
 /* =====================================================================
  * uploadClient.ts — kirim foto+audio ke POST /api/upload.
@@ -97,7 +98,7 @@ export function uploadMemory(
   return new Promise<UploadResult>((resolve) => {
     // XHR dipakai (bukan fetch) agar ada progress upload & timeout yang jelas
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/upload");
+    xhr.open("POST", withBasePath("/api/upload"));
     xhr.timeout = UPLOAD_TIMEOUT_MS;
     xhr.responseType = "json";
     

@@ -7,14 +7,14 @@
  *   node scripts/revoke_public.mjs --dry-run   # hanya melaporkan, tidak mengubah apa pun
  *   node scripts/revoke_public.mjs             # benar-benar mencabut permission
  *
- * Membutuhkan .env.local (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN,
+ * Membutuhkan .env.trial / ENV_FILE (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN,
  * GOOGLE_EVENTS_DB_FILE_ID). Tidak ada nilai rahasia yang dicetak.
  */
 import fs from "fs";
 
 const DRY_RUN = process.argv.includes("--dry-run");
 
-const envContent = fs.readFileSync(".env.local", "utf-8");
+const envContent = fs.readFileSync(process.env.ENV_FILE || ".env.trial", "utf-8");
 for (const line of envContent.split("\n")) {
   const trimmed = line.trim();
   if (!trimmed || trimmed.startsWith("#")) continue;

@@ -1,5 +1,7 @@
 # RUNBOOK HARI H - VIRTUAL PHOTOBOOTH
 
+> **Catatan branch `trial/aprilivia`:** dokumen ini adalah catatan sistem **PRODUKSI** (photobooth.iqbalfauzan.my.id, slug `iqbal-aprilivia`) dan sengaja tidak diubah. Untuk versi trial (aprilivia.iqbalfauzan.my.id/photobooth, slug `aprilivia-iqbal`, urutan nama "Aprilivia & Iqbal", palet sage) lihat `deploy/trial/README.md` dan `docs/THEME_STATIONERY_GOLD.md`.
+
 Dokumen operasional ringkas untuk memastikan sistem berjalan lancar sebelum, selama, dan setelah acara.
 
 ## 1. Pra-acara (H-1)

@@ -8,6 +8,8 @@ coverage/
 .env
 .env.local
 .env.*.local
+# Env trial (branch trial/aprilivia) — berisi rahasia, jangan di-commit
+.env.trial
 *.pem
 credentials*.json
 client_secret*.json

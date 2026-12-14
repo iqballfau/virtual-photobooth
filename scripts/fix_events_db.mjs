@@ -1,6 +1,7 @@
 /**
  * scripts/fix_events_db.mjs
- * Memperbarui entri acara "iqbal-aprilivia" di events_db.json (Google Drive).
+ * Memperbarui entri acara TRIAL "aprilivia-iqbal" di events_db.json trial (Google Drive).
+ * Membaca kredensial dari .env.trial (atau ENV_FILE) — jangan arahkan ke events_db.json produksi.
  *
  * Default: DRY-RUN (hanya menampilkan hasil). Tambahkan --apply untuk menyimpan.
  *
@@ -8,7 +9,7 @@
  *   node scripts/fix_events_db.mjs
  *   node scripts/fix_events_db.mjs --apply \
  *     --drive-folder <id> --photos-folder <id> --audios-folder <id> --memories-file <id>
- *   # Mengganti slug entri lama (mis. acara template) menjadi iqbal-aprilivia:
+ *   # Mengganti slug entri lama (mis. acara template) menjadi aprilivia-iqbal:
  *   node scripts/fix_events_db.mjs --rename-from <slug-lama> --apply
  *
  * Catatan: ID folder Drive TIDAK diisi otomatis. Gunakan folder/memories.json
@@ -17,24 +18,24 @@
 import fs from "fs";
 import { parseArgs } from "util";
 
-const SLUG = "iqbal-aprilivia";
-// Sinkron dengan docs/EVENT_IQBAL_APRILIVIA.json (tanpa ID folder).
+const SLUG = "aprilivia-iqbal";
+// Sinkron dengan docs/EVENT_APRILIVIA_IQBAL.trial.json (tanpa ID folder).
 const EVENT_FIELDS = {
   slug: SLUG,
-  title: "Wedding Memories: Iqbal & Aprilivia",
-  eventDate: "MINGGU, 10 JANUARI 2027",
+  title: "Wedding Memories: Aprilivia & Iqbal",
+  eventDate: "10 JANUARI 2027",
   quote: "Terima kasih telah menjadi bagian dari perjalanan kami, meski dari kejauhan.",
   coverImageUrl: "/images/cover-default.jpg",
   isActive: true,
   themePreset: "stationery-gold",
-  coupleShortName: "Iqbal & Aprilivia",
-  coupleFullNames: "Iqbal Fauzan & Aprilivia Ipara Suryana",
-  eventLabel: "PERNIKAHAN INTIMATE",
+  coupleShortName: "Aprilivia & Iqbal",
+  coupleFullNames: "Aprilivia Ipara Suryana & Iqbal Fauzan",
+  eventLabel: "INTIMATE WEDDING",
   location: "GARUT",
-  schedule: "Akad Nikah: 08.00 - 10.00 WIB",
+  schedule: "Akad Nikah: 08.00 – 10.00 WIB",
   welcomeMessage:
-    "Pernikahan kami digelar secara intimate, hanya bersama keluarga inti. " +
-    "Kehadiranmu tetap terasa dekat lewat foto dan pesan suara yang kamu titipkan di sini.",
+    "Momen ini kami gelar secara intimate bersama keluarga inti. " +
+    "Kehadiranmu tetap terasa hangat dan dekat lewat foto serta pesan suara yang kamu titipkan di sini.",
 };
 
 const { values } = parseArgs({
@@ -48,7 +49,7 @@ const { values } = parseArgs({
   },
 });
 
-const envContent = fs.readFileSync(".env.local", "utf-8");
+const envContent = fs.readFileSync(process.env.ENV_FILE || ".env.trial", "utf-8");
 for (const line of envContent.split("\n")) {
   const trimmed = line.trim();
   if (!trimmed || trimmed.startsWith("#")) continue;

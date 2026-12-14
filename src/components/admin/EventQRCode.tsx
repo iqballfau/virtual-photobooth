@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Download, Copy } from "lucide-react";
+import { BASE_PATH, withBasePath } from "@/lib/basePath";
+import { DEFAULT_EVENT_SLUG } from "@/lib/eventInfo";
 
 // GF(256) tables
 const GF_EXP = new Uint8Array(512);
@@ -210,7 +212,8 @@ export function EventQRCode({ slug }: { slug: string; title: string }) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const fullUrl = `${window.location.origin}/${slug}`;
+      // Acara utama trial dibuka di /photobooth; acara lain di /photobooth/<slug>.
+      const fullUrl = `${window.location.origin}${slug === DEFAULT_EVENT_SLUG ? BASE_PATH : withBasePath(`/${slug}`)}`;
       setUrl(fullUrl);
       const matrix = generateQRMatrix(fullUrl);
       matrixRef.current = matrix;
@@ -284,28 +287,28 @@ export function EventQRCode({ slug }: { slug: string; title: string }) {
       <canvas ref={canvasRef} className="w-48 h-48 rounded-xl shadow-sm border bg-white" />
       <div className="flex flex-col items-center sm:items-start gap-3">
         <h3 className="font-bold text-lg hidden sm:block">Akses Tamu</h3>
-        <p className="text-sm text-gray-500 hidden sm:block mb-1">Tamu bisa memindai QR ini atau membuka link:</p>
-        <a href={url} target="_blank" rel="noreferrer" className="text-blue-600 font-medium hover:underline text-center sm:text-left text-sm mb-1 break-all">
+        <p className="text-sm text-wedding-brown/90 hidden sm:block mb-1">Tamu bisa memindai QR ini atau membuka link:</p>
+        <a href={url} target="_blank" rel="noreferrer" className="text-wedding-olive font-medium hover:text-wedding-olive-hover hover:underline text-center sm:text-left text-sm mb-1 break-all">
           {url}
         </a>
         <div className="flex flex-wrap justify-center sm:justify-start gap-2">
           <button
             onClick={downloadPNG}
-            className="inline-flex items-center min-h-[44px] px-3.5 py-2 text-xs font-semibold bg-black text-white rounded-lg hover:bg-gray-800 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+            className="inline-flex items-center min-h-[44px] px-3.5 py-2 text-xs font-semibold bg-wedding-olive text-wedding-on-dark rounded-lg hover:bg-wedding-olive-hover transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-eucalyptus"
           >
             <Download className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             Unduh PNG
           </button>
           <button
             onClick={downloadSVG}
-            className="inline-flex items-center min-h-[44px] px-3.5 py-2 text-xs font-semibold bg-black text-white rounded-lg hover:bg-gray-800 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+            className="inline-flex items-center min-h-[44px] px-3.5 py-2 text-xs font-semibold bg-wedding-olive text-wedding-on-dark rounded-lg hover:bg-wedding-olive-hover transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-eucalyptus"
           >
             <Download className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             Unduh SVG
           </button>
           <button
             onClick={copyLink}
-            className="inline-flex items-center min-h-[44px] px-3.5 py-2 text-xs font-semibold bg-gray-200 text-black rounded-lg hover:bg-gray-300 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+            className="inline-flex items-center min-h-[44px] px-3.5 py-2 text-xs font-semibold bg-wedding-beige text-wedding-brown border border-wedding-eucalyptus rounded-lg hover:bg-wedding-taupe/50 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wedding-eucalyptus"
           >
             <Copy className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             Salin Link

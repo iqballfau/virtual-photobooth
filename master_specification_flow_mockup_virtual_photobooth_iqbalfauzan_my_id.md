@@ -1,5 +1,7 @@
 # Master Specification & Flow Mockup: Virtual Photobooth
 
+> **Catatan branch `trial/aprilivia`:** dokumen ini adalah catatan sistem **PRODUKSI** (photobooth.iqbalfauzan.my.id, slug `iqbal-aprilivia`) dan sengaja tidak diubah. Untuk versi trial (aprilivia.iqbalfauzan.my.id/photobooth, slug `aprilivia-iqbal`, urutan nama "Aprilivia & Iqbal", palet sage) lihat `deploy/trial/README.md` dan `docs/THEME_STATIONERY_GOLD.md`.
+
 **Repository GitHub:** `https://github.com/iqbalfau/<nama-repo-photobooth>`
 
 **Domain & Subdomain Target:** `photobooth.iqbalfauzan.my.id`

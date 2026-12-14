@@ -1,7 +1,17 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import EventPage, { generateMetadata as eventMetadata } from "./[slug]/page";
 import { DEFAULT_EVENT_SLUG } from "@/lib/eventInfo";
 
-// Hanya menangani "/" persis; /admin dan /api/* adalah rute terpisah dan tidak terpengaruh.
+// Halaman utama trial (/photobooth) langsung menampilkan acara utama, tanpa redirect.
+// Wajib dinamis: data acara dibaca dari Drive saat request, bukan saat build.
+export const dynamic = "force-dynamic";
+
+const defaultParams = () => Promise.resolve({ slug: DEFAULT_EVENT_SLUG });
+
+export function generateMetadata(): Promise<Metadata> {
+  return eventMetadata({ params: defaultParams() });
+}
+
 export default function HomePage() {
-  redirect(`/${DEFAULT_EVENT_SLUG}`);
+  return <EventPage params={defaultParams()} />;
 }

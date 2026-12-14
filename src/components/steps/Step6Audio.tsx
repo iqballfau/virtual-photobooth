@@ -92,28 +92,28 @@ export function Step6Audio({ event, initialAudio, onBack, onNext }: Props) {
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg wedding:text-wedding-maroon wedding:opacity-100 wedding:focus-visible:ring-wedding-maroon"
+          className="inline-flex items-center min-h-[44px] min-w-[44px] -ml-2 px-2.5 text-sm font-medium opacity-80 hover:opacity-100 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded-lg wedding:text-wedding-olive wedding:opacity-100 wedding:focus-visible:ring-wedding-eucalyptus"
           aria-label="Kembali ke langkah foto"
         >
           <ArrowLeft className="w-4 h-4 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
           Kembali
         </button>
-        <span className="text-xs uppercase tracking-widest opacity-60 wedding:font-semibold wedding:text-wedding-gold-deep wedding:opacity-100">Langkah 4 / 5</span>
+        <span className="text-xs uppercase tracking-widest opacity-60 wedding:font-semibold wedding:text-wedding-brown wedding:opacity-100">Langkah 4 / 5</span>
       </header>
 
       <div className="flex-1 flex flex-col items-center justify-center max-w-xs w-full mx-auto text-center">
-        <p className="text-xs uppercase tracking-[0.2em] opacity-70 wedding:font-semibold wedding:text-wedding-gold-deep wedding:opacity-100">Pesan Suara (Opsional)</p>
+        <p className="text-xs uppercase tracking-[0.2em] opacity-70 wedding:font-semibold wedding:text-wedding-brown wedding:opacity-100">Pesan Suara (Opsional)</p>
         <h2 className="mt-2 text-2xl font-serif font-bold">Untuk Mempelai</h2>
         <p className="mt-2 text-xs opacity-75">
           Sampaikan doa & ucapan singkatmu (maks. {LIMITS.maxAudioSeconds} detik).
         </p>
 
-        <div className="mt-8 text-3xl font-mono font-semibold tracking-wider wedding:text-wedding-maroon">
+        <div className="mt-8 text-3xl font-mono font-semibold tracking-wider wedding:text-wedding-olive">
           {formatMs(elapsedMs)}
         </div>
 
         {error && (
-          <p className="mt-4 text-xs text-red-700 bg-red-100 px-3 py-2 rounded-lg">{error}</p>
+          <p className="mt-4 text-xs text-red-700 bg-red-100 px-3 py-2 rounded-lg wedding:text-wedding-brown wedding:bg-wedding-blush/60">{error}</p>
         )}
 
         {supported && (
@@ -122,7 +122,7 @@ export function Step6Audio({ event, initialAudio, onBack, onNext }: Props) {
               <button
                 type="button"
                 onClick={() => void handleStart()}
-                className="w-20 h-20 min-w-[80px] min-h-[80px] rounded-full text-white shadow-xl flex items-center justify-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/20 wedding:text-wedding-cream wedding:border wedding:border-wedding-gold-soft/70 wedding:hover:!bg-wedding-maroon-deep wedding:active:!bg-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon/40"
+                className="w-20 h-20 min-w-[80px] min-h-[80px] rounded-full text-white shadow-xl flex items-center justify-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/20 wedding:text-wedding-on-dark wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:active:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus/40"
                 style={{ backgroundColor: event.theme.bgPrimary }}
                 aria-label="Mulai Rekam Suara"
               >
@@ -132,7 +132,7 @@ export function Step6Audio({ event, initialAudio, onBack, onNext }: Props) {
               <button
                 type="button"
                 onClick={() => void handleStop()}
-                className="w-20 h-20 min-w-[80px] min-h-[80px] rounded-full bg-red-600 text-white shadow-xl animate-pulse flex flex-col items-center justify-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-400"
+                className="w-20 h-20 min-w-[80px] min-h-[80px] rounded-full bg-red-600 text-white shadow-xl animate-pulse flex flex-col items-center justify-center transition active:scale-95 duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-400 wedding:bg-wedding-brown wedding:text-wedding-on-dark wedding:focus-visible:ring-wedding-dusty"
                 aria-label="Hentikan Rekaman"
               >
                 <Square className="w-5 h-5 fill-current mb-0.5" strokeWidth={1.5} aria-hidden="true" />
@@ -153,7 +153,7 @@ export function Step6Audio({ event, initialAudio, onBack, onNext }: Props) {
             type="button"
             disabled={isRecording}
             onClick={() => onNext(audio)}
-            className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 disabled:opacity-40 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-gold-soft/70 wedding:hover:!bg-wedding-maroon-deep wedding:active:!bg-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-linen"
+            className="w-full min-h-[48px] py-3.5 px-4 rounded-full font-semibold text-sm tracking-wider uppercase shadow-md transition active:scale-[0.98] duration-150 disabled:opacity-40 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:active:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-ivory wedding:disabled:!bg-wedding-taupe wedding:disabled:!text-wedding-brown wedding:disabled:!border-wedding-taupe wedding:disabled:!opacity-100"
             style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
           >
             {audio ? "Lanjut ke Preview" : "Lewati Tanpa Suara"}

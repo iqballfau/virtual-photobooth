@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, Download, Plus } from "lucide-react";
+import { X, Download, Plus, Loader2 } from "lucide-react";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { AudioPreview } from "@/components/AudioPreview";
 import { SafeImage } from "@/components/SafeImage";
 import { resolveThemePreset } from "@/lib/themePresets";
 import { StationeryCard } from "@/components/ui/WeddingOrnaments";
+import { withBasePath } from "@/lib/basePath";
 
 interface Props {
   event: EventRecord;
@@ -16,10 +17,78 @@ interface Props {
   onAddMoment: () => void;
 }
 
+/**
+ * Gambar viewer bertahap: thumbnail grid (w=400, biasanya sudah ada di cache browser) tampil
+ * lebih dulu dengan spinner di tengah, lalu diganti gambar w=1600 begitu selesai dimuat.
+ * Bila gambar penuh gagal, jatuh ke SafeImage (placeholder + tombol "Coba lagi").
+ */
+function ViewerImage({ thumbSrc, fullSrc, alt, className, errorClassName }: {
+  thumbSrc: string;
+  fullSrc: string;
+  alt: string;
+  className: string;
+  errorClassName: string;
+}) {
+  const [fullLoaded, setFullLoaded] = useState(false);
+  const [thumbLoaded, setThumbLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return <SafeImage src={fullSrc} alt={alt} className={className} errorClassName={errorClassName} />;
+  }
+
+  return (
+    <div className="relative overflow-hidden" aria-busy={!fullLoaded}>
+      {!fullLoaded && !thumbLoaded && (
+        // Sebelum thumbnail siap: kotak shimmer agar area viewer tidak kosong.
+        <div
+          aria-hidden="true"
+          className="h-64 w-full max-w-xs mx-auto rounded-xl bg-neutral-200/60 animate-pulse motion-reduce:animate-none wedding:rounded-md wedding:bg-wedding-beige"
+        />
+      )}
+      {!fullLoaded && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={thumbSrc}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className={`${className} ${thumbLoaded ? "" : "hidden"} blur-[2px] motion-reduce:blur-none`}
+          onLoad={() => setThumbLoaded(true)}
+        />
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={fullSrc}
+        alt={alt}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        className={
+          fullLoaded
+            ? `${className} animate-fade-in motion-reduce:animate-none`
+            : "absolute inset-0 h-full w-full opacity-0 pointer-events-none"
+        }
+        onLoad={() => setFullLoaded(true)}
+        onError={() => setFailed(true)}
+      />
+      {!fullLoaded && (
+        <div role="status" className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3.5 py-2 text-xs font-medium text-black/70 shadow-sm wedding:bg-wedding-ivory/90 wedding:text-wedding-brown">
+            <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" strokeWidth={1.75} aria-hidden="true" />
+            Memuat foto…
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
-  const fullImg = `/api/photo/${memory.photoDriveId}?w=1600&e=${encodeURIComponent(event.slug)}`;
-  const originalImg = `/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`;
+  const thumbImg = withBasePath(`/api/photo/${memory.photoDriveId}?w=400&e=${encodeURIComponent(event.slug)}`);
+  const fullImg = withBasePath(`/api/photo/${memory.photoDriveId}?w=1600&e=${encodeURIComponent(event.slug)}`);
+  const originalImg = withBasePath(`/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`);
 
   // 1. Kunci scroll body saat modal terbuka, dan pulihkan saat unmount
   useEffect(() => {
@@ -62,23 +131,25 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] -mr-2 -mt-2 rounded-full flex items-center justify-center bg-black/5 hover:bg-black/10 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-linen wedding:text-wedding-maroon wedding:focus-visible:ring-wedding-maroon"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] -mr-2 -mt-2 rounded-full flex items-center justify-center bg-black/5 hover:bg-black/10 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-ivory wedding:text-wedding-olive wedding:focus-visible:ring-wedding-eucalyptus"
             aria-label="Tutup detail kenangan"
           >
             <X className="w-4 h-4 opacity-80" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
 
-        <SafeImage
-          src={fullImg}
+        <ViewerImage
+          key={memory.id}
+          thumbSrc={thumbImg}
+          fullSrc={fullImg}
           alt={memory.guestName}
-          className="max-h-[55vh] w-auto mx-auto rounded-xl shadow wedding:rounded-md wedding:ring-1 wedding:ring-wedding-gold/60"
+          className="max-h-[55vh] w-auto mx-auto rounded-xl shadow wedding:rounded-md wedding:ring-1 wedding:ring-wedding-taupe"
           errorClassName="h-48 w-full max-w-xs mx-auto rounded-xl"
         />
 
         {memory.audioDriveId && (
           <div className="mt-4">
-            <AudioPreview src={`/api/audio/${memory.audioDriveId}?e=${encodeURIComponent(event.slug)}`} />
+            <AudioPreview src={withBasePath(`/api/audio/${memory.audioDriveId}?e=${encodeURIComponent(event.slug)}`)} />
           </div>
         )}
 
@@ -86,7 +157,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
           <a
             href={originalImg}
             download={`photobooth-${event.slug}-${memory.id}.jpg`}
-            className="flex-1 min-h-[44px] py-2.5 px-3 bg-black/10 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-black/15 transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:bg-transparent wedding:border wedding:border-wedding-maroon/70 wedding:text-wedding-maroon wedding:hover:bg-wedding-maroon/5 wedding:focus-visible:ring-wedding-maroon"
+            className="flex-1 min-h-[44px] py-2.5 px-3 bg-black/10 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-black/15 transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:bg-transparent wedding:border wedding:border-wedding-eucalyptus wedding:text-wedding-olive wedding:hover:bg-wedding-beige/60 wedding:focus-visible:ring-wedding-eucalyptus"
           >
             <Download className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
             Unduh Foto
@@ -94,7 +165,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
           <button
             type="button"
             onClick={onAddMoment}
-            className="flex-1 min-h-[44px] py-2.5 px-3 rounded-full text-xs font-semibold uppercase tracking-wider transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border wedding:border-wedding-gold-soft/70 wedding:hover:!bg-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-cream"
+            className="flex-1 min-h-[44px] py-2.5 px-3 rounded-full text-xs font-semibold uppercase tracking-wider transition active:scale-95 inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/20 wedding:border wedding:border-wedding-sage/70 wedding:hover:!bg-wedding-olive-hover wedding:focus-visible:ring-wedding-eucalyptus wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-ivory"
             style={{ backgroundColor: event.theme.bgPrimary, color: event.theme.textOnDark }}
           >
             <Plus className="w-3.5 h-3.5 mr-1.5" strokeWidth={1.75} aria-hidden="true" />
@@ -109,7 +180,7 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-guest-name"
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-overlay-in wedding:bg-wedding-ink/80"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-overlay-in wedding:bg-wedding-brown/80"
       onClick={onClose}
     >
       {themed ? (
