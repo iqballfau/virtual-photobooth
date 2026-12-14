@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, Download, Plus } from "lucide-react";
+import { X, Download, Plus, Loader2 } from "lucide-react";
 import type { EventRecord, MemoryRecord } from "@/types/booth";
 import { AudioPreview } from "@/components/AudioPreview";
 import { SafeImage } from "@/components/SafeImage";
@@ -17,8 +17,76 @@ interface Props {
   onAddMoment: () => void;
 }
 
+/**
+ * Gambar viewer bertahap: thumbnail grid (w=400, biasanya sudah ada di cache browser) tampil
+ * lebih dulu dengan spinner di tengah, lalu diganti gambar w=1600 begitu selesai dimuat.
+ * Bila gambar penuh gagal, jatuh ke SafeImage (placeholder + tombol "Coba lagi").
+ */
+function ViewerImage({ thumbSrc, fullSrc, alt, className, errorClassName }: {
+  thumbSrc: string;
+  fullSrc: string;
+  alt: string;
+  className: string;
+  errorClassName: string;
+}) {
+  const [fullLoaded, setFullLoaded] = useState(false);
+  const [thumbLoaded, setThumbLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return <SafeImage src={fullSrc} alt={alt} className={className} errorClassName={errorClassName} />;
+  }
+
+  return (
+    <div className="relative overflow-hidden" aria-busy={!fullLoaded}>
+      {!fullLoaded && !thumbLoaded && (
+        // Sebelum thumbnail siap: kotak shimmer agar area viewer tidak kosong.
+        <div
+          aria-hidden="true"
+          className="h-64 w-full max-w-xs mx-auto rounded-xl bg-neutral-200/60 animate-pulse motion-reduce:animate-none wedding:rounded-md wedding:bg-wedding-linen"
+        />
+      )}
+      {!fullLoaded && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={thumbSrc}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className={`${className} ${thumbLoaded ? "" : "hidden"} blur-[2px] motion-reduce:blur-none`}
+          onLoad={() => setThumbLoaded(true)}
+        />
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={fullSrc}
+        alt={alt}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        className={
+          fullLoaded
+            ? `${className} animate-fade-in motion-reduce:animate-none`
+            : "absolute inset-0 h-full w-full opacity-0 pointer-events-none"
+        }
+        onLoad={() => setFullLoaded(true)}
+        onError={() => setFailed(true)}
+      />
+      {!fullLoaded && (
+        <div role="status" className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3.5 py-2 text-xs font-medium text-black/70 shadow-sm wedding:bg-wedding-cream/90 wedding:text-wedding-maroon">
+            <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" strokeWidth={1.75} aria-hidden="true" />
+            Memuat foto…
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const thumbImg = withBasePath(`/api/photo/${memory.photoDriveId}?w=400&e=${encodeURIComponent(event.slug)}`);
   const fullImg = withBasePath(`/api/photo/${memory.photoDriveId}?w=1600&e=${encodeURIComponent(event.slug)}`);
   const originalImg = withBasePath(`/api/photo/${memory.photoDriveId}?e=${encodeURIComponent(event.slug)}`);
 
@@ -70,8 +138,10 @@ export function MemoryDetailModal({ event, memory, onClose, onAddMoment }: Props
           </button>
         </div>
 
-        <SafeImage
-          src={fullImg}
+        <ViewerImage
+          key={memory.id}
+          thumbSrc={thumbImg}
+          fullSrc={fullImg}
           alt={memory.guestName}
           className="max-h-[55vh] w-auto mx-auto rounded-xl shadow wedding:rounded-md wedding:ring-1 wedding:ring-wedding-gold/60"
           errorClassName="h-48 w-full max-w-xs mx-auto rounded-xl"

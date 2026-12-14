@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, Loader2 } from "lucide-react";
 
 export interface AudioPreviewProps {
   src?: string;
@@ -21,6 +21,8 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
 
   // Status error pemutaran aktif (hanya tampil setelah interaksi pengguna)
   const [hasPlaybackError, setHasPlaybackError] = useState(false);
+  /** Indikator visual saja: audio sedang dimuat/buffering setelah tombol putar ditekan. */
+  const [buffering, setBuffering] = useState(false);
   const [technicalDetails, setTechnicalDetails] = useState<string | null>(null);
   const [isDebug, setIsDebug] = useState(false);
 
@@ -75,6 +77,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
     clearError();
     setProgress(0);
     setPlaying(false);
+    setBuffering(false);
     if (durationMs) setActualDuration(durationMs);
   }, [effectiveSrc, durationMs]);
 
@@ -91,6 +94,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
       }
       setHasPlaybackError(false);
       setTechnicalDetails(null);
+      setBuffering(false);
 
       const curMs = audio.currentTime * 1000;
       setProgress(actualDuration > 0 ? Math.min(Math.max(0, curMs), actualDuration) : Math.max(0, curMs));
@@ -113,16 +117,23 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
         playTimeoutRef.current = null;
       }
       clearError();
+      setBuffering(false);
       setPlaying(true);
     };
 
+    const onWaiting = () => {
+      setBuffering(true);
+    };
+
     const onEnded = () => {
+      setBuffering(false);
       setPlaying(false);
       setProgress(0);
       audio.currentTime = 0;
     };
 
     const onPause = () => {
+      setBuffering(false);
       setPlaying(false);
     };
 
@@ -141,6 +152,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
     audio.addEventListener("loadedmetadata", onLoadedMetadata);
     audio.addEventListener("canplay", onCanPlay);
     audio.addEventListener("playing", onPlaying);
+    audio.addEventListener("waiting", onWaiting);
     audio.addEventListener("ended", onEnded);
     audio.addEventListener("pause", onPause);
     audio.addEventListener("error", onError);
@@ -150,6 +162,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
       audio.removeEventListener("loadedmetadata", onLoadedMetadata);
       audio.removeEventListener("canplay", onCanPlay);
       audio.removeEventListener("playing", onPlaying);
+      audio.removeEventListener("waiting", onWaiting);
       audio.removeEventListener("ended", onEnded);
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("error", onError);
@@ -162,6 +175,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
 
   const triggerPlaybackError = (audio: HTMLAudioElement, errorDetail: string) => {
     setPlaying(false);
+    setBuffering(false);
     setHasPlaybackError(true);
     const tech = `Code: ${audio.error?.code ?? "-"} (${errorDetail}), Ready: ${audio.readyState}, Net: ${audio.networkState}`;
     setTechnicalDetails(tech);
@@ -177,6 +191,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
 
   const startPlayback = (audio: HTMLAudioElement) => {
     clearError();
+    setBuffering(true);
 
     // Watchdog 3 detik: jika tidak ada playing/timeupdate DAN audio.error ada
     playTimeoutRef.current = setTimeout(() => {
@@ -195,6 +210,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
           clearTimeout(playTimeoutRef.current);
           playTimeoutRef.current = null;
         }
+        setBuffering(false);
         const errName = err instanceof Error ? err.name : "";
         if (errName === "AbortError") {
           return;
@@ -214,6 +230,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
       }
       audio.pause();
       setPlaying(false);
+      setBuffering(false);
     } else {
       if (hasPlaybackError) {
         audio.src = effectiveSrc;
@@ -251,9 +268,12 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
           onClick={togglePlay}
           disabled={!effectiveSrc}
           className="w-11 h-11 min-w-[44px] min-h-[44px] flex-shrink-0 flex items-center justify-center bg-black text-white rounded-full disabled:opacity-40 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 wedding:bg-wedding-maroon wedding:text-wedding-cream wedding:hover:bg-wedding-maroon-deep wedding:focus-visible:ring-wedding-maroon wedding:focus-visible:ring-offset-2 wedding:focus-visible:ring-offset-wedding-cream"
-          aria-label={playing ? "Jeda suara" : "Putar suara"}
+          aria-label={buffering ? "Memuat suara" : playing ? "Jeda suara" : "Putar suara"}
+          aria-busy={buffering}
         >
-          {playing ? (
+          {buffering ? (
+            <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" strokeWidth={1.75} aria-hidden="true" />
+          ) : playing ? (
             <Pause className="w-4 h-4 fill-current" strokeWidth={1.75} aria-hidden="true" />
           ) : (
             <Play className="w-4 h-4 fill-current ml-0.5" strokeWidth={1.75} aria-hidden="true" />
@@ -269,7 +289,7 @@ export function AudioPreview({ src, blob, durationMs, className = "" }: AudioPre
             />
           </div>
           <div className="flex justify-between text-[10px] uppercase font-semibold opacity-60 mt-1">
-            <span>{formatMs(progress)}</span>
+            <span>{buffering ? "Memuat…" : formatMs(progress)}</span>
             <span>{actualDuration > 0 ? formatMs(actualDuration) : "--:--"}</span>
           </div>
         </div>

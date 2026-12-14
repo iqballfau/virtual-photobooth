@@ -10,13 +10,16 @@ interface Props {
   /** Kelas untuk kotak placeholder saat gambar gagal dimuat (default: mengikuti className). */
   errorClassName?: string;
   loading?: "lazy" | "eager";
+  /** Ukuran intrinsik (px) agar browser bisa memesan ruang sebelum gambar dimuat. */
+  width?: number;
+  height?: number;
 }
 
 /**
  * <img> yang hanya memuat dari `src` (proxy /api/photo). Bila gagal, tampilkan placeholder lokal
  * + tombol "Coba lagi" — tidak pernah memakai URL Drive langsung.
  */
-export function SafeImage({ src, alt, className = "", errorClassName, loading }: Props) {
+export function SafeImage({ src, alt, className = "", errorClassName, loading, width, height }: Props) {
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -64,15 +67,22 @@ export function SafeImage({ src, alt, className = "", errorClassName, loading }:
   return (
     <div className="relative overflow-hidden">
       {!isLoaded && (
-        <div className={`absolute inset-0 bg-neutral-200/60 animate-pulse wedding:bg-wedding-linen ${className}`} />
+        // Placeholder shimmer selama gambar dimuat; animasi mati bila prefers-reduced-motion.
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 bg-neutral-200/60 animate-pulse motion-reduce:animate-none wedding:bg-wedding-linen ${className}`}
+        />
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={finalSrc}
         alt={alt}
         loading={loading}
+        decoding="async"
+        width={width}
+        height={height}
         referrerPolicy="no-referrer"
-        className={`${className} transition-opacity duration-200 ${isLoaded ? "opacity-100" : "opacity-0"}`}
+        className={`${className} transition-opacity duration-300 motion-reduce:transition-none ${isLoaded ? "opacity-100" : "opacity-0"}`}
         onLoad={() => setIsLoaded(true)}
         onError={() => setFailed(true)}
       />
