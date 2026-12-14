@@ -1,16 +1,31 @@
+# =====================================================================
+# KONFIGURASI TRIAL (branch trial/aprilivia) — JANGAN dipakai untuk produksi.
+# Produksi memakai docker-compose.yml di branch `main` (container
+# `virtual-photobooth`, port 3005, env `.env`).
+#
+# Semua nama di sini sengaja berbeda dari produksi agar `docker compose up`
+# di folder trial TIDAK PERNAH menimpa container/volume produksi:
+#   - project   : aprilivia-photobooth   (produksi: nama folder, mis. virtual-photobooth)
+#   - container : aprilivia-photobooth   (produksi: virtual-photobooth)
+#   - port host : 3006                   (produksi: 3005)
+#   - env       : .env.trial             (produksi: .env)  -> data Drive terpisah
+#   - volume    : aprilivia-photobooth-cache
+# =====================================================================
+name: aprilivia-photobooth
+
 services:
-  virtual-photobooth:
+  aprilivia-photobooth:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: virtual-photobooth
+    container_name: aprilivia-photobooth
     restart: unless-stopped
     ports:
-      - "3005:3000"
+      - "3006:3000"
     env_file:
-      - .env
+      - .env.trial
     volumes:
-      - nextjs-cache:/app/.cache
+      - aprilivia-photobooth-cache:/app/.cache
 
 volumes:
-  nextjs-cache:
+  aprilivia-photobooth-cache:

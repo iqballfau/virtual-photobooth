@@ -1,6 +1,6 @@
 import fs from "fs";
 
-const envContent = fs.readFileSync(".env.local", "utf-8");
+const envContent = fs.readFileSync(process.env.ENV_FILE || ".env.trial", "utf-8");
 for (const line of envContent.split("\n")) {
   const trimmed = line.trim();
   if (!trimmed || trimmed.startsWith("#")) continue;
