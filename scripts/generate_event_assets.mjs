@@ -41,10 +41,10 @@ const TEXT = {
   coupleFirst: "Aprilivia",
   coupleSecond: "Iqbal",
   coupleFull: "Aprilivia Ipara Suryana & Iqbal Fauzan",
-  label: "PERNIKAHAN INTIMATE",
+  label: "INTIMATE WEDDING",
   date: "10 Januari 2027",
   location: "Garut",
-  dateUpper: "MINGGU, 10 JANUARI 2027",
+  dateUpper: "10 JANUARI 2027",
   locationUpper: "GARUT",
 };
 

@@ -57,11 +57,11 @@ export function Step1Splash({ event, onOpen }: Props) {
           <InvitationDetails display={display} />
           <span className="mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-wedding-gold-soft/70 bg-wedding-maroon text-wedding-cream text-sm font-semibold uppercase tracking-wider shadow-sm transition-colors duration-150 group-hover:bg-wedding-maroon-deep group-active:bg-wedding-maroon-deep">
             <Mail className="w-4 h-4 mr-2" strokeWidth={1.75} aria-hidden="true" />
-            Buka Undangan
+            Kirim Foto & Doa
           </span>
         </StationeryCard>
         <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-wedding-gold-deep">
-          Ketuk di mana saja untuk membuka
+          Ketuk di mana saja untuk menyapa
         </p>
       </button>
     );

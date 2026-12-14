@@ -15,13 +15,13 @@ const EVENT_TEXT_FALLBACKS: Record<string, EventTextFields> = {
   "aprilivia-iqbal": {
     coupleShortName: "Aprilivia & Iqbal",
     coupleFullNames: "Aprilivia Ipara Suryana & Iqbal Fauzan",
-    eventLabel: "PERNIKAHAN INTIMATE",
-    eventDate: "MINGGU, 10 JANUARI 2027",
+    eventLabel: "INTIMATE WEDDING",
+    eventDate: "10 JANUARI 2027",
     location: "GARUT",
-    schedule: "Akad Nikah: 08.00 - 10.00 WIB",
+    schedule: "Akad Nikah: 08.00 – 10.00 WIB",
     welcomeMessage:
-      "Pernikahan kami digelar secara intimate, hanya bersama keluarga inti. " +
-      "Kehadiranmu tetap terasa dekat lewat foto dan pesan suara yang kamu titipkan di sini.",
+      "Momen ini kami gelar secara intimate bersama keluarga inti. " +
+      "Kehadiranmu tetap terasa hangat dan dekat lewat foto serta pesan suara yang kamu titipkan di sini.",
   },
 };
 
@@ -31,7 +31,7 @@ export const WEDDING = {
   coupleShort: "Aprilivia & Iqbal",
   dateLabel: "10 Januari 2027",
   location: "Garut",
-  akadTime: "08.00 - 10.00 WIB",
+  akadTime: "08.00 – 10.00 WIB",
   /** Origin situs trial (tanpa base path; base path ada di src/lib/basePath.ts). */
   siteUrl: "https://aprilivia.iqbalfauzan.my.id",
 } as const;

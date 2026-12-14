@@ -23,19 +23,19 @@ const SLUG = "aprilivia-iqbal";
 const EVENT_FIELDS = {
   slug: SLUG,
   title: "Wedding Memories: Aprilivia & Iqbal",
-  eventDate: "MINGGU, 10 JANUARI 2027",
+  eventDate: "10 JANUARI 2027",
   quote: "Terima kasih telah menjadi bagian dari perjalanan kami, meski dari kejauhan.",
   coverImageUrl: "/images/cover-default.jpg",
   isActive: true,
   themePreset: "stationery-gold",
   coupleShortName: "Aprilivia & Iqbal",
   coupleFullNames: "Aprilivia Ipara Suryana & Iqbal Fauzan",
-  eventLabel: "PERNIKAHAN INTIMATE",
+  eventLabel: "INTIMATE WEDDING",
   location: "GARUT",
-  schedule: "Akad Nikah: 08.00 - 10.00 WIB",
+  schedule: "Akad Nikah: 08.00 – 10.00 WIB",
   welcomeMessage:
-    "Pernikahan kami digelar secara intimate, hanya bersama keluarga inti. " +
-    "Kehadiranmu tetap terasa dekat lewat foto dan pesan suara yang kamu titipkan di sini.",
+    "Momen ini kami gelar secara intimate bersama keluarga inti. " +
+    "Kehadiranmu tetap terasa hangat dan dekat lewat foto serta pesan suara yang kamu titipkan di sini.",
 };
 
 const { values } = parseArgs({
